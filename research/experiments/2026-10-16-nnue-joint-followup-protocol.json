@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-16",
+  "frozenBeforeDiagnosticLabelsAndMatches": true,
+  "purpose": "Conditional bounded playing diagnostic for a new fully trained candidate, not another source-vs-classical confirmation and not automatic promotion",
+  "eligibility": "Completed comparable four-arm joint study, exact C++ checks, and corresponding preregistered offline gate passes",
+  "candidateSelection": {
+    "representativeSeed": 202610161,
+    "seedRule": "first predeclared seed, never best diagnostic or match seed",
+    "checkpointRule": "already sealed by the joint protocol",
+    "architectureRule": "R8 only if its gate including direct gate passes and separately measured exact inference cost <=1.15x matched direct; otherwise direct only if its gate passes",
+    "noEligibleCandidate": "do not run matches; preserve negative evidence"
+  },
+  "baselineNetworkSha256": "ff25cf447dc6137591ecc2522d23f14e2f9bee0a641dda36ec2cd9c67a762c7c",
+  "engine": {
+    "sameExecutableBothSides": true,
+    "path": "build-nnue-native-ipo-screen/Release/chess-engine-uci.exe",
+    "sha256": "22a5f52138fe78d4d06d4dcee1db4e3842a4451816900de6b8fd7d19607e94a6",
+    "sourceCommit": "21f9ffb",
+    "nnueWeight": 100,
+    "incremental": true,
+    "threadsPerEngine": 1,
+    "hashMiBPerEngine": 128,
+    "probCut": false,
+    "singularExtensions": false
+  },
+  "match": {
+    "games": 96,
+    "pairedOpenings": 48,
+    "timeControl": "10+0.1",
+    "concurrency": 6,
+    "seed": 202610163,
+    "book": ".tools/openings/UHO_4060_v4.epd",
+    "bookSha256": "3f499996ff0b674a04f85f2634811d102dd53b5115841e8f11d18e1f550ba2ca",
+    "sprt": false,
+    "scoreBasedEarlyStop": false,
+    "resign": "movecount=6 score=700",
+    "draw": "movenumber=40 movecount=8 score=10",
+    "wallCapSeconds": 900,
+    "technicalPolicy": "zero crashes, disconnects, illegal moves or time forfeits; incomplete sample is not comparable"
+  },
+  "analysis": {
+    "report": ["wins draws losses", "score", "CuteChess relative Elo estimate with uncertainty labelled exploratory", "48-pair opening-cluster bootstrap score interval"],
+    "openingBootstrapResamples": 10000,
+    "openingBootstrapSeed": 202610164,
+    "interpretation": "A small local fast-control diagnostic, not a calibrated rating or release-strength confirmation",
+    "noAutomaticPromotion": true,
+    "noAutomaticExtension": true,
+    "defaultNetworkRemainsProtected": true
+  }
+}

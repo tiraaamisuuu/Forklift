@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "state": "complete",
+  "date": "2026-10-16",
+  "question": "How much allocated HalfKP feature sparsity comes from structurally impossible slots rather than missing observed coverage?",
+  "method": "Independent chunked NumPy extraction from existing packed-board records, validated against the scalar feature extractor on tiny fixtures.",
+  "source": {
+    "path": "E:/ChessData/halfkp-5m-sf18-20k/train.nnuebin",
+    "positions": 5000000,
+    "sizeBytes": 210000024,
+    "sha256Before": "560a7dbc0b3e4a75ea3dbc1fa707a70485f3691fbbae3acbf224e4581d16c208",
+    "sha256After": "560a7dbc0b3e4a75ea3dbc1fa707a70485f3691fbbae3acbf224e4581d16c208",
+    "inputsUnchanged": true
+  },
+  "implementation": {
+    "script": "scripts/nnue/feature_coverage_audit.py",
+    "sha256": "f632cef4f80c4bdad418f4cb048c6ca87e75728e29c649f9364a1a910e8e06b3",
+    "numpyVersion": "2.5.1",
+    "chunkRecords": 32768,
+    "cpuPools": 1,
+    "gpuUsed": false,
+    "maximumWallSeconds": 120,
+    "wallSeconds": 11.085559399998601,
+    "frequencyDtype": "uint64",
+    "frequencyByteOrder": "little-endian",
+    "labelsInterpreted": false,
+    "labelGenerationOrTraining": false
+  },
+  "fullEvidence": {
+    "path": "E:/Dev/Forklift-Research/models/feature-coverage-audit-20261016.json",
+    "sizeBytes": 393195,
+    "sha256": "e17a613867581a8c5e01fee6c1950eae52840a7f9d3af6e2cdeae6de409da1ef",
+    "containsAll40960Frequencies": true,
+    "frequencyArraySha256": "1cb76f69b81df4db5ef7764607a3dd94535e5f4eba9d0b9eb9b1c909b87d87a5"
+  },
+  "counts": {
+    "halfKpActivations": 197186906,
+    "backRankPawns": 0,
+    "positionsWithBackRankPawns": 0,
+    "rawAllocated": {
+      "featureCount": 40960,
+      "seen": 37890,
+      "unseen": 3070,
+      "fraction": 0.925048828125,
+      "atMost1IncludingZero": 3592,
+      "atMost10IncludingZero": 7939,
+      "atMost100IncludingZero": 21184
+    },
+    "passingNecessaryOccupancyRules": {
+      "featureCount": 38304,
+      "seen": 37890,
+      "unseen": 414,
+      "fraction": 0.9891917293233082,
+      "atMost1IncludingZero": 936,
+      "atMost10IncludingZero": 5283,
+      "atMost100IncludingZero": 18528,
+      "seenAtMost1": 522,
+      "seenAtMost10": 4869,
+      "seenAtMost100": 18114
+    },
+    "excluded": {
+      "featureCount": 2656,
+      "seen": 0,
+      "activations": 0,
+      "rules": ["nonking-piece-off-anchor-king-square", "pawns-off-back-ranks"]
+    },
+    "seenFrequency": {"minimum": 1, "median": 114, "p95": 8503, "maximum": 2598532}
+  },
+  "historicalReconciliation": {
+    "path": "E:/ChessData/halfkp-5m-sf18-20k/training-diagnostics.json",
+    "sha256": "ca328824351d43f6bd1c12da6ebb620ab523450784e3f1f8da014fc1b840025d",
+    "all13ComparableRawMetricsMatchExactly": true,
+    "historicalFileRewritten": false
+  },
+  "validation": {"tinyFixtureTests": 13, "passed": 13, "seconds": 0.307},
+  "limits": [
+    "Necessary occupancy rules do not certify legality or chess reachability.",
+    "Coverage does not measure label quality or establish train/validation independence.",
+    "Many observed features remain rare; near-complete structural coverage is not proof of sufficient data.",
+    "No new chess strength, architecture novelty or Stockfish parity is claimed."
+  ]
+}

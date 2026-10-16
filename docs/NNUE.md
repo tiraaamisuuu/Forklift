@@ -277,9 +277,11 @@ a sound measure of missing legal-chess features.
 Correction (2026-10-16): 2,656 allocated slots are structurally impossible:
 a non-king piece cannot occupy the anchor king square, and pawns cannot be
 on the first/eighth ranks. Their union is 640 + 2,048 - 32 = 2,656 slots.
-The remaining denominator is 38,304. If the historical corpus has zero
-excluded activations, its 37,890 seen slots correspond to 98.919% coverage
-and only 414 unseen structurally possible slots, not 3,070 actionable gaps.
+The remaining denominator is 38,304. An independent full-5M packed-board
+[audit](../research/experiments/2026-10-16-feature-coverage-audit.json) confirmed
+zero excluded activations and reproduced all 13 historical raw metrics:
+37,890 seen slots correspond to 98.919% coverage and only 414 unseen
+structurally possible slots, not 3,070 actionable gaps.
 These necessary occupancy rules do not certify reachability or balanced
 training coverage. New audits report both denominators, excluded activations
 and seen-only low-frequency counts; historical evidence is not rewritten.

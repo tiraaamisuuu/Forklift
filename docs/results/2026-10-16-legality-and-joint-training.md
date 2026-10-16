@@ -87,6 +87,16 @@ New diagnostics retain legacy counts, add excluded activations and seen-only
 rarity, and explicitly distinguish the denominators. Twenty dataset fixtures
 pass. Historical JSON evidence is not overwritten.
 
+An [independent full-5M audit](../../research/experiments/2026-10-16-feature-coverage-audit.json)
+counted all 197,186,906 activations in 11.086 seconds, with CPU pools limited
+to one and no GPU/teacher work. It confirms zero excluded activations and zero
+back-rank pawns, reproduces all 13 historical raw metrics, and verifies the
+source hash before/after. Actual observed coverage is therefore
+37,890/38,304 = 98.9192%, with 414 unobserved slots passing the necessary rules.
+18,114 seen features occur at most 100 times (18,528 including possible zeros).
+Thirteen independent fixtures compare vectorized counting with the scalar
+extractor. All 40,960 frequencies remain in the checksummed external artifact.
+
 ## Whole-network training design
 
 The frozen
