@@ -48,6 +48,17 @@ ladder is a qualified local-pool calibration rather than a universal or human
 Elo claim. Full hardware, commands, commits and uncertainty are preserved in
 [`docs/results/`](docs/results/).
 
+The [R8 pilot at 10+0.1](docs/results/2027-01-01-r8-rating.md) scored
+64 wins, 16 draws and 64 losses across three Stockfish 18 settings.
+Its estimated 50% crossing was **2603** with a paired 95% interval of
+2510.5–2660.0. A second fit gave 2550. These 144 games used the experimental
+R8 model. The larger historical ladders below used earlier builds.
+
+The [Stockfish 18 source review](docs/results/2027-01-01-stockfish-18-audit.md)
+found that Forklift spent 78.4% of elapsed time searching the first move
+alone across 12 six-thread searches. It includes the CPU measurements,
+an optional timing tool and a plan to test independent search workers.
+
 | Measurement | Result | Interpretation |
 |---|---:|---|
 | Stockfish 18 calibration, 4,200 paired `30+0.3` games | approximately 2503 | Bracketed by 50.4% at 2500 and 43.3% at 2550; timeout-excluded sensitivity is exactly 2500 |
@@ -91,11 +102,8 @@ hardware, opening suite, time control, sample size, and uncertainty.
 One manually relayed game against Chess.com's Magnus Carlsen bot received a
 Chess.com game review of **90.6% accuracy**, a **2750 single-game performance
 rating**, and **zero misses or blunders** for Forklift. The bot side received
-96.4% and 3000. This is encouraging anecdotal evidence from one game—not a
-repeatable benchmark or proof that Forklift is 2750 Elo. The measured results
-that can currently be reproduced are the approximately 2321.5 fast-control
-crossing, the bracketed 2503 slower-control crossing, and the +303.0 +/- 37.1
-relative Elo release match above.
+96.4% and 3000. Those figures describe one game. Use the controlled matches
+and local Stockfish ladders above for strength estimates.
 
 <!-- PERFORMANCE VISUAL
 Recommended later, once another release-grade match exists: a simple line or

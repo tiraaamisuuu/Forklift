@@ -1,0 +1,812 @@
+{
+  "repo": "https://github.com/official-stockfish/Stockfish",
+  "ref": "sf_18",
+  "commit": "cb3d4ee9b47d0c5aae855b12379378ea1439675c",
+  "method": "git ls-tree -r plus git archive. Lines counted by splitlines. Quoted include paths resolved relative to each source file before preprocessing. Workflow jobs by top-level job key.",
+  "files": {
+    ".clang-format": {
+      "blob": "a470cc0b88d544f6b504950027c34245c7522fea",
+      "lines": 44
+    },
+    ".git-blame-ignore-revs": {
+      "blob": "d2d6cfe67bacd5a6d2295535bb2c6420854fb920",
+      "lines": 7
+    },
+    ".github/ISSUE_TEMPLATE/BUG-REPORT.yml": {
+      "blob": "e46d2bf822aea46640f4408e2c5b47056d655363",
+      "lines": 65
+    },
+    ".github/ISSUE_TEMPLATE/config.yml": {
+      "blob": "0666eb32fb0eb3b70f48bddaa4d66c33e5f9823d",
+      "lines": 8
+    },
+    ".github/ci/arm_matrix.json": {
+      "blob": "b53fe03af4c546e19c417ac5815857df5eb02cc7",
+      "lines": 51
+    },
+    ".github/ci/libcxx17.imp": {
+      "blob": "d3a262b54e82d6d49ce50cc7d6ae3153abe53911",
+      "lines": 22
+    },
+    ".github/ci/matrix.json": {
+      "blob": "e9215269b21a7979b9fecdfaaf321c7acb155f35",
+      "lines": 282
+    },
+    ".github/workflows/arm_compilation.yml": {
+      "blob": "86d22218272c6d575bd1ebcdfa1537243b7e5dea",
+      "lines": 98,
+      "jobs": [
+        "Compilation"
+      ]
+    },
+    ".github/workflows/avx2_compilers.yml": {
+      "blob": "5ceb62bd9bad5dfb00979da38f64dd809e757991",
+      "lines": 85,
+      "jobs": [
+        "avx2-compiler-matrix"
+      ]
+    },
+    ".github/workflows/clang-format.yml": {
+      "blob": "46607c1e91c956a51a87de08270e569d3ed6b516",
+      "lines": 57,
+      "jobs": [
+        "Clang-Format"
+      ]
+    },
+    ".github/workflows/codeql.yml": {
+      "blob": "a338083cfe93a30815b8f95f00f921270cc5fb9b",
+      "lines": 55,
+      "jobs": [
+        "analyze"
+      ]
+    },
+    ".github/workflows/compilation.yml": {
+      "blob": "473665ec2d28208e1dbc1a8ab1db17cfa44a97e0",
+      "lines": 94,
+      "jobs": [
+        "Compilation"
+      ]
+    },
+    ".github/workflows/games.yml": {
+      "blob": "a50ca594be8311bbfaee7d04a11e1caf1ad15df9",
+      "lines": 43,
+      "jobs": [
+        "Matetrack"
+      ]
+    },
+    ".github/workflows/iwyu.yml": {
+      "blob": "f8898b1c90e2afbb5488c7506678f23860030fc3",
+      "lines": 49,
+      "jobs": [
+        "Analyzers"
+      ]
+    },
+    ".github/workflows/matetrack.yml": {
+      "blob": "43d35ca18355fc0b7f4871cc4f26009a99fdc30c",
+      "lines": 90,
+      "jobs": [
+        "Matetrack"
+      ]
+    },
+    ".github/workflows/sanitizers.yml": {
+      "blob": "d9b783eb6174f163a4381679aed7c9c9bd3583b6",
+      "lines": 87,
+      "jobs": [
+        "Test-under-sanitizers"
+      ]
+    },
+    ".github/workflows/stockfish.yml": {
+      "blob": "f08d3474ab6ab7e6d36832acf1e6aa0adff4bb04",
+      "lines": 124,
+      "jobs": [
+        "Prerelease",
+        "Matrix",
+        "Compilation",
+        "ARMCompilation",
+        "IWYU",
+        "Sanitizers",
+        "Tests",
+        "Matetrack",
+        "Games",
+        "Binaries",
+        "ARM_Binaries",
+        "CompilerCheck"
+      ]
+    },
+    ".github/workflows/tests.yml": {
+      "blob": "f0da51e7e5943685752a463c2d3e1acc4e1cf001",
+      "lines": 379,
+      "jobs": [
+        "Test-Targets"
+      ]
+    },
+    ".github/workflows/upload_binaries.yml": {
+      "blob": "073e40a13a1638768f3b4c56c620bfe2df16fa60",
+      "lines": 104,
+      "jobs": [
+        "Artifacts"
+      ]
+    },
+    ".gitignore": {
+      "blob": "2fc80d487316b1a1cddde5c03666e7b9e5c10818",
+      "lines": 17
+    },
+    "AUTHORS": {
+      "blob": "1c3f4b97fc7bd98a9b51c0ecc6fc9d83e6a1ebce",
+      "lines": 275
+    },
+    "CITATION.cff": {
+      "blob": "bc0889a8b69e11adbf1e86fa754c2a1c76c02f46",
+      "lines": 23
+    },
+    "CONTRIBUTING.md": {
+      "blob": "07fe9f542fc13939b4961a65932cdb36b6fb4bbe",
+      "lines": 96
+    },
+    "Copying.txt": {
+      "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "lines": 674
+    },
+    "README.md": {
+      "blob": "621f1d13076fe3af45f52ce13002290f7a7973e0",
+      "lines": 161
+    },
+    "Top CPU Contributors.txt": {
+      "blob": "f8134a199612d0af777bae550dead3e76b41b9c4",
+      "lines": 359
+    },
+    "scripts/.gitattributes": {
+      "blob": "dfdb8b771ce07609491fa2e83698969fd917a135",
+      "lines": 1
+    },
+    "scripts/get_native_properties.sh": {
+      "blob": "67dd60ca5d1ab18b13135aed0b1992d74fbc9829",
+      "lines": 163
+    },
+    "scripts/net.sh": {
+      "blob": "1aa1fbfb188ea0851491444da1c76874386aa243",
+      "lines": 76
+    },
+    "src/Makefile": {
+      "blob": "dcd3f1fea09eb4a3406bee8a633add937ecd3583",
+      "lines": 1164
+    },
+    "src/benchmark.cpp": {
+      "blob": "4e266db89c3e4129efad7565937bb559d4becd0e",
+      "lines": 515,
+      "includes": [
+        "src/benchmark.h",
+        "src/numa.h"
+      ]
+    },
+    "src/benchmark.h": {
+      "blob": "a6606e78cad6feb990fc4b84ddc7fe7e31d1dc5f",
+      "lines": 42
+    },
+    "src/bitboard.cpp": {
+      "blob": "0861222cf0e108380ceb296f0449c37a49ce9d8b",
+      "lines": 189,
+      "includes": [
+        "src/bitboard.h",
+        "src/misc.h"
+      ]
+    },
+    "src/bitboard.h": {
+      "blob": "f97ff32199ab122a9393b0c6fab97de4115ab398",
+      "lines": 468,
+      "includes": [
+        "src/types.h"
+      ]
+    },
+    "src/engine.cpp": {
+      "blob": "dfd2099d1e503106464e641c20a728c617df3277",
+      "lines": 410,
+      "includes": [
+        "src/engine.h",
+        "src/evaluate.h",
+        "src/misc.h",
+        "src/nnue/network.h",
+        "src/nnue/nnue_common.h",
+        "src/nnue/nnue_misc.h",
+        "src/numa.h",
+        "src/perft.h",
+        "src/position.h",
+        "src/search.h",
+        "src/shm.h",
+        "src/syzygy/tbprobe.h",
+        "src/types.h",
+        "src/uci.h",
+        "src/ucioption.h"
+      ]
+    },
+    "src/engine.h": {
+      "blob": "10c92d7592f2a93757cb7ea0f97ce4c2bdb13a70",
+      "lines": 133,
+      "includes": [
+        "src/history.h",
+        "src/nnue/network.h",
+        "src/numa.h",
+        "src/position.h",
+        "src/search.h",
+        "src/syzygy/tbprobe.h",
+        "src/thread.h",
+        "src/tt.h",
+        "src/ucioption.h"
+      ]
+    },
+    "src/evaluate.cpp": {
+      "blob": "745bd3e4d56f114737a726f967f5942727f3fe9b",
+      "lines": 124,
+      "includes": [
+        "src/evaluate.h",
+        "src/nnue/network.h",
+        "src/nnue/nnue_accumulator.h",
+        "src/nnue/nnue_misc.h",
+        "src/position.h",
+        "src/types.h",
+        "src/uci.h"
+      ]
+    },
+    "src/evaluate.h": {
+      "blob": "b4f54a381aa1fef6d5cefc40c5485ace189bd9e3",
+      "lines": 58,
+      "includes": [
+        "src/types.h"
+      ]
+    },
+    "src/history.h": {
+      "blob": "c98a7ee223b108fabfe066a6d5dcba6ab17441c6",
+      "lines": 273,
+      "includes": [
+        "src/memory.h",
+        "src/misc.h",
+        "src/position.h"
+      ]
+    },
+    "src/incbin/UNLICENCE": {
+      "blob": "32484ab5e7026f9a1f15c2f8c08b1418802e02a8",
+      "lines": 26
+    },
+    "src/incbin/incbin.h": {
+      "blob": "3f662e15dad1864dc6031c6491a21a6815994f1a",
+      "lines": 476,
+      "includes": [
+        "src/incbin/TargetConditionals.h"
+      ]
+    },
+    "src/main.cpp": {
+      "blob": "9a7376efbaf3d7fd420ff215400b08047e603ff3",
+      "lines": 43,
+      "includes": [
+        "src/bitboard.h",
+        "src/misc.h",
+        "src/position.h",
+        "src/tune.h",
+        "src/uci.h"
+      ]
+    },
+    "src/memory.cpp": {
+      "blob": "94a5993991b63685ca65b09d09e87f07af5cf9c1",
+      "lines": 199,
+      "includes": [
+        "src/memory.h"
+      ]
+    },
+    "src/memory.h": {
+      "blob": "c307a131747e462e9bbbcf408a66a0765dc1e350",
+      "lines": 322,
+      "includes": [
+        "src/types.h"
+      ]
+    },
+    "src/misc.cpp": {
+      "blob": "5f8f31a9fbf284bca473f7e1a9a192e814a48030",
+      "lines": 527,
+      "includes": [
+        "src/misc.h",
+        "src/types.h"
+      ]
+    },
+    "src/misc.h": {
+      "blob": "8adc7240947365ca3330cfb219f64511104003a0",
+      "lines": 472
+    },
+    "src/movegen.cpp": {
+      "blob": "e63707a1ff4baa70fc0a64d3feb2b09505f0e14c",
+      "lines": 312,
+      "includes": [
+        "src/bitboard.h",
+        "src/movegen.h",
+        "src/position.h"
+      ]
+    },
+    "src/movegen.h": {
+      "blob": "7f209f92a7eee591a65f75223f1ad8f261f7781a",
+      "lines": 73,
+      "includes": [
+        "src/types.h"
+      ]
+    },
+    "src/movepick.cpp": {
+      "blob": "415d252f31dd1a718ae79f6fc04e5a5ab1e3f16e",
+      "lines": 313,
+      "includes": [
+        "src/bitboard.h",
+        "src/misc.h",
+        "src/movepick.h",
+        "src/position.h"
+      ]
+    },
+    "src/movepick.h": {
+      "blob": "08bd9a539154ffd93ed2021aeec8e72fcff8881d",
+      "lines": 80,
+      "includes": [
+        "src/history.h",
+        "src/movegen.h",
+        "src/types.h"
+      ]
+    },
+    "src/nnue/features/full_threats.cpp": {
+      "blob": "47a5f8f0d801350448e2f5f78ae8021ba33f0556",
+      "lines": 335,
+      "includes": [
+        "src/bitboard.h",
+        "src/misc.h",
+        "src/nnue/features/full_threats.h",
+        "src/nnue/nnue_common.h",
+        "src/position.h",
+        "src/types.h"
+      ]
+    },
+    "src/nnue/features/full_threats.h": {
+      "blob": "5b2582954e92bde21cd3b34180d94983489d07cc",
+      "lines": 104,
+      "includes": [
+        "src/misc.h",
+        "src/nnue/nnue_common.h",
+        "src/types.h"
+      ]
+    },
+    "src/nnue/features/half_ka_v2_hm.cpp": {
+      "blob": "a82e89de486812d870d6fafa84f802b68ee0b715",
+      "lines": 69,
+      "includes": [
+        "src/bitboard.h",
+        "src/nnue/features/half_ka_v2_hm.h",
+        "src/nnue/nnue_common.h",
+        "src/position.h",
+        "src/types.h"
+      ]
+    },
+    "src/nnue/features/half_ka_v2_hm.h": {
+      "blob": "49b0a87a4d01c705028ad0e991b12a3d24c2954d",
+      "lines": 128,
+      "includes": [
+        "src/misc.h",
+        "src/nnue/nnue_common.h",
+        "src/types.h"
+      ]
+    },
+    "src/nnue/layers/affine_transform.h": {
+      "blob": "a3d072f6782d24128a5011c43266195b4729f0a0",
+      "lines": 311,
+      "includes": [
+        "src/nnue/nnue_common.h",
+        "src/nnue/simd.h"
+      ]
+    },
+    "src/nnue/layers/affine_transform_sparse_input.h": {
+      "blob": "5e0551f696375bfd795f60f13099b23707f9c0d9",
+      "lines": 375,
+      "includes": [
+        "src/bitboard.h",
+        "src/nnue/nnue_common.h",
+        "src/nnue/simd.h"
+      ]
+    },
+    "src/nnue/layers/clipped_relu.h": {
+      "blob": "7284c1033fa011102c564e47d3794ff412c3def7",
+      "lines": 170,
+      "includes": [
+        "src/nnue/nnue_common.h"
+      ]
+    },
+    "src/nnue/layers/sqr_clipped_relu.h": {
+      "blob": "53412d014a42fc4d45c79f4f84e93f3efcbfb965",
+      "lines": 109,
+      "includes": [
+        "src/nnue/nnue_common.h"
+      ]
+    },
+    "src/nnue/network.cpp": {
+      "blob": "d1f2b14c321be4dd90353a4ff77b6d301a3526c2",
+      "lines": 416,
+      "includes": [
+        "src/evaluate.h",
+        "src/incbin/incbin.h",
+        "src/misc.h",
+        "src/nnue/network.h",
+        "src/nnue/nnue_architecture.h",
+        "src/nnue/nnue_common.h",
+        "src/nnue/nnue_misc.h",
+        "src/position.h",
+        "src/types.h"
+      ]
+    },
+    "src/nnue/network.h": {
+      "blob": "cb433718d43f1f9c25b4ffb6dc9005dcd465b32d",
+      "lines": 161,
+      "includes": [
+        "src/misc.h",
+        "src/nnue/nnue_accumulator.h",
+        "src/nnue/nnue_architecture.h",
+        "src/nnue/nnue_common.h",
+        "src/nnue/nnue_feature_transformer.h",
+        "src/nnue/nnue_misc.h",
+        "src/types.h"
+      ]
+    },
+    "src/nnue/nnue_accumulator.cpp": {
+      "blob": "16af8d5f68eee1577c2dbe5809fc5efd496847c3",
+      "lines": 926,
+      "includes": [
+        "src/bitboard.h",
+        "src/misc.h",
+        "src/nnue/features/half_ka_v2_hm.h",
+        "src/nnue/nnue_accumulator.h",
+        "src/nnue/nnue_architecture.h",
+        "src/nnue/nnue_common.h",
+        "src/nnue/nnue_feature_transformer.h",
+        "src/nnue/simd.h",
+        "src/position.h",
+        "src/types.h"
+      ]
+    },
+    "src/nnue/nnue_accumulator.h": {
+      "blob": "438074f430a8673e9d04bfe001b902e9c8072d25",
+      "lines": 206,
+      "includes": [
+        "src/nnue/nnue_architecture.h",
+        "src/nnue/nnue_common.h",
+        "src/types.h"
+      ]
+    },
+    "src/nnue/nnue_architecture.h": {
+      "blob": "71fce9bd59aea0e77ec994fcfc98d8acb0dbaa47",
+      "lines": 165,
+      "includes": [
+        "src/nnue/features/full_threats.h",
+        "src/nnue/features/half_ka_v2_hm.h",
+        "src/nnue/layers/affine_transform.h",
+        "src/nnue/layers/affine_transform_sparse_input.h",
+        "src/nnue/layers/clipped_relu.h",
+        "src/nnue/layers/sqr_clipped_relu.h",
+        "src/nnue/nnue_common.h"
+      ]
+    },
+    "src/nnue/nnue_common.h": {
+      "blob": "27852ac7b7bd5d4d143eec737958088692f5fd77",
+      "lines": 293,
+      "includes": [
+        "src/misc.h"
+      ]
+    },
+    "src/nnue/nnue_feature_transformer.h": {
+      "blob": "f4cf348ab7356f0ccd2b406077ac1bdb0e5173da",
+      "lines": 435,
+      "includes": [
+        "src/nnue/nnue_accumulator.h",
+        "src/nnue/nnue_architecture.h",
+        "src/nnue/nnue_common.h",
+        "src/nnue/simd.h",
+        "src/position.h",
+        "src/types.h"
+      ]
+    },
+    "src/nnue/nnue_misc.cpp": {
+      "blob": "66a6764a33de778ddc839bb259aa4212d6399f0e",
+      "lines": 193,
+      "includes": [
+        "src/nnue/network.h",
+        "src/nnue/nnue_accumulator.h",
+        "src/nnue/nnue_misc.h",
+        "src/position.h",
+        "src/types.h",
+        "src/uci.h"
+      ]
+    },
+    "src/nnue/nnue_misc.h": {
+      "blob": "ecece5589c27f83800053bbbfca118c233d4f4b5",
+      "lines": 74,
+      "includes": [
+        "src/misc.h",
+        "src/nnue/nnue_architecture.h",
+        "src/types.h"
+      ]
+    },
+    "src/nnue/simd.h": {
+      "blob": "25891163ea1f89a352699add1c2f9f0a4937bf03",
+      "lines": 434,
+      "includes": [
+        "src/nnue/nnue_common.h",
+        "src/types.h"
+      ]
+    },
+    "src/numa.h": {
+      "blob": "afd868dd085ce26f15c198fc47dbc323abf019a8",
+      "lines": 1718,
+      "includes": [
+        "src/misc.h",
+        "src/shm.h"
+      ]
+    },
+    "src/perft.h": {
+      "blob": "24d125cbf4739681549069e0afa3447bb468b77d",
+      "lines": 67,
+      "includes": [
+        "src/movegen.h",
+        "src/position.h",
+        "src/types.h",
+        "src/uci.h"
+      ]
+    },
+    "src/position.cpp": {
+      "blob": "907dfde4076f00be4aa383a624739f15f372454f",
+      "lines": 1571,
+      "includes": [
+        "src/bitboard.h",
+        "src/history.h",
+        "src/misc.h",
+        "src/movegen.h",
+        "src/position.h",
+        "src/syzygy/tbprobe.h",
+        "src/tt.h",
+        "src/uci.h"
+      ]
+    },
+    "src/position.h": {
+      "blob": "a136c0729b22b3a331ed0113fdd46c23cee9dc1e",
+      "lines": 414,
+      "includes": [
+        "src/bitboard.h",
+        "src/types.h"
+      ]
+    },
+    "src/score.cpp": {
+      "blob": "ea62577b9f48fae1e6900ec21239e44470ff32df",
+      "lines": 48,
+      "includes": [
+        "src/score.h",
+        "src/uci.h"
+      ]
+    },
+    "src/score.h": {
+      "blob": "cf89d3cdd54ca9bd4c0b54f96bce2eb204e92506",
+      "lines": 70,
+      "includes": [
+        "src/types.h"
+      ]
+    },
+    "src/search.cpp": {
+      "blob": "40ba2effadf29649bea5546d4c19ed8856bd6c2e",
+      "lines": 2210,
+      "includes": [
+        "src/bitboard.h",
+        "src/evaluate.h",
+        "src/history.h",
+        "src/misc.h",
+        "src/movegen.h",
+        "src/movepick.h",
+        "src/nnue/network.h",
+        "src/nnue/nnue_accumulator.h",
+        "src/position.h",
+        "src/search.h",
+        "src/syzygy/tbprobe.h",
+        "src/thread.h",
+        "src/timeman.h",
+        "src/tt.h",
+        "src/types.h",
+        "src/uci.h",
+        "src/ucioption.h"
+      ]
+    },
+    "src/search.h": {
+      "blob": "202f7c8db2e6002353c4c691de9f6d8db4ee5957",
+      "lines": 379,
+      "includes": [
+        "src/history.h",
+        "src/misc.h",
+        "src/nnue/network.h",
+        "src/nnue/nnue_accumulator.h",
+        "src/numa.h",
+        "src/position.h",
+        "src/score.h",
+        "src/syzygy/tbprobe.h",
+        "src/timeman.h",
+        "src/types.h"
+      ]
+    },
+    "src/shm.h": {
+      "blob": "e1256b26aa897840b76e45377ddbf45e76f003d4",
+      "lines": 633,
+      "includes": [
+        "src/memory.h",
+        "src/shm_linux.h",
+        "src/types.h"
+      ]
+    },
+    "src/shm_linux.h": {
+      "blob": "296ab678f0dd240c3fabbb7392ed6292f9ce3947",
+      "lines": 671,
+      "includes": [
+        "src/misc.h"
+      ]
+    },
+    "src/syzygy/tbprobe.cpp": {
+      "blob": "9fe6df9dca032134f7750ec84260b5658e25864b",
+      "lines": 1776,
+      "includes": [
+        "src/bitboard.h",
+        "src/misc.h",
+        "src/movegen.h",
+        "src/position.h",
+        "src/search.h",
+        "src/syzygy/tbprobe.h",
+        "src/types.h",
+        "src/ucioption.h"
+      ]
+    },
+    "src/syzygy/tbprobe.h": {
+      "blob": "7b60d6e20546c221c5e1a4f26c5b32bf04396115",
+      "lines": 85
+    },
+    "src/thread.cpp": {
+      "blob": "441af563d8d9ba1d7171a3bb3449bf4976e37041",
+      "lines": 456,
+      "includes": [
+        "src/bitboard.h",
+        "src/history.h",
+        "src/memory.h",
+        "src/movegen.h",
+        "src/search.h",
+        "src/syzygy/tbprobe.h",
+        "src/thread.h",
+        "src/timeman.h",
+        "src/types.h",
+        "src/uci.h",
+        "src/ucioption.h"
+      ]
+    },
+    "src/thread.h": {
+      "blob": "f97e2b3f89874174c49168969420aa020f7ed9c7",
+      "lines": 181,
+      "includes": [
+        "src/memory.h",
+        "src/numa.h",
+        "src/position.h",
+        "src/search.h",
+        "src/thread_win32_osx.h"
+      ]
+    },
+    "src/thread_win32_osx.h": {
+      "blob": "5a8d43a2e7718ed8e6541c212ca6c7b3d6f59cfe",
+      "lines": 78
+    },
+    "src/timeman.cpp": {
+      "blob": "4e98081bc2baf4131604322f4d04df3a744c755f",
+      "lines": 140,
+      "includes": [
+        "src/search.h",
+        "src/timeman.h",
+        "src/ucioption.h"
+      ]
+    },
+    "src/timeman.h": {
+      "blob": "08e8da10dcc7b5de65dbad53f43751cfc8a527fe",
+      "lines": 67,
+      "includes": [
+        "src/misc.h"
+      ]
+    },
+    "src/tt.cpp": {
+      "blob": "ef602809f79a6e17112de220e9cf6b2a47b12df5",
+      "lines": 251,
+      "includes": [
+        "src/memory.h",
+        "src/misc.h",
+        "src/syzygy/tbprobe.h",
+        "src/thread.h",
+        "src/tt.h"
+      ]
+    },
+    "src/tt.h": {
+      "blob": "38f6c8f4f6263db985ac2cc3b6d68c7b79674cb0",
+      "lines": 110,
+      "includes": [
+        "src/memory.h",
+        "src/types.h"
+      ]
+    },
+    "src/tune.cpp": {
+      "blob": "f930c267e22ecb6b68712c1f89da3b03720bf77a",
+      "lines": 126,
+      "includes": [
+        "src/tune.h",
+        "src/ucioption.h"
+      ]
+    },
+    "src/tune.h": {
+      "blob": "4ce6e759fde3b7920e3649dce438e185eb6bd42f",
+      "lines": 192
+    },
+    "src/types.h": {
+      "blob": "10a0d1ac519b23cafe69392f3910a9928fa4a328",
+      "lines": 488,
+      "includes": [
+        "src/misc.h",
+        "src/tune.h"
+      ]
+    },
+    "src/uci.cpp": {
+      "blob": "927007686dc3f671aa27ddaf2547ad199b2a129f",
+      "lines": 661,
+      "includes": [
+        "src/benchmark.h",
+        "src/engine.h",
+        "src/memory.h",
+        "src/movegen.h",
+        "src/position.h",
+        "src/score.h",
+        "src/search.h",
+        "src/types.h",
+        "src/uci.h",
+        "src/ucioption.h"
+      ]
+    },
+    "src/uci.h": {
+      "blob": "ebc04fc3c70bb2230c38facc5b55047a46ffae65",
+      "lines": 80,
+      "includes": [
+        "src/engine.h",
+        "src/misc.h",
+        "src/search.h"
+      ]
+    },
+    "src/ucioption.cpp": {
+      "blob": "8db7967497e5277efc43bd693732e33ef8c344a6",
+      "lines": 213,
+      "includes": [
+        "src/misc.h",
+        "src/ucioption.h"
+      ]
+    },
+    "src/ucioption.h": {
+      "blob": "4f6d7541cff0a1e3603f62291c61ad96876466b9",
+      "lines": 106
+    },
+    "tests/.gitattributes": {
+      "blob": "dfdb8b771ce07609491fa2e83698969fd917a135",
+      "lines": 1
+    },
+    "tests/instrumented.py": {
+      "blob": "80831ce3ff8fdb053961c512d8f58926271deac9",
+      "lines": 519
+    },
+    "tests/perft.sh": {
+      "blob": "bb32bee56790ad444cef91c3ca9857acff065a24",
+      "lines": 93
+    },
+    "tests/reprosearch.sh": {
+      "blob": "e16ba4aed91849fe7ce5f70f9cc6c811bc768b86",
+      "lines": 61
+    },
+    "tests/signature.sh": {
+      "blob": "ef781a0f492f9d8bd549d6edc3b1eb936c093c2d",
+      "lines": 41
+    },
+    "tests/testing.py": {
+      "blob": "3a4b537e9ab7cd1506455fa432ccf081ea9b5088",
+      "lines": 400
+    }
+  }
+}
