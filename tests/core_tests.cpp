@@ -4,6 +4,7 @@
 #include <functional>
 #include <limits>
 #include <random>
+#include <stdexcept>
 
 namespace {
 
@@ -1115,6 +1116,99 @@ void testParallelSearchSafety(const Zobrist& zobrist){
            "short search should avoid thread-startup overhead");
 }
 
+void testIndependentWorkers(const Zobrist& zobrist){
+    Board board;
+    board.setZobrist(&zobrist);
+    board.reset();
+    const Board initial = board;
+    const std::vector<Move> only{findMove(board, "a2a3")};
+    for(int mode = 0; mode < 3; ++mode){
+        auto ctx = std::make_unique<SearchContext>();
+        ctx->independentWorkers = mode == 2;
+        ctx->tt.resizeMB(4);
+        const auto best = searchBestMove(board, *ctx, 3, 5000, 5000, mode ? 3 : 1, &only);
+        expect(sameMove(best, only.front()), "all modes obey searchmoves");
+        expect(!ctx->tt.probe(board.hash), "a restricted score cannot represent the full root");
+        expect(extractPVFromTT(board, *ctx, 1, &best) == "a2a3", "PV starts with reported move");
+        expect(samePosition(initial, board), "restricted search restores root");
+    }
+    auto ctx = std::make_unique<SearchContext>();
+    ctx->tt.resizeMB(8);
+    ctx->independentWorkers = true;
+    ctx->gameHistory = {17, 29, board.hash};
+    std::atomic<bool> abort(false);
+    ctx->abortFlag = &abort;
+    const auto best = searchBestMove(board, *ctx, 7, 5000, 5000, 4);
+    auto* team = ctx->team.get();
+    expect(team && team->helpers.size() == 3, "four threads include the leader");
+    if(!team) return;
+    expect(ctx->tt.generation == 1, "one TT generation per team search");
+    expect(ctx->stats.depthReached == 7 && ctx->stats.workersUsed == 4,
+           "leader completes the depth request");
+    auto entry = ctx->tt.probe(board.hash);
+    expect(entry && sameMove(entry->best, best) && entry->depth == 7 &&
+           entry->score == scoreToTT(ctx->stats.bestScore, 0), "leader owns completed root");
+    u64 work = 0;
+    for(auto& helper : team->helpers){
+        expect(helper.sharedTT == &ctx->tt && !helper.tt.table, "one shared hash allocation");
+        expect(helper.repetition == ctx->gameHistory && helper.activeScratch == 0,
+               "helper unwinds private repetition and scratch");
+        work += helper.stats.nodes + helper.stats.qnodes;
+    }
+    expect(work == ctx->stats.helperNodes && work < ctx->stats.nodes + ctx->stats.qnodes,
+           "leader accounts for every helper exactly once");
+    expect(samePosition(board, initial) && ctx->activeScratch == 0 &&
+           ctx->repetition == ctx->gameHistory, "leader state restored");
+
+    std::thread stopper([&](){
+        std::this_thread::sleep_for(std::chrono::milliseconds(15));
+        abort.store(true);
+    });
+    const auto stopped = searchBestMove(board, *ctx, 64, 8000, 8000, 4);
+    stopper.join();
+    expect(ctx->team.get() == team && team->finished && ctx->stop && ctx->stats.timeMs < 4000,
+           "reuse team and cancel on external stop");
+    expect(sameMove(findMove(board, moveToUCI(stopped)), stopped) && samePosition(initial, board),
+           "stop leaves a legal fallback and restores board");
+    abort.store(false);
+    ctx->gameHistory = {board.hash};
+    searchBestMove(board, *ctx, 4, 3000, 3000, 2);
+    expect(!ctx->stop && ctx->stats.depthReached == 4 && ctx->tt.generation == 3 &&
+           ctx->team->helpers.size() == 1 && ctx->team->helpers.front().repetition == ctx->gameHistory,
+           "restart, new history and thread count");
+    searchBestMove(board, *ctx, 3, 30, 50, 6);
+    expect(ctx->stats.workersUsed == 1 && !ctx->stats.helperNodes, "short-clock fallback");
+    searchBestMove(board, *ctx, 8, 100, 100, 3, nullptr,
+                   std::chrono::steady_clock::now() - std::chrono::seconds(1));
+    expect(!ctx->stats.nodes && !ctx->stats.qnodes && !ctx->stats.depthReached,
+           "expired deadline applies to all workers");
+    expect(board.loadFEN("k7/3Q4/2K5/8/8/8/8/8 w - - 0 1"), "mate fixture loads");
+    ctx->gameHistory = {board.hash};
+    const auto mate = searchBestMove(board, *ctx, 4, 5000, 5000, 3);
+    expect(moveToUCI(mate) == "d7b7" && ctx->stats.bestScore == MATE - 1, "mate distance preserved");
+}
+
+void testWorkerExceptions(){
+    RootWorkerPool pool(3);
+    std::atomic<int> calls(0);
+    for(bool leader : {false, true}){
+        bool caught = false;
+        try {
+            pool.run([&](int id){
+                ++calls;
+                if(!leader && id == 1) throw std::runtime_error("helper");
+            }, [&](){
+                ++calls;
+                if(leader) throw std::runtime_error("leader");
+            });
+        } catch(const std::runtime_error&){ caught = true; }
+        expect(caught && calls == 4, "worker exception propagated after all callbacks finish");
+        calls = 0;
+    }
+    pool.run([&](int){ ++calls; });
+    expect(calls == 3, "worker pool reusable after exceptions");
+}
+
 } // namespace
 
 int main(){
@@ -1143,6 +1237,8 @@ int main(){
     testSearchDeadlineAndBudget(zobrist);
     testClockTimeManagement(zobrist);
     testParallelSearchSafety(zobrist);
+    testIndependentWorkers(zobrist);
+    testWorkerExceptions();
 
     if(failures != 0){
         std::cerr << failures << " test assertion(s) failed\n";
