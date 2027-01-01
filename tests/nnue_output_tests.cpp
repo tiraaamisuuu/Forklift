@@ -86,6 +86,9 @@ const char* expectedKernel(const Fixture& fixture){
 #if !defined(FORKLIFT_NNUE_FORCE_SCALAR) && !defined(_M_ARM64EC) && !defined(__arm64ec__) && \
     (defined(__SSE2__) || defined(_M_X64) || \
     (defined(_M_IX86_FP) && _M_IX86_FP >= 2))
+#if defined(__AVX2__)
+    if(fixture.scale <= std::numeric_limits<int16_t>::max() && fixture.hidden % 16 == 0) return "avx2";
+#endif
     if(fixture.scale <= std::numeric_limits<int16_t>::max() && fixture.hidden >= 8) return "sse2";
 #endif
     return "scalar32";
@@ -186,7 +189,7 @@ int main(){
             comparisons += checkFixture(fixture, file, network, generator);
             fixtures++;
         };
-        for(const u32 width : {1U, 4U, 7U, 8U, 9U, 17U, 255U, 256U, 257U, 1024U}){
+        for(const u32 width : {1U, 4U, 7U, 8U, 9U, 15U, 16U, 17U, 255U, 256U, 257U, 1024U}){
             check(patterned(width, 1024));
         }
         for(const int32_t scale : {1, 32767, 32768, std::numeric_limits<int32_t>::max()}){

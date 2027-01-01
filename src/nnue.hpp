@@ -12,6 +12,10 @@
     (defined(_M_IX86_FP) && _M_IX86_FP >= 2))
 #include <emmintrin.h>
 #define FORKLIFT_NNUE_HAS_SSE2 1
+#if defined(__AVX2__) && !defined(FORKLIFT_NNUE_FORCE_REFERENCE)
+#include <immintrin.h>
+#define FORKLIFT_NNUE_HAS_AVX2 1
+#endif
 #endif
 
 struct NnueAccumulator {
@@ -140,6 +144,19 @@ public:
                 std::abs(static_cast<int32_t>(weight));
         }
         boundedOutput32_ = absoluteBound <= std::numeric_limits<int32_t>::max();
+#if defined(FORKLIFT_NNUE_HAS_AVX2)
+        packedOutput_.clear();
+        if(boundedOutput32_ && hiddenScale_ <= INT16_MAX && hiddenSize_ % 16 == 0){
+            // packs_epi32 works independently in the two 128-bit halves.
+            // Match its 0,2,1,3 order of four-word groups once at load time.
+            packedOutput_.resize(outputWeightCount);
+            for(size_t i = 0; i < outputWeightCount; i += 16){
+                const auto w = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(outputWeights_.data() + i));
+                _mm256_storeu_si256(reinterpret_cast<__m256i*>(packedOutput_.data() + i),
+                                    _mm256_permute4x64_epi64(w, 0xd8));
+            }
+        }
+#endif
         boundedResidual32_.fill(false);
         boundedResidual32Count_ = 0;
         for(size_t neuron = 0; neuron < residualHiddenSize_; neuron++){
@@ -173,6 +190,9 @@ public:
         hiddenBias_.clear();
         inputWeights_.clear();
         outputWeights_.clear();
+#if defined(FORKLIFT_NNUE_HAS_AVX2)
+        packedOutput_.clear();
+#endif
         residualBias_.clear();
         residualWeights_.clear();
         residualOutputWeights_.clear();
@@ -209,6 +229,11 @@ public:
 #if defined(FORKLIFT_NNUE_FORCE_REFERENCE)
         output = outputScalar<int64_t>(firstAccumulator.data(), secondAccumulator.data());
 #else
+#if defined(FORKLIFT_NNUE_HAS_AVX2)
+        if(!packedOutput_.empty()){
+            output = outputAvx2(firstAccumulator.data(), secondAccumulator.data());
+        } else
+#endif
         if(boundedOutput32_){
 #if defined(FORKLIFT_NNUE_HAS_SSE2)
             if(hiddenScale_ <= std::numeric_limits<int16_t>::max() && hiddenSize_ >= 8){
@@ -279,13 +304,9 @@ public:
                 values.resize(hiddenSize_);
                 if(!isNone(undo.captured) && undo.captured.t != PieceType::King){
                     const int16_t* captured = featureWeights(board, perspective, captureSquare, undo.captured);
-                    for(size_t hidden = 0; hidden < hiddenSize_; hidden++){
-                        values[hidden] = source[hidden] - removed[hidden] - captured[hidden] + added[hidden];
-                    }
+                    applyDelta<true>(values.data(), source.data(), removed, added, captured);
                 } else {
-                    for(size_t hidden = 0; hidden < hiddenSize_; hidden++){
-                        values[hidden] = source[hidden] - removed[hidden] + added[hidden];
-                    }
+                    applyDelta<false>(values.data(), source.data(), removed, added, nullptr);
                 }
                 continue;
             }
@@ -313,6 +334,53 @@ public:
     }
 
 private:
+    template<bool Capture>
+    void applyDelta(int32_t* dest, const int32_t* src, const int16_t* removed,
+                    const int16_t* added, const int16_t* captured) const {
+        size_t i = 0;
+#if defined(FORKLIFT_NNUE_HAS_AVX2)
+        for(; i + 8 <= hiddenSize_; i += 8){
+            const auto widen = [i](const int16_t* row){
+                return _mm256_cvtepi16_epi32(_mm_loadu_si128(reinterpret_cast<const __m128i*>(row + i)));
+            };
+            const auto base = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(src + i));
+            auto delta = _mm256_sub_epi32(widen(added), widen(removed));
+            if constexpr(Capture) delta = _mm256_sub_epi32(delta, widen(captured));
+            _mm256_storeu_si256(reinterpret_cast<__m256i*>(dest + i), _mm256_add_epi32(base, delta));
+        }
+#endif
+        for(; i < hiddenSize_; ++i){
+            int32_t delta = int32_t(added[i]) - removed[i];
+            if constexpr(Capture) delta -= captured[i];
+            dest[i] = src[i] + delta;
+        }
+    }
+
+#if defined(FORKLIFT_NNUE_HAS_AVX2)
+    int32_t outputAvx2(const int32_t* first, const int32_t* second) const {
+        const auto zero = _mm256_setzero_si256();
+        const auto ceiling = _mm256_set1_epi16(static_cast<int16_t>(hiddenScale_));
+        auto a = zero, b = zero;
+        const auto dot = [&](const int32_t* lanes, const int16_t* weights){
+            const auto lo = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(lanes));
+            const auto hi = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(lanes + 8));
+            const auto positive = _mm256_max_epi16(_mm256_packs_epi32(lo, hi), zero);
+            const auto w = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(weights));
+            return _mm256_madd_epi16(_mm256_min_epi16(positive, ceiling), w);
+        };
+        for(size_t i = 0; i < hiddenSize_; i += 16){
+            a = _mm256_add_epi32(a, dot(first + i, packedOutput_.data() + i));
+            b = _mm256_add_epi32(b, dot(second + i, packedOutput_.data() + hiddenSize_ + i));
+        }
+        // The absolute-bound certificate covers all lanes and partial sums.
+        const auto total = _mm256_add_epi32(a, b);
+        auto sum = _mm_add_epi32(_mm256_castsi256_si128(total), _mm256_extracti128_si256(total, 1));
+        sum = _mm_add_epi32(sum, _mm_srli_si128(sum, 8));
+        sum = _mm_add_epi32(sum, _mm_srli_si128(sum, 4));
+        return _mm_cvtsi128_si32(sum) + outputBias_;
+    }
+#endif
+
     void updateOutputKernelName(){
 #if defined(FORKLIFT_NNUE_FORCE_REFERENCE)
         outputKernelName_ = "scalar64-reference";
@@ -322,6 +390,9 @@ private:
 #if defined(FORKLIFT_NNUE_HAS_SSE2)
         if(boundedOutput32_ && hiddenScale_ <= std::numeric_limits<int16_t>::max() && hiddenSize_ >= 8){
             outputKernelName_ = "sse2";
+#if defined(FORKLIFT_NNUE_HAS_AVX2)
+            if(!packedOutput_.empty()) outputKernelName_ = "avx2";
+#endif
         }
 #endif
         if(!residualHiddenSize_) return;
@@ -592,6 +663,9 @@ private:
     std::vector<int32_t> hiddenBias_;
     std::vector<int16_t> inputWeights_;
     std::vector<int16_t> outputWeights_;
+#if defined(FORKLIFT_NNUE_HAS_AVX2)
+    std::vector<int16_t> packedOutput_;
+#endif
     std::vector<int32_t> residualBias_;
     std::vector<int16_t> residualWeights_;
     std::vector<int16_t> residualOutputWeights_;
@@ -601,4 +675,7 @@ private:
 
 #if defined(FORKLIFT_NNUE_HAS_SSE2)
 #undef FORKLIFT_NNUE_HAS_SSE2
+#endif
+#if defined(FORKLIFT_NNUE_HAS_AVX2)
+#undef FORKLIFT_NNUE_HAS_AVX2
 #endif

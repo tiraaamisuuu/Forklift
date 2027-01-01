@@ -627,7 +627,7 @@ int main(){
         checkRoundingAndSaturation(file, network);
         checkReloadCompatibility(file, network);
         checkMalformed(file, network);
-        for(const u32 hidden : {1U, 8U, 17U}) checkIncremental(file, network, hidden);
+        for(const u32 hidden : {1U, 8U, 16U, 17U, 256U}) checkIncremental(file, network, hidden);
         std::cout << "NNUE residual tests passed: " << fixtures << " numeric fixtures, " << comparisons
                   << " independent-reference comparisons, format/reload/incremental checks\n";
         return 0;
