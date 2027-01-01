@@ -99,14 +99,17 @@ def inference_cost(build, book, models):
 def summarize(pgn, result, plan):
     pairs = defaultdict(dict)
     totals = Counter()
+    candidate = plan.get("candidate", {}).get("name", "Candidate")
+    baseline = plan.get("baseline", {}).get("name", "Verified")
+    require(candidate and baseline and candidate != baseline, "invalid player names")
     with pgn.open(encoding="utf-8-sig") as stream:
         while (game := chess.pgn.read_headers(stream)) is not None:
             white, black = game.get("White"), game.get("Black")
             require(game.get("FEN") and game.get("Result") in ("1-0", "0-1", "1/2-1/2"),
                     "missing opening or incomplete game")
-            require({white, black} == {"Candidate", "Verified"}, "unexpected player")
+            require({white, black} == {candidate, baseline}, "unexpected player")
             points = {"1-0": 1, "0-1": 0, "1/2-1/2": 0.5}[game["Result"]]
-            score = points if white == "Candidate" else 1 - points
+            score = points if white == candidate else 1 - points
             pair = pairs[game["FEN"]]
             require(white not in pair, "repeated opening/colour")
             pair[white] = score

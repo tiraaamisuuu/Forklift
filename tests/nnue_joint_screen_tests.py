@@ -25,6 +25,11 @@ class OpeningPairs(unittest.TestCase):
         self.assertEqual(data["interval95"], [.75, .75])
         self.assertEqual(data["score"], .75)
 
+    def test_named_comparison(self):
+        self.plan.update(candidate={"name": "R8"}, baseline={"name": "Direct"})
+        self.path.write_text(self.pgn.replace("Candidate", "R8").replace("Verified", "Direct"))
+        self.assertEqual(summarize(self.path, self.result, self.plan)["score"], .75)
+
     def test_invalid_game_pairs(self):
         for pgn in [self.pgn.replace("start", "other", 1), self.pgn + "\n" + self.pgn, "", self.pgn * 2]:
             with self.assertRaises(ValueError):

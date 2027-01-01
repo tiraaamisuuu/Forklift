@@ -3,9 +3,9 @@
 
 Only collector-created, zero-screen-cost plans are currently executable. Every
 query launches a fresh single-thread teacher; requested UCI nodes and reported
-actual nodes remain separate. Unknown costs, bounds, and cap overruns invalidate
-the run rather than silently manufacturing budget equivalence. Source PGN bytes
-are hash-checked; collector game extraction is not independently re-parsed here.
+actual nodes remain separate. Unknown costs and cap overruns invalidate the run.
+Bounds fail by default. Optional quarantine charges every query and marks the
+result as non-comparable. Source PGN bytes are checked against collector hashes.
 """
 
 from __future__ import annotations
