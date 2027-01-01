@@ -4,7 +4,6 @@ gui
 *.out
 build/
 build-*/
-build-win64/
 cmake-build-*/
 dist/
 artifacts/
@@ -20,6 +19,7 @@ moves.txt
 .idea/
 .venv/
 .venv-web/
+.venv-nnue/
 .tools/
 __pycache__/
 *.pyc
