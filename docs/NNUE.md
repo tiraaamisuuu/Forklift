@@ -1,5 +1,11 @@
 # NNUE Training and Promotion
 
+The [joint study and AVX2 follow-up](results/2027-01-01-forklift-strength.md)
+cover the completed two-seed training run, paired games, and matching CPU
+search results. For local experiments on Windows use `Play-Forklift.cmd`
+for the sealed direct network or `Play-Forklift.cmd -Residual` for R8.
+Both need the local model files and engine described in that report.
+
 The engine supports a versioned `HalfKP-v1` network as an optional evaluation
 backend. Classical evaluation remains the default until a trained network passes
 the strength, provenance and integration gates. The intended loop is:

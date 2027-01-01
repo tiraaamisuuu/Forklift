@@ -146,7 +146,9 @@ that child process tree. Wrapper preflight is recorded separately. There is no
 automatic extension, resume, default-model replacement or strength match.
 Six stdlib wrapper fixtures pass, with all real child launches/GPU probes mocked.
 
-Full training outcome: pending at the time this protocol record was created.
+All four arms completed on 16 October. The [recovery and follow-up
+report](2027-01-01-forklift-strength.md) records the sealed checkpoints,
+the conditional match and the subsequent native CPU experiments.
 
 ## Follow-on decision
 

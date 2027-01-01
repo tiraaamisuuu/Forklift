@@ -1,0 +1,366 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "createdAt": "2027-01-01T17:15:51+00:00",
+    "runnerCommit": "6946471fd1501d113b2ddf8af5966f62331d76fb",
+    "runnerDirty": false,
+    "host": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "system": "Windows",
+      "release": "11",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+      "logicalCpuCount": 24
+    },
+    "configuration": {
+      "games": 80,
+      "timeControl": "5+0.05",
+      "threads": 1,
+      "hashMb": 128,
+      "engineResources": {
+        "baseline": {
+          "threads": 1,
+          "hashMb": 128
+        },
+        "candidate": {
+          "threads": 1,
+          "hashMb": 128
+        }
+      },
+      "concurrency": 4,
+      "seed": 202701015,
+      "sprt": {
+        "enabled": false,
+        "elo0": 0,
+        "elo1": 5
+      }
+    },
+    "engines": [
+      {
+        "side": "Candidate",
+        "matchName": "R8",
+        "source": "external",
+        "selector": "E:\\Dev\\Chess-Engine\\.tools\\worktrees\\strength-20270101\\build-study\\Release\\chess-engine-uci.exe",
+        "ref": null,
+        "commit": null,
+        "version": "7f383f0",
+        "path": "E:\\Dev\\Chess-Engine\\.tools\\worktrees\\strength-20270101\\build-study\\Release\\chess-engine-uci.exe",
+        "sha256": "6c6e5f223e84605e8c5e14b16f7f1b2247940dfaf7e360f734d95724507b4f00",
+        "args": [],
+        "uci": {
+          "name": "Forklift v1.1.0",
+          "author": "Alfie Corthine",
+          "options": [
+            {
+              "name": "Hash",
+              "type": "spin",
+              "default": "256",
+              "min": 1,
+              "max": 4096
+            },
+            {
+              "name": "Threads",
+              "type": "spin",
+              "default": "1",
+              "min": 1,
+              "max": 24
+            },
+            {
+              "name": "Move Overhead",
+              "type": "spin",
+              "default": "25",
+              "min": 0,
+              "max": 5000
+            },
+            {
+              "name": "Clear Hash",
+              "type": "button"
+            },
+            {
+              "name": "EvalFile",
+              "type": "string",
+              "default": "<empty>"
+            },
+            {
+              "name": "Use NNUE",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "NNUE Weight",
+              "type": "spin",
+              "default": "100",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "name": "ProbCut",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "Singular Extensions",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "Singular Proof Budget",
+              "type": "spin",
+              "default": "0",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        },
+        "configurationProbe": {
+          "successful": true,
+          "exitCode": 0,
+          "uciOk": true,
+          "readyOk": true,
+          "nnueConfirmationRequired": true,
+          "nnueConfirmed": true,
+          "errors": []
+        },
+        "configuredOptions": [
+          {
+            "name": "Hash",
+            "value": "128"
+          },
+          {
+            "name": "Threads",
+            "value": "1"
+          },
+          {
+            "name": "NNUE Weight",
+            "value": "100"
+          },
+          {
+            "name": "EvalFile",
+            "value": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610161\\residual-8\\model.nnue"
+          },
+          {
+            "name": "Use NNUE",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "side": "Baseline",
+        "matchName": "Direct",
+        "source": "external",
+        "selector": "E:\\Dev\\Chess-Engine\\.tools\\worktrees\\strength-20270101\\build-study\\Release\\chess-engine-uci.exe",
+        "ref": null,
+        "commit": null,
+        "version": "7f383f0",
+        "path": "E:\\Dev\\Chess-Engine\\.tools\\worktrees\\strength-20270101\\build-study\\Release\\chess-engine-uci.exe",
+        "sha256": "6c6e5f223e84605e8c5e14b16f7f1b2247940dfaf7e360f734d95724507b4f00",
+        "args": [],
+        "uci": {
+          "name": "Forklift v1.1.0",
+          "author": "Alfie Corthine",
+          "options": [
+            {
+              "name": "Hash",
+              "type": "spin",
+              "default": "256",
+              "min": 1,
+              "max": 4096
+            },
+            {
+              "name": "Threads",
+              "type": "spin",
+              "default": "1",
+              "min": 1,
+              "max": 24
+            },
+            {
+              "name": "Move Overhead",
+              "type": "spin",
+              "default": "25",
+              "min": 0,
+              "max": 5000
+            },
+            {
+              "name": "Clear Hash",
+              "type": "button"
+            },
+            {
+              "name": "EvalFile",
+              "type": "string",
+              "default": "<empty>"
+            },
+            {
+              "name": "Use NNUE",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "NNUE Weight",
+              "type": "spin",
+              "default": "100",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "name": "ProbCut",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "Singular Extensions",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "Singular Proof Budget",
+              "type": "spin",
+              "default": "0",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        },
+        "configurationProbe": {
+          "successful": true,
+          "exitCode": 0,
+          "uciOk": true,
+          "readyOk": true,
+          "nnueConfirmationRequired": true,
+          "nnueConfirmed": true,
+          "errors": []
+        },
+        "configuredOptions": [
+          {
+            "name": "Hash",
+            "value": "128"
+          },
+          {
+            "name": "Threads",
+            "value": "1"
+          },
+          {
+            "name": "NNUE Weight",
+            "value": "100"
+          },
+          {
+            "name": "EvalFile",
+            "value": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610161\\direct\\model.nnue"
+          },
+          {
+            "name": "Use NNUE",
+            "value": "true"
+          }
+        ]
+      }
+    ],
+    "openings": {
+      "path": "E:\\Dev\\Chess-Engine\\.tools\\openings\\UHO_4060_v4.epd",
+      "sha256": "3f499996ff0b674a04f85f2634811d102dd53b5115841e8f11d18e1f550ba2ca",
+      "paired": true,
+      "order": "random"
+    },
+    "cutechess": {
+      "path": "E:\\Dev\\Chess-Engine\\.tools\\cutechess-windows\\cutechess-1.5.1-win64\\cutechess-cli.exe",
+      "sha256": "8889f9582dc688c567704cf083f6025baf77f791cde903698c70b3420caf5d7e"
+    },
+    "artifacts": {
+      "pgn": "E:\\Dev\\Forklift-Research\\matches\\joint-20270101\\fused-match\\games.pgn",
+      "log": "E:\\Dev\\Forklift-Research\\matches\\joint-20270101\\fused-match\\match.log",
+      "result": "E:\\Dev\\Forklift-Research\\matches\\joint-20270101\\fused-match\\result.json"
+    }
+  },
+  "analysis": {
+    "pairScores": [
+      1,
+      0.75,
+      0.75,
+      0.5,
+      0.25,
+      0.5,
+      0.25,
+      0,
+      0.75,
+      0.75,
+      0.75,
+      0.5,
+      0.25,
+      0.25,
+      0.5,
+      1,
+      0.5,
+      0.75,
+      0.25,
+      0.25,
+      1,
+      1,
+      0,
+      0.5,
+      0.5,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.25,
+      0.5,
+      1,
+      0.5,
+      0.5,
+      0.25,
+      0.75,
+      0
+    ],
+    "score": 0.5625,
+    "interval95": [
+      0.46875,
+      0.65
+    ],
+    "result": {
+      "schemaVersion": 1,
+      "completed": true,
+      "processExitCode": 0,
+      "expectedGames": 80,
+      "finishedGames": 80,
+      "score": {
+        "candidateWins": 29,
+        "baselineWins": 19,
+        "draws": 32,
+        "candidateScore": 0.563,
+        "games": 80
+      },
+      "elo": {
+        "difference": 43.7,
+        "uncertainty": 59.6,
+        "losPercent": 92.6,
+        "drawRatioPercent": 40,
+        "display": "43.7 +/- 59.6"
+      },
+      "sprt": {
+        "enabled": false,
+        "decision": "disabled"
+      },
+      "terminations": {
+        "Black wins by adjudication": 18,
+        "White wins by adjudication": 28,
+        "Draw by fifty moves rule": 1,
+        "Draw by 3-fold repetition": 29,
+        "Draw by insufficient mating material": 1,
+        "Draw by adjudication": 1,
+        "White mates": 2
+      },
+      "failures": {
+        "timeForfeits": 0,
+        "crashes": 0,
+        "illegalMoves": 0,
+        "disconnects": 0
+      },
+      "completedAt": "2027-01-01T17:20:57+00:00",
+      "manifest": "E:\\Dev\\Forklift-Research\\matches\\joint-20270101\\fused-match\\manifest.json",
+      "pgn": "E:\\Dev\\Forklift-Research\\matches\\joint-20270101\\fused-match\\games.pgn",
+      "log": "E:\\Dev\\Forklift-Research\\matches\\joint-20270101\\fused-match\\match.log"
+    },
+    "pgnSha256": "872a348ecfe58eeaa3529adeb42f9fd27e1fe0e95b62f9fac221f3b8e98293b2"
+  }
+}
