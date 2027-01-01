@@ -166,6 +166,14 @@ std::string expectedResidualKernel(const Fixture& fixture){
     (defined(__SSE2__) || defined(_M_X64) || \
     (defined(_M_IX86_FP) && _M_IX86_FP >= 2))
     vectorized = fixture.activationScale <= std::numeric_limits<int16_t>::max() && fixture.hidden * 2 >= 8;
+#if defined(__AVX2__)
+    int64_t directBound = std::abs(static_cast<int64_t>(fixture.outputBias));
+    for(auto weight : fixture.direct){
+        directBound += static_cast<int64_t>(fixture.activationScale) * std::abs(static_cast<int64_t>(weight));
+    }
+    if(vectorized && fixture.hidden % 16 == 0 && fixture.residualHidden == 8 && certified == 8
+       && directBound <= std::numeric_limits<int32_t>::max()) return "+residual-fused-avx2";
+#endif
 #endif
     if(certified == fixture.residualHidden) return vectorized ? "+residual-sse2" : "+residual32";
     return vectorized ? "+residual-mixed-sse2-64" : "+residual-mixed32-64";
@@ -571,6 +579,14 @@ int main(){
             for(const u32 residual : {1U, 3U, 8U, 32U}) check(patterned(hidden, residual));
         }
         checkResidualRowBoundaries(check);
+        check(patterned(16, 8));
+        check(patterned(256, 8));
+        Fixture unsafeRow = patterned(16, 8);
+        unsafeRow.residualBias[3] = std::numeric_limits<int32_t>::min();
+        check(unsafeRow);
+        Fixture unsafeDirect = patterned(16, 8);
+        unsafeDirect.outputBias = std::numeric_limits<int32_t>::max();
+        check(unsafeDirect);
         // Exercise the end of both fixed scratch representations: packed
         // int16 at A=32767, then int32 at A=32768. One odd maximum tail and
         // one exact maximum width are enough; keep their sample set bounded.

@@ -171,6 +171,22 @@ public:
             boundedResidual32_[neuron] = residualBound <= std::numeric_limits<int32_t>::max();
             boundedResidual32Count_ += boundedResidual32_[neuron] ? 1U : 0U;
         }
+#if defined(FORKLIFT_NNUE_HAS_AVX2)
+        packedR8_.clear();
+        if(!packedOutput_.empty() && residualHiddenSize_ == 8 && boundedResidual32Count_ == 8){
+            // Tile by input block, then neuron. Each block shares its clipped
+            // activations across all nine outputs without a scratch buffer.
+            packedR8_.resize(residualWeights_.size());
+            for(size_t i = 0; i < outputWeightCount; i += 16){
+                for(size_t n = 0; n < 8; ++n){
+                    const auto* w = residualWeights_.data() + n * outputWeightCount + i;
+                    auto* dest = packedR8_.data() + 8 * i + 16 * n;
+                    const auto v = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(w));
+                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(dest), _mm256_permute4x64_epi64(v, 0xd8));
+                }
+            }
+        }
+#endif
         updateOutputKernelName();
         source_ = path.string();
         return true;
@@ -192,6 +208,7 @@ public:
         outputWeights_.clear();
 #if defined(FORKLIFT_NNUE_HAS_AVX2)
         packedOutput_.clear();
+        packedR8_.clear();
 #endif
         residualBias_.clear();
         residualWeights_.clear();
@@ -225,11 +242,16 @@ public:
             return evaluate(board);
         }
 
+        const int64_t divisor = static_cast<int64_t>(hiddenScale_) * outputScale_;
         int64_t output;
 #if defined(FORKLIFT_NNUE_FORCE_REFERENCE)
         output = outputScalar<int64_t>(firstAccumulator.data(), secondAccumulator.data());
 #else
 #if defined(FORKLIFT_NNUE_HAS_AVX2)
+        if(!packedR8_.empty()){
+            output = outputFusedR8(firstAccumulator.data(), secondAccumulator.data());
+            return static_cast<int>(std::clamp<int64_t>(output / divisor, -32000, 32000));
+        }
         if(!packedOutput_.empty()){
             output = outputAvx2(firstAccumulator.data(), secondAccumulator.data());
         } else
@@ -254,7 +276,6 @@ public:
             output += outputResidual(firstAccumulator.data(), secondAccumulator.data());
 #endif
         }
-        const int64_t divisor = static_cast<int64_t>(hiddenScale_) * outputScale_;
         return static_cast<int>(std::clamp<int64_t>(output / divisor, -32000, 32000));
     }
 
@@ -357,6 +378,45 @@ private:
     }
 
 #if defined(FORKLIFT_NNUE_HAS_AVX2)
+    static int32_t horizontalSum(__m256i total){
+        auto sum = _mm_add_epi32(_mm256_castsi256_si128(total), _mm256_extracti128_si256(total, 1));
+        sum = _mm_add_epi32(sum, _mm_srli_si128(sum, 8));
+        sum = _mm_add_epi32(sum, _mm_srli_si128(sum, 4));
+        return _mm_cvtsi128_si32(sum);
+    }
+
+    int64_t outputFusedR8(const int32_t* first, const int32_t* second) const {
+        const auto zero = _mm256_setzero_si256();
+        const auto ceiling = _mm256_set1_epi16(static_cast<int16_t>(hiddenScale_));
+        __m256i sums[8]{};
+        auto direct = zero;
+        for(size_t side = 0; side < 2; ++side){
+            const int32_t* input = side == 0 ? first : second;
+            for(size_t i = 0; i < hiddenSize_; i += 16){
+                const size_t offset = side * hiddenSize_ + i;
+                const auto lo = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(input + i));
+                const auto hi = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(input + i + 8));
+                const auto positive = _mm256_max_epi16(_mm256_packs_epi32(lo, hi), zero);
+                const auto values = _mm256_min_epi16(positive, ceiling);
+                const auto dot = [&](const int16_t* weights){
+                    return _mm256_madd_epi16(values, _mm256_loadu_si256(reinterpret_cast<const __m256i*>(weights)));
+                };
+                direct = _mm256_add_epi32(direct, dot(packedOutput_.data() + offset));
+                const int16_t* block = packedR8_.data() + 8 * offset;
+                for(size_t n = 0; n < 8; ++n){
+                    sums[n] = _mm256_add_epi32(sums[n], dot(block + 16 * n));
+                }
+            }
+        }
+        int64_t result = horizontalSum(direct) + outputBias_;
+        for(size_t n = 0; n < 8; ++n){
+            const int32_t sum = horizontalSum(sums[n]) + residualBias_[n];
+            const auto act = std::clamp(sum / residualWeightScale_, 0, hiddenScale_);
+            result += static_cast<int64_t>(act) * residualOutputWeights_[n];
+        }
+        return result;
+    }
+
     int32_t outputAvx2(const int32_t* first, const int32_t* second) const {
         const auto zero = _mm256_setzero_si256();
         const auto ceiling = _mm256_set1_epi16(static_cast<int16_t>(hiddenScale_));
@@ -373,11 +433,7 @@ private:
             b = _mm256_add_epi32(b, dot(second + i, packedOutput_.data() + hiddenSize_ + i));
         }
         // The absolute-bound certificate covers all lanes and partial sums.
-        const auto total = _mm256_add_epi32(a, b);
-        auto sum = _mm_add_epi32(_mm256_castsi256_si128(total), _mm256_extracti128_si256(total, 1));
-        sum = _mm_add_epi32(sum, _mm_srli_si128(sum, 8));
-        sum = _mm_add_epi32(sum, _mm_srli_si128(sum, 4));
-        return _mm_cvtsi128_si32(sum) + outputBias_;
+        return horizontalSum(_mm256_add_epi32(a, b)) + outputBias_;
     }
 #endif
 
@@ -392,6 +448,10 @@ private:
             outputKernelName_ = "sse2";
 #if defined(FORKLIFT_NNUE_HAS_AVX2)
             if(!packedOutput_.empty()) outputKernelName_ = "avx2";
+            if(!packedR8_.empty()){
+                outputKernelName_ += "+residual-fused-avx2";
+                return;
+            }
 #endif
         }
 #endif
@@ -665,6 +725,7 @@ private:
     std::vector<int16_t> outputWeights_;
 #if defined(FORKLIFT_NNUE_HAS_AVX2)
     std::vector<int16_t> packedOutput_;
+    std::vector<int16_t> packedR8_;
 #endif
     std::vector<int32_t> residualBias_;
     std::vector<int16_t> residualWeights_;
