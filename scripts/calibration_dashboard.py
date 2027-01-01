@@ -880,9 +880,19 @@ def campaign_signature(configuration: dict[str, object]) -> tuple[object, ...]:
     candidate = candidate if isinstance(candidate, dict) else {}
     stockfish = configuration.get("stockfish")
     stockfish = stockfish if isinstance(stockfish, dict) else {}
+    network = candidate.get("network")
+    network = network if isinstance(network, dict) else {}
     return (
         candidate.get("commit") or candidate.get("selector"),
+        candidate.get("sha256"),
+        network.get("sha256"),
+        tuple(candidate.get("args") or ()),
+        tuple(candidate.get("options") or ()),
         stockfish.get("sha256"),
+        tuple(stockfish.get("args") or ()),
+        tuple(stockfish.get("options") or ()),
+        configuration.get("openings"),
+        bool(configuration.get("rungSeeds")),
         configuration.get("timeControl"),
         configuration.get("threads"),
         configuration.get("hashMb"),

@@ -52,6 +52,16 @@ class CalibrationDashboardTests(unittest.TestCase):
             self.assertEqual(snapshot["stages"][1]["state"], "interrupted")
             self.assertEqual(json.loads((root / "series.json").read_text()), value)
 
+    def test_ladder_history_distinguishes_models_and_options(self):
+        base = {"selector": "engine.exe", "network": {"sha256": "aaa"}, "sha256": "bbb"}
+        signature = dashboard.campaign_signature({"candidate": base})
+        for other in ({"candidate": {**base, "network": {"sha256": "ccc"}}},
+                      {"candidate": {**base, "options": ["NNUE Weight=10"]}},
+                      {"candidate": {**base, "sha256": "ddd"}},
+                      {"candidate": base, "stockfish": {"options": ["Skill Level=3"]}},
+                      {"candidate": base, "rungSeeds": {"2550": 2550}}):
+            self.assertNotEqual(signature, dashboard.campaign_signature(other))
+
     def test_live_failure_counts_ignore_summary_duplicates(self):
         log = 'Finished game 97 (NNUE vs Classical): 0-1 {White disconnects}\n  "Loss: White disconnects": 1\nFinished game 98 (A vs B): 1-0 {Black loses on time}\n'
         failures = dashboard.live_failures(log)
