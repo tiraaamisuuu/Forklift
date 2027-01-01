@@ -39,6 +39,7 @@ class ExecuteConfig:
     max_positions: int = 16
     max_seconds: float = 60.0
     hash_mb: int = 16
+    quarantine_bounds: bool = False
 
 
 def effective_identity(board: chess.Board) -> str:
@@ -308,6 +309,7 @@ def execute_plan(config: ExecuteConfig, *, engine_factory: Callable[..., Any] | 
                               "budget": {"requestedAttemptNodes": 0, "observedActualNodes": 0,
                                          "unknownActualCostAttempts": 0, "actualNodeTotalCertified": True},
                               "budgetEquivalenceClaim": False, "strengthEvidence": False,
+                              "quarantinedBounds": 0, "usableCpLabels": 0,
                               "coldIsolation": "fresh process per query; Threads=1; explicit Hash/Clear Hash; game token forces ucinewgame",
                               "wallCapPolicy": "cooperative UCI-stream polling; bounded startup/configure/quit; close own transport on failure"}
     write_json_atomic(output / "execution.json", report)
@@ -362,12 +364,19 @@ def execute_plan(config: ExecuteConfig, *, engine_factory: Callable[..., Any] | 
                     raise ValueError("teacher did not report actual nodes; actual cost is unknown")
                 attempt["actualNodes"] = nodes
                 attempt["analysis"] = _score_record(info, board)
-                if attempt["analysis"]["lowerbound"] or attempt["analysis"]["upperbound"]:
-                    attempt["analysis"]["usableCpLabel"] = False
-                    raise ValueError("bounded teacher scores are not exact labels")
                 if "scoreKind" not in attempt["analysis"]:
                     raise ValueError("teacher did not supply an exact CP-or-mate score")
-                attempt["status"] = "complete"
+                if attempt["analysis"]["lowerbound"] or attempt["analysis"]["upperbound"]:
+                    attempt["analysis"]["usableCpLabel"] = False
+                    if not config.quarantine_bounds:
+                        raise ValueError("bounded teacher scores are not exact labels")
+                    # No early 'continue': the actual cost cap must still be checked.
+                    attempt["status"] = "quarantined"
+                    report["quarantinedBounds"] += 1
+                    report["comparable"] = False
+                else:
+                    attempt["status"] = "complete"
+                    report["usableCpLabels"] += int(attempt["analysis"]["usableCpLabel"])
             except BaseException as error:
                 info = getattr(error, "observed_info", info)
                 nodes = info.get("observed_nodes", info.get("nodes"))
@@ -411,7 +420,7 @@ def execute_plan(config: ExecuteConfig, *, engine_factory: Callable[..., Any] | 
                 raise ValueError("source PGN changed during execution")
         if _checked_sha256(Path(__file__), deadline) != report["lineage"]["executorSha256"]:
             raise ValueError("executor source changed during execution")
-        report["status"] = "complete"
+        report["status"] = "finished_with_exclusions" if report["quarantinedBounds"] else "complete"
         return report
     except BaseException as error:
         report.update(status="incomplete", error=str(error) or type(error).__name__,
@@ -431,6 +440,8 @@ def parse_args() -> ExecuteConfig:
     parser.add_argument("--max-positions", type=int, default=16)
     parser.add_argument("--max-seconds", type=float, default=60)
     parser.add_argument("--hash-mb", type=int, default=16)
+    parser.add_argument("--quarantine-bounds", action="store_true",
+                        help="Retain and charge bounds as exclusions. Never retry or replace them.")
     return ExecuteConfig(**vars(parser.parse_args()))
 
 

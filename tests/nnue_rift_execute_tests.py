@@ -188,6 +188,28 @@ class RiftExecuteTests(unittest.TestCase):
             self.assertFalse(report["attempts"][0]["analysis"]["usableCpLabel"])
             self.assertTrue(teacher.closed)
 
+    def test_quarantine_charges_without_retry_or_accepting_bound(self) -> None:
+        for cap in (100, 200):
+            with self.subTest(cap=cap), tempfile.TemporaryDirectory() as directory:
+                config = replace(fixture(Path(directory)), quarantine_bounds=True, max_nodes=cap)
+                teacher = FakeTeacher([{"nodes": 110, "depth": 3, "upperbound": True,
+                                        "score": chess.engine.PovScore(chess.engine.Cp(-10), chess.BLACK)}])
+                factory = lambda *args, **kwargs: teacher
+                if cap == 100:
+                    with self.assertRaisesRegex(ValueError, "overshot the hard cap"):
+                        execute.execute_plan(config, engine_factory=factory)
+                else:
+                    execute.execute_plan(config, engine_factory=factory)
+                report = json.loads((config.output / "execution.json").read_text())
+                self.assertEqual(report["status"], "incomplete" if cap == 100 else "finished_with_exclusions")
+                self.assertEqual(report["budget"]["observedActualNodes"], 110)
+                self.assertEqual(len(report["attempts"]), 1)
+                self.assertEqual(report["quarantinedBounds"], 1)
+                self.assertEqual(report["usableCpLabels"], 0)
+                self.assertFalse(report["comparable"])
+                self.assertEqual(report["attempts"][0]["status"], "quarantined")
+                self.assertFalse(report["attempts"][0]["analysis"]["usableCpLabel"])
+
     def test_missing_nodes_are_unknown_cost_and_never_silently_zero(self) -> None:
         with tempfile.TemporaryDirectory(prefix="rift-execute-unknown-") as directory:
             config = fixture(Path(directory))
