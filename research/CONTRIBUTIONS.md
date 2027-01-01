@@ -51,24 +51,19 @@ compare appropriate baselines across independent data/training seeds.
   isolation, legal TT identity, path limits and NNUE parity. No equal-time
   strength promotion yet.
 
-## Accurate CV wording
+## Engineering evidence and reporting
 
-Example implementation statement:
+Forklift combines experimental search budgeting, leakage-aware NNUE sampling
+and exact vectorized inference. The [certified output study](../docs/results/2026-10-13-nnue-certified-output.md)
+measured a 23.25% median paired throughput gain on a Ryzen 9 5900X. Ten
+pairs used four positions and preserved the search tree. The host was shared.
+This measurement concerns inference cost during search. Playing strength
+requires separate equal-time games.
 
-> Designed and implemented experimental compute-budgeted chess search and
-> leakage-aware NNUE teacher sampling in C++17/Python, with exact vectorized
-> inference, cross-platform sanitizers and reproducible experiment manifests.
-
-Example measured statement:
-
-> Measured a 23% additional NNUE search-throughput gain across ten paired,
-> identical-tree four-position benchmarks on a Ryzen 9 5900X; preserved raw
-> evidence and shared-host limitations.
-
-Do not describe PBSS/RIFT as novel published algorithms, the toy payoff as a
-training result, faster search as a measured Elo gain, or Forklift as stronger
-than Stockfish. Contributions are collaborative, AI-assisted development; any
-paper must follow its venue's authorship/disclosure policies.
+PBSS and RIFT remain research prototypes. The toy payoff is a simulation.
+Neither establishes a training gain, literature novelty or Stockfish parity.
+For this collaborative work, credit each contributor's actual role and
+follow the venue's authorship, tool-use and disclosure requirements.
 
 ## Next substantive experiments
 

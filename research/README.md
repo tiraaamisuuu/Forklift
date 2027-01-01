@@ -11,7 +11,7 @@ interrupted runs. Preparing this evidence does not establish novelty.
 
 The [contribution ledger](CONTRIBUTIONS.md) distinguishes newly implemented
 Forklift designs (PBSS and the RIFT selector) from established techniques,
-records qualified evidence, and provides accurate paper/CV wording. It links
+records qualified evidence, and sets limits on publishable claims. It links
 the full design notes, scoped prior-art reviews and negative pilot outcomes.
 
 ## Current research signal
