@@ -885,6 +885,32 @@ void testSingularExtensions(const Zobrist& zobrist){
            "aborted exclusion searches must unwind all temporary state");
 }
 
+void testQuiescenceReuse(const Zobrist& zobrist){
+    auto ctx = std::make_unique<SearchContext>();
+    ctx->hardTimeLimitMs = 60000;
+    ctx->start = std::chrono::steady_clock::now();
+    for(const auto fen : {
+        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "1r2k3/P7/8/8/8/8/8/4K3 w - - 0 1",
+        "4k3/8/8/3q4/4P3/8/8/4K3 w - - 0 1",
+        "7k/6Q1/5K2/8/8/8/8/8 b - - 10 1"}){
+        Board b;
+        b.setZobrist(&zobrist);
+        expect(b.loadFEN(fen), "leaf reuse board");
+        const u64 hash = b.hash;
+        ctx->repetition = {hash};
+        ctx->stats = {};
+        const int normal = quiescence(b, *ctx, -INF, INF, 1);
+        const auto nodes = ctx->stats.qnodes;
+        ctx->stats = {};
+        const int reused = quiescence(b, *ctx, -INF, INF, 1, evaluateClassical(b));
+        expect(normal == reused && nodes == ctx->stats.qnodes, "same cached leaf score and tree");
+        expect(!ctx->stop && ctx->activeScratch == 0 && b.toFEN() == fen && b.hash == hash &&
+               ctx->repetition.size() == 1, "quiescence scratch and board restored");
+    }
+}
+
 void testSearchPlySafety(const Zobrist& zobrist){
     static_assert(sizeof(StagedMovePicker) < 128,
                   "recursive move picker must not embed large stack arrays");
@@ -1112,6 +1138,7 @@ int main(){
     testStagedMovePicker(zobrist);
     testProbCut(zobrist);
     testSingularExtensions(zobrist);
+    testQuiescenceReuse(zobrist);
     testSearchPlySafety(zobrist);
     testSearchDeadlineAndBudget(zobrist);
     testClockTimeManagement(zobrist);

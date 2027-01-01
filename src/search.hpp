@@ -43,11 +43,17 @@ inline void accumulateSearchWork(SearchStats& aggregate, const SearchStats& work
 }
 
 enum class MoveStage : u8;
+struct ScoredMove { int score; Move move; };
+
+inline bool higherMoveScore(const ScoredMove& lhs, const ScoredMove& rhs){
+    return lhs.score > rhs.score;
+}
 
 // Reused heap storage, indexed by active call nesting (not chess ply: IID and
 // null verification can re-enter at the same ply). Pointers stay stable on growth.
 struct SearchScratch {
     std::array<MoveList, 3> lists;
+    FixedList<ScoredMove, 320> tactical;
     std::array<int, 320> scores{};
     std::array<MoveStage, 320> stages{};
 };
@@ -410,14 +416,11 @@ inline void updateHistoryValue(int& entry, int bonus){
 
 template<typename MoveContainer, typename Scorer>
 inline void sortMovesByScore(MoveContainer& moves, Scorer scorer){
-    struct ScoredMove { int score; Move move; };
     thread_local std::vector<ScoredMove> scored;
     scored.clear();
     if(scored.capacity() < 256) scored.reserve(256);
     for(const Move& move : moves) scored.push_back(ScoredMove{scorer(move), move});
-    std::sort(scored.begin(), scored.end(), [](const ScoredMove& lhs, const ScoredMove& rhs){
-        return lhs.score > rhs.score;
-    });
+    std::sort(scored.begin(), scored.end(), higherMoveScore);
     for(size_t index = 0; index < scored.size(); index++) moves[index] = scored[index].move;
 }
 
@@ -529,7 +532,10 @@ inline bool isThreefoldRepetition(const Board& bd, const SearchContext& ctx){
     return false;
 }
 
-inline int quiescence(Board& bd, SearchContext& ctx, int alpha, int beta, int ply){
+// Only negamax entering quiescence on its unchanged board can supply a
+// static evaluation. All descendant positions recompute their own score.
+inline int quiescence(Board& bd, SearchContext& ctx, int alpha, int beta, int ply,
+                      std::optional<int> knownStand = std::nullopt){
     if(timeUp(ctx)) return 0;
     SearchScratchScope scratch(ctx);
     ctx.stats.qnodes++;
@@ -586,7 +592,7 @@ inline int quiescence(Board& bd, SearchContext& ctx, int alpha, int beta, int pl
         return best;
     }
 
-    int stand = evaluatePosition(bd, ctx, ply);
+    const int stand = knownStand ? *knownStand : evaluatePosition(bd, ctx, ply);
     if(stand >= beta) return stand;
     if(stand > alpha) alpha = stand;
 
@@ -597,12 +603,14 @@ inline int quiescence(Board& bd, SearchContext& ctx, int alpha, int beta, int pl
     bd.genPseudoTacticalMoves(pseudo);
 #endif
 
-    auto& moves = scratch.frame().lists[1];
+    auto& moves = scratch.frame().tactical;
+    moves.clear();
     moves.reserve(pseudo.size());
     for(const Move& m : pseudo){
         if(!(m.isCapture || m.isEnPassant || m.promo != PieceType::None)) continue;
 
-        if(!m.isEnPassant && m.promo == PieceType::None){
+        const bool pruneCapture = !m.isEnPassant && m.promo == PieceType::None;
+        if(pruneCapture){
             int victim = 0;
             if(m.isCapture){
                 const Piece v = bd.at(m.to);
@@ -612,24 +620,19 @@ inline int quiescence(Board& bd, SearchContext& ctx, int alpha, int beta, int pl
             if(stand + victim + deltaMargin < alpha){
                 continue;
             }
-
-            // Deeply losing exchanges rarely improve a quiet stand-pat score.
-            // Keep a small negative allowance for tactical uncertainty while
-            // removing obviously bad captures before ordering and recursion.
-            if(staticExchangeEvaluation(bd, m) < -80){
-                continue;
-            }
         }
-        moves.push_back(m);
+        // Keep the same SEE threshold and promotion/EP exceptions. Score
+        // survivors once in generation order, before the existing sort.
+        const int see = staticExchangeEvaluation(bd, m);
+        if(pruneCapture && see < -80) continue;
+        int score = see * 8 + mvvLvaScore(bd, m);
+        if(m.promo != PieceType::None) score += 2000 + pieceValue(m.promo);
+        moves.push_back({score, m});
     }
 
-    sortMovesByScore(moves, [&](const Move& move){
-        int score = staticExchangeEvaluation(bd, move) * 8 + mvvLvaScore(bd, move);
-        if(move.promo != PieceType::None) score += 2000 + pieceValue(move.promo);
-        return score;
-    });
-
-    for(const Move& m : moves){
+    if(moves.size() > 1) std::sort(moves.begin(), moves.end(), higherMoveScore);
+    for(const ScoredMove& candidate : moves){
+        const Move& m = candidate.move;
         Undo u{};
         if(!bd.makeMove(m, u)) continue;
         advanceNnue(bd, u, ctx, ply);
@@ -741,13 +744,14 @@ inline int negamax(Board& bd, SearchContext& ctx, int depth, int alpha, int beta
     }
 
     if(depth <= 0){
-        return quiescence(bd, ctx, alpha, beta, ply);
+        return quiescence(bd, ctx, alpha, beta, ply,
+                          inCheck ? std::nullopt : std::optional<int>(staticEval));
     }
 
     if(!excludedNode && !inCheck && !pvNode && depth <= 2){
         const int razorMargin = 180 + 120 * depth;
         if(staticEval + razorMargin <= alpha){
-            return quiescence(bd, ctx, alpha, beta, ply);
+            return quiescence(bd, ctx, alpha, beta, ply, staticEval);
         }
     }
 
