@@ -1,0 +1,256 @@
+{
+  "baseline": "e9f57326b3e170cb64b148ed6ec8a66a646ee51e",
+  "hypothesis": "Independent iterative deepening with a common TT uses idle cores and reduces wall time to a fixed completed depth versus the existing root queue. Increased work alone does not establish stronger play.",
+  "candidate": "Optional Independent Workers with one leader, staggered helpers, shared hash, private search state. The leader uses single-thread aspiration windows. The comparison tests this bundle, not a pure scheduling effect.",
+  "networkSha256": "00ddd7cc60a4190bf52940c5430354fc5d71fc19b02e588b8de6215b1b798daf",
+  "hashMiB": 128,
+  "source": "2027-01-01 R8 fast ladder. Shuffle 72 games with R8 as White using seed 202701032. Take one non-check position with >=8 legal moves per distinct opening. Target piece counts 28, 19 and 9 within three, 11/11/10 positions. Start from FEN only.",
+  "seed": 202701033,
+  "threads": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "budgetMs": 350,
+  "depth": 10,
+  "primary": "Six threads, paired per-position median ratio of elapsed wall time to complete depth 10 (control divided by candidate), includes UCI and helper join, excludes setup and clear. Report incomplete depths separately and account for all trials.",
+  "secondary": "Fixed time on all thread counts. Report summed nodes per wall second, process CPU per wall second, completed depths, deadline excess and agreement with fixed Stockfish 18 AVX2 searches at 120000 nodes. Agreement is a proxy only. Cold searches, randomised paired order within positions. Single-thread fixed-depth scores, moves and nodes must agree. Bootstrap 10000 paired draws by position.",
+  "screen": "At six threads require >=4 CPU seconds per second, median fixed depth ratio >1 and no safety or one-thread regressions before a playing pilot. Report reference disagreement even if adverse. No default change from a pilot.",
+  "match": {
+    "games": 40,
+    "timeControl": "4+0.04",
+    "threads": 6,
+    "hashMiB": 128,
+    "concurrency": 2,
+    "seed": 202701034,
+    "openings": "UHO_4060_v4.epd random, colour reversed",
+    "analysis": "Fixed sample exploratory screen with no early stopping. Report all games and technical failures and opening-pair bootstrap score interval. No rating or promotion claim."
+  },
+  "positions": [
+    {
+      "source": "rung-2800",
+      "round": "1",
+      "ply": 32,
+      "fen": "1k3r2/1pn2r2/p2p2pb/1p1Ppp1p/1P5P/P2PPBP1/2RNKP2/2R5 w - - 0 17",
+      "pieces": 26
+    },
+    {
+      "source": "rung-2800",
+      "round": "1",
+      "ply": 1,
+      "fen": "r1bqkbnr/5ppp/p1pp4/P3p3/4P3/3B4/1PP2PPP/RNBQ1RK1 b kq - 0 1",
+      "pieces": 28
+    },
+    {
+      "source": "rung-2300",
+      "round": "1",
+      "ply": 15,
+      "fen": "r1bq1knr/ppB2pp1/5n1p/1NPp4/3Pp3/P7/1P1Q1PPP/R3KB1R b KQ - 6 8",
+      "pieces": 28
+    },
+    {
+      "source": "rung-2300",
+      "round": "1",
+      "ply": 7,
+      "fen": "r1bqk2r/ppB1p1bp/5pp1/3p3R/2pP4/2P1P3/PP1N1PP1/R2QKB2 b Qkq - 1 4",
+      "pieces": 28
+    },
+    {
+      "source": "rung-2550",
+      "round": "1",
+      "ply": 23,
+      "fen": "2kr1bb1/1p5r/n6p/2P1ppp1/2P3P1/4PN2/PB1NBPP1/RR4K1 b - - 0 12",
+      "pieces": 25
+    },
+    {
+      "source": "rung-2550",
+      "round": "1",
+      "ply": 4,
+      "fen": "r2qkb1r/ppp2pp1/2np4/4n2p/2b1P3/2N3QP/PPPBNPP1/R3KB1R w KQkq - 0 3",
+      "pieces": 30
+    },
+    {
+      "source": "rung-2550",
+      "round": "1",
+      "ply": 5,
+      "fen": "1rb1kb1r/1p3ppp/p1n1pn2/2Pq4/2N5/2P1BP2/PP4PP/R2QKBNR b KQk - 0 3",
+      "pieces": 29
+    },
+    {
+      "source": "rung-2550",
+      "round": "1",
+      "ply": 21,
+      "fen": "r1qr2k1/1p1bnpb1/2nQp1Np/2P1P1pP/p1B3P1/4BN2/PP3P2/3RK2R b K - 3 11",
+      "pieces": 29
+    },
+    {
+      "source": "rung-2800",
+      "round": "1",
+      "ply": 3,
+      "fen": "r1bq1rk1/pp1n1ppp/3P1n2/3Pp3/8/1Q3P2/PB1PP1PP/R3KBNR b KQ - 0 2",
+      "pieces": 28
+    },
+    {
+      "source": "rung-2300",
+      "round": "1",
+      "ply": 6,
+      "fen": "r1b1kb1r/pp1n1p2/1q1Pp2p/6p1/4N3/2P2N2/PP3PPP/R2QKB1R w KQkq - 3 4",
+      "pieces": 27
+    },
+    {
+      "source": "rung-2800",
+      "round": "1",
+      "ply": 21,
+      "fen": "5rk1/p1pn1p1p/1p3bp1/n2Pp3/1q2P2P/1PNQ1PN1/P5P1/3RK2R b K - 0 11",
+      "pieces": 26
+    },
+    {
+      "source": "rung-2800",
+      "round": "1",
+      "ply": 28,
+      "fen": "3r4/pbp1kr2/2pp2Q1/7P/3bP3/8/PPP2P2/R3K2R w KQ - 0 15",
+      "pieces": 19
+    },
+    {
+      "source": "rung-2800",
+      "round": "1",
+      "ply": 46,
+      "fen": "6kr/1Q3pN1/p5p1/1q2B2p/1P1P3P/2n2B2/P4PP1/2R3K1 w - - 1 24",
+      "pieces": 20
+    },
+    {
+      "source": "rung-2300",
+      "round": "1",
+      "ply": 25,
+      "fen": "r4rk1/4bppp/p2p1n2/8/2B1P3/4B3/qPR2PPP/3QR1K1 b - - 1 13",
+      "pieces": 22
+    },
+    {
+      "source": "rung-2300",
+      "round": "1",
+      "ply": 33,
+      "fen": "r4k2/pp1n2rp/3NRq2/3P1N1P/2p2P2/2P3p1/PPQ5/2KR4 b - - 3 17",
+      "pieces": 22
+    },
+    {
+      "source": "rung-2800",
+      "round": "1",
+      "ply": 70,
+      "fen": "3r2k1/5q2/2p4p/1nPn1pp1/1PQ1p2P/6P1/1R1B1PBK/8 w - - 0 36",
+      "pieces": 20
+    },
+    {
+      "source": "rung-2800",
+      "round": "1",
+      "ply": 58,
+      "fen": "3kr3/2p2p2/2Qpqp2/pPb5/5P2/2R3NP/3K4/8 w - - 6 30",
+      "pieces": 16
+    },
+    {
+      "source": "rung-2550",
+      "round": "1",
+      "ply": 54,
+      "fen": "5k2/3R4/pb1nr2p/2p3p1/6P1/P1P4P/1P1N4/3K4 w - - 2 28",
+      "pieces": 16
+    },
+    {
+      "source": "rung-2300",
+      "round": "1",
+      "ply": 44,
+      "fen": "8/2pk1pr1/3p1pn1/r3p3/2B1PnPp/2PPB2P/1R3P2/1R3K2 w - - 7 23",
+      "pieces": 22
+    },
+    {
+      "source": "rung-2800",
+      "round": "1",
+      "ply": 99,
+      "fen": "8/3p2pk/3Pp3/pp2Qp1p/2p2P1P/Bq6/n7/K3R3 b - - 9 50",
+      "pieces": 18
+    },
+    {
+      "source": "rung-2550",
+      "round": "1",
+      "ply": 44,
+      "fen": "3qkb1r/1p1b2pp/p3ppP1/3P3P/2P2Q2/8/P3RPB1/4R1K1 w k - 0 23",
+      "pieces": 22
+    },
+    {
+      "source": "rung-2300",
+      "round": "1",
+      "ply": 65,
+      "fen": "1r3r1k/3R1B2/3R2pp/ppp2p2/Pn5P/1P2P1P1/5P2/6K1 b - - 1 33",
+      "pieces": 20
+    },
+    {
+      "source": "rung-2550",
+      "round": "1",
+      "ply": 78,
+      "fen": "1R6/P1P5/5p1k/7p/3N4/6B1/5Pp1/6K1 w - - 2 40",
+      "pieces": 11
+    },
+    {
+      "source": "rung-2800",
+      "round": "1",
+      "ply": 64,
+      "fen": "3r1k2/R7/2p2N2/PP6/3P4/8/2n3PP/6K1 w - - 1 33",
+      "pieces": 12
+    },
+    {
+      "source": "rung-2300",
+      "round": "1",
+      "ply": 56,
+      "fen": "5Q2/5rpk/p6p/3P4/8/N4P2/6PP/6K1 w - - 0 29",
+      "pieces": 12
+    },
+    {
+      "source": "rung-2300",
+      "round": "1",
+      "ply": 80,
+      "fen": "8/p1k1p3/8/Npn1rP2/6B1/5K1P/8/8 w - - 0 41",
+      "pieces": 11
+    },
+    {
+      "source": "rung-2800",
+      "round": "1",
+      "ply": 153,
+      "fen": "1k6/8/1P1R4/3P4/3K4/8/8/2r5 b - - 24 77",
+      "pieces": 6
+    },
+    {
+      "source": "rung-2550",
+      "round": "1",
+      "ply": 68,
+      "fen": "2Q5/4r1k1/p4p2/5R2/3P3P/P5P1/5PK1/8 w - - 1 35",
+      "pieces": 12
+    },
+    {
+      "source": "rung-2550",
+      "round": "1",
+      "ply": 83,
+      "fen": "8/5pk1/5b2/5R2/6q1/5p2/2B2B2/1KN5 b - - 11 42",
+      "pieces": 10
+    },
+    {
+      "source": "rung-2550",
+      "round": "1",
+      "ply": 57,
+      "fen": "8/1k2n3/3p4/3PR2p/1PR5/6PP/6K1/r7 b - - 0 29",
+      "pieces": 12
+    },
+    {
+      "source": "rung-2550",
+      "round": "1",
+      "ply": 60,
+      "fen": "3r2k1/5p2/3r2p1/3PR3/6P1/7P/5P2/1R4K1 w - - 1 31",
+      "pieces": 12
+    },
+    {
+      "source": "rung-2300",
+      "round": "1",
+      "ply": 95,
+      "fen": "2Q5/2p5/3b2n1/8/1p1P3p/8/1P3k2/7K b - - 1 48",
+      "pieces": 10
+    }
+  ]
+}
