@@ -1,0 +1,140 @@
+{
+  "binarySha256": "600453ead796be1296fd1a5676be1a35c62845db8c1b4ade02272a5bbcd8f83e",
+  "networkSha256": "00ddd7cc60a4190bf52940c5430354fc5d71fc19b02e588b8de6215b1b798daf",
+  "threads": 6,
+  "hashMiB": 256,
+  "timeLimitMs": 2000,
+  "fens": [
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "r2q1rk1/pp2bppp/2np1n2/2p1p1B1/2P1P3/2NP1N2/PP2QPPP/R4RK1 w - - 0 10",
+    "r1bq1rk1/pp2bppp/2n1pn2/2pp4/2P5/2NP1NP1/PP2PPBP/R1BQ1RK1 w - - 0 9",
+    "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1"
+  ],
+  "order": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    1,
+    2,
+    3,
+    0
+  ],
+  "firstWallFraction": 0.7842729215506353,
+  "poolWallFraction": 0.21505221484056455,
+  "firstNodeFraction": 0.5910477844600593,
+  "results": [
+    {
+      "index": 0,
+      "wallNs": 2000750200,
+      "firstNs": 1578830500,
+      "poolNs": 420431900,
+      "firstNodes": 1508052,
+      "nodes": 2695005,
+      "depth": 15
+    },
+    {
+      "index": 1,
+      "wallNs": 2000773300,
+      "firstNs": 1139179500,
+      "poolNs": 860351200,
+      "firstNodes": 1115466,
+      "nodes": 3598097,
+      "depth": 14
+    },
+    {
+      "index": 2,
+      "wallNs": 2000859000,
+      "firstNs": 1888956000,
+      "poolNs": 110572100,
+      "firstNodes": 1820651,
+      "nodes": 2209748,
+      "depth": 16
+    },
+    {
+      "index": 3,
+      "wallNs": 2000900600,
+      "firstNs": 1765766300,
+      "poolNs": 233662900,
+      "firstNodes": 1714634,
+      "nodes": 2001593,
+      "depth": 21
+    },
+    {
+      "index": 4,
+      "wallNs": 2000927600,
+      "firstNs": 1883826100,
+      "poolNs": 115760800,
+      "firstNodes": 1770032,
+      "nodes": 1938945,
+      "depth": 20
+    },
+    {
+      "index": 5,
+      "wallNs": 2000756300,
+      "firstNs": 1816282700,
+      "poolNs": 183281100,
+      "firstNodes": 2041230,
+      "nodes": 2609043,
+      "depth": 16
+    },
+    {
+      "index": 6,
+      "wallNs": 2000735700,
+      "firstNs": 1403332700,
+      "poolNs": 596212000,
+      "firstNodes": 1356413,
+      "nodes": 3146544,
+      "depth": 13
+    },
+    {
+      "index": 7,
+      "wallNs": 2000753100,
+      "firstNs": 852504900,
+      "poolNs": 1146968700,
+      "firstNodes": 865751,
+      "nodes": 3249285,
+      "depth": 14
+    },
+    {
+      "index": 8,
+      "wallNs": 2001091500,
+      "firstNs": 1310714100,
+      "poolNs": 688812500,
+      "firstNodes": 1262837,
+      "nodes": 3296927,
+      "depth": 13
+    },
+    {
+      "index": 9,
+      "wallNs": 2000711500,
+      "firstNs": 1860802700,
+      "poolNs": 138447700,
+      "firstNodes": 1981458,
+      "nodes": 2453697,
+      "depth": 16
+    },
+    {
+      "index": 10,
+      "wallNs": 2000717600,
+      "firstNs": 1944204900,
+      "poolNs": 55226700,
+      "firstNodes": 1926907,
+      "nodes": 2030526,
+      "depth": 22
+    },
+    {
+      "index": 11,
+      "wallNs": 2000912100,
+      "firstNs": 1385905000,
+      "poolNs": 613652100,
+      "firstNodes": 1337552,
+      "nodes": 2410981,
+      "depth": 14
+    }
+  ]
+}

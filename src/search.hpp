@@ -25,6 +25,12 @@ struct SearchStats {
     int configuredThreads=1;
     int workersUsed=1;
     int hardwareThreads=1;
+#if defined(FORKLIFT_ROOT_TIMING)
+    // Wall time in disjoint phases, including a partially searched last depth.
+    std::chrono::nanoseconds firstMoveTime{};
+    std::chrono::nanoseconds remainingMovesTime{};
+    u64 firstMoveNodes=0;
+#endif
 };
 
 // Work is real even when a root move was interrupted before obtaining a score.
@@ -1381,7 +1387,16 @@ inline Move searchBestMoveParallel(Board& bd, SearchContext& ctx, int maxDepth, 
 
         // Establish a trustworthy alpha before splitting the remaining root moves.
         const size_t firstIndex = order.front();
+#if defined(FORKLIFT_ROOT_TIMING)
+        const auto firstStart = std::chrono::steady_clock::now();
+#endif
         searchRootMove(0, firstIndex, -INF, true);
+#if defined(FORKLIFT_ROOT_TIMING)
+        const auto splitStart = std::chrono::steady_clock::now();
+        ctx.stats.firstMoveTime += std::chrono::duration_cast<std::chrono::nanoseconds>(
+            splitStart - firstStart);
+        ctx.stats.firstMoveNodes += depthNodes[firstIndex] + depthQNodes[firstIndex];
+#endif
         std::atomic<int> sharedAlpha{scores[firstIndex]};
         std::atomic<size_t> nextIndex{1};
 
@@ -1404,6 +1419,10 @@ inline Move searchBestMoveParallel(Board& bd, SearchContext& ctx, int maxDepth, 
             });
         }
 
+#if defined(FORKLIFT_ROOT_TIMING)
+        ctx.stats.remainingMovesTime += std::chrono::duration_cast<std::chrono::nanoseconds>(
+            std::chrono::steady_clock::now() - splitStart);
+#endif
         bool incomplete = false;
         int localBest = -INF;
         size_t localBestIdx = 0;
