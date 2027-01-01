@@ -1,0 +1,16 @@
+{
+  "purpose": "Compress the trained R8 score into a direct HalfKP head selected by material count",
+  "studySha256": "93db4ece19f3e0817e8064c675e8391be93d3f913b6087c5351987c7cca2a329",
+  "seeds": [202610161, 202610162],
+  "train": "250000 fixed training rows from the earlier metadata manifest, recomputing integer features for each R8 backbone",
+  "target": "R8 quantized residual contribution in centipawns before final truncation",
+  "controls": ["matched October direct", "full R8", "one global linear projection on the R8 transformer"],
+  "fit": "ridge least squares with bias on normalized clipped activations, lambda 1 for global fit and 5 toward global for each local fit",
+  "buckets": "four groups of eight total pieces including kings, clamped to 1 through 32",
+  "evaluation": "32000 parent validation rows excluding prior head validation, head test and October joint diagnostic games and effective identities. Reused parent so exploratory.",
+  "drawSeed": 20270101,
+  "primary": "paired quantized WDL Brier vs matched direct, mean over two seeds then 1000 whole-game resamples",
+  "success": "both seed point estimates improve over direct and aggregate upper 95% interval is negative. Separately compare local vs global for the value of buckets.",
+  "deployment": "Require integer C++ parity and measure speed separately. Never replace the verified source automatically.",
+  "novelty": "Uses established knowledge distillation and material-dependent evaluation. No priority claim."
+}
