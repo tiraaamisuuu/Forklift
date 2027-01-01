@@ -1,0 +1,36 @@
+{
+  "purpose": "Independent exploratory equal-time comparison of trained R8 vs direct after AVX2 fusion. Earlier candidate screen remains closed.",
+  "budget": "Fixed 80 games, 40 colour-reversed openings, no sequential stop, no automatic extension or promotion.",
+  "build": "7f383f0",
+  "engineSha256": "6c6e5f223e84605e8c5e14b16f7f1b2247940dfaf7e360f734d95724507b4f00",
+  "candidate": {
+    "name": "R8",
+    "model": "R8",
+    "sha256": "00ddd7cc60a4190bf52940c5430354fc5d71fc19b02e588b8de6215b1b798daf"
+  },
+  "baseline": {
+    "name": "Direct",
+    "model": "trained direct",
+    "sha256": "6d520c5b936b4494dea6136efaf97ec98a62e80c6402ed5348f6ccd7a62e37a9"
+  },
+  "seed": 202610161,
+  "nnueWeight": 100,
+  "threads": 1,
+  "hashMiB": 128,
+  "match": {
+    "pairedOpenings": 40,
+    "games": 80,
+    "seed": 202701015,
+    "book": "UHO_4060_v4.epd",
+    "bookSha256": "3f499996ff0b674a04f85f2634811d102dd53b5115841e8f11d18e1f550ba2ca",
+    "timeControl": "5+0.05",
+    "concurrency": 4,
+    "adjudication": "compare_engines.py defaults",
+    "requireZeroTechnicalFailures": true
+  },
+  "analysis": {
+    "openingBootstrapSeed": 202701016,
+    "openingBootstrapResamples": 10000,
+    "primary": "R8 score with paired-opening percentile interval. Exclude technical failures by invalidating entire screen."
+  }
+}
