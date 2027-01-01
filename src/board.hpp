@@ -312,12 +312,15 @@ struct Board {
         return isSquareAttacked(k, other(c));
     }
 
-    template<typename MoveContainer>
-    void genPseudoMoves(MoveContainer& out) const {
+    template<bool TacticalOnly, typename MoveContainer>
+    void genPseudoMovesImpl(MoveContainer& out) const {
         out.clear();
         Color us = stm;
 
         auto push = [&](int from, int to, bool cap=false, bool ep=false, bool castle=false, PieceType promo=PieceType::None){
+            if constexpr(TacticalOnly){
+                if(!(cap || ep || promo != PieceType::None)) return;
+            }
             Move m;
             m.from=(u8)from; m.to=(u8)to;
             m.isCapture=cap; m.isEnPassant=ep; m.isCastle=castle; m.promo=promo;
@@ -343,7 +346,7 @@ struct Board {
                             push(i, one, false, false, false, PieceType::Rook);
                             push(i, one, false, false, false, PieceType::Bishop);
                             push(i, one, false, false, false, PieceType::Knight);
-                        } else {
+                        } else if constexpr(!TacticalOnly){
                             push(i, one);
                             if(r==startRank){
                                 int twoR = r + 2*dir;
@@ -419,6 +422,7 @@ struct Board {
                     }
                 }
 
+                if constexpr(!TacticalOnly){
                 if(us==Color::White && i==4){
                     if((castling & 0b0001) && isNone(b[5]) && isNone(b[6]) &&
                        b[7].t==PieceType::Rook && b[7].c==Color::White){
@@ -451,8 +455,21 @@ struct Board {
                             push(60,58,false,false,true);
                     }
                 }
+                }
             }
         }
+    }
+
+    template<typename MoveContainer>
+    void genPseudoMoves(MoveContainer& out) const {
+        genPseudoMovesImpl<false>(out);
+    }
+
+    // The ordered capture/EP/promotion subsequence of full pseudo generation.
+    // Legality and quiescence pruning still belong to their existing callers.
+    template<typename MoveContainer>
+    void genPseudoTacticalMoves(MoveContainer& out) const {
+        genPseudoMovesImpl<true>(out);
     }
 
     bool makeMove(const Move& m, Undo& u){

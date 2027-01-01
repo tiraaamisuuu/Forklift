@@ -591,7 +591,11 @@ inline int quiescence(Board& bd, SearchContext& ctx, int alpha, int beta, int pl
     if(stand > alpha) alpha = stand;
 
     auto& pseudo = scratch.frame().lists[0];
+#if defined(FORKLIFT_REFERENCE_TACTICALGEN)
     bd.genPseudoMoves(pseudo);
+#else
+    bd.genPseudoTacticalMoves(pseudo);
+#endif
 
     auto& moves = scratch.frame().lists[1];
     moves.reserve(pseudo.size());
