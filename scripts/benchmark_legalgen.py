@@ -69,9 +69,13 @@ def signature(run: dict) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("reference_tools", "candidate_tools", "reference_diagnostics", "candidate_diagnostics",
-                 "nnue", "book", "output"):
+    for name in ("reference_tools", "candidate_tools", "nnue", "book", "output"):
         parser.add_argument("--" + name.replace("_", "-"), required=True, type=Path)
+    parser.add_argument("--reference-diagnostics", type=Path)
+    parser.add_argument("--candidate-diagnostics", type=Path)
+    parser.add_argument("--exploratory-reference-commit",
+                        help="Compare production binaries across commits without legality-only timers or gate")
+    parser.add_argument("--host-condition", help="Required for exploratory runs")
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--depth", type=int, default=12)
     parser.add_argument("--breadth-depth", type=int, default=10)
@@ -81,6 +85,12 @@ def main() -> None:
     parser.add_argument("--ceiling-ms", type=int, default=30000)
     parser.add_argument("--max-seconds", type=float, default=900)
     args = parser.parse_args()
+    exploratory = bool(args.exploratory_reference_commit)
+    if exploratory:
+        if not args.host_condition or args.reference_diagnostics or args.candidate_diagnostics:
+            parser.error("exploratory runs require host conditions and uninstrumented tools only")
+    elif not args.reference_diagnostics or not args.candidate_diagnostics or args.host_condition:
+        parser.error("the fixed legality protocol requires both diagnostics and a quiet host")
     if not (1 <= args.trials <= 15 and 1 <= args.breadth_count <= 64
             and min(args.depth, args.breadth_depth, args.ceiling_ms) > 0
             and 0 < args.max_seconds <= 1800):
@@ -90,8 +100,9 @@ def main() -> None:
         parser.error("output exists; preserve prior evidence")
     paths = {name: getattr(args, name + "_tools").resolve(strict=True)
              for name in ("reference", "candidate")}
-    paths.update({name + "-diagnostics": getattr(args, name + "_diagnostics").resolve(strict=True)
-                  for name in ("reference", "candidate")})
+    if not exploratory:
+        paths.update({name + "-diagnostics": getattr(args, name + "_diagnostics").resolve(strict=True)
+                      for name in ("reference", "candidate")})
     network, book = args.nnue.resolve(strict=True), args.book.resolve(strict=True)
     if any(not path.is_file() for path in (*paths.values(), network, book)):
         parser.error("inputs must be files")
@@ -119,8 +130,12 @@ def main() -> None:
                                 warmupsPerBinaryAndEvaluator=1, maximumWallSeconds=args.max_seconds,
                                 order="alternate evaluators and within-pair binary order; fixed seven paired trials",
                                 interpretation="same-tree elapsed cost, not Elo; diagnostic timers are attribution only",
-                                hostCondition="quiet host, no concurrent project build/training/test workloads"),
+                                hostCondition=args.host_condition or "quiet host, no concurrent project build/training/test workloads"),
                   runs=[])
+    if exploratory:
+        report["binarySourceCommitDeclared"] = dict(reference=args.exploratory_reference_commit,
+                                                     candidate=args.source_commit)
+        report["protocol"]["exploratory"] = True
     expected: dict[tuple, list[dict]] = {}
 
     def persist() -> None:
@@ -174,9 +189,10 @@ def main() -> None:
                 pair = ("reference", "candidate") if index % 2 == 0 else ("candidate", "reference")
                 for binary in pair:
                     run(binary, evaluator, "breadth", index, all_fens[book_index])
-        for evaluator in ("nnue", "classical"):
-            for binary in ("reference-diagnostics", "candidate-diagnostics"):
-                run(binary, evaluator, "diagnostics", 0)
+        if not exploratory:
+            for evaluator in ("nnue", "classical"):
+                for binary in ("reference-diagnostics", "candidate-diagnostics"):
+                    run(binary, evaluator, "diagnostics", 0)
         for name, path in paths.items():
             if sha256(path) != report["binaries"][name]["sha256"]:
                 raise RuntimeError(f"binary changed during benchmark: {name}")
@@ -196,8 +212,9 @@ def main() -> None:
                                                   medianTimeReductionPercent=100 * (1 - ratio),
                                                   impliedSameTreeNpsGainPercent=100 * (1 / ratio - 1))
         primary = report["results"]["nnue"]
-        report["preregisteredSpeedGatePassed"] = (primary["medianTimeReductionPercent"] >= 2
-                                                  and primary["fasterPairs"] >= 6)
+        if not exploratory:
+            report["preregisteredSpeedGatePassed"] = (primary["medianTimeReductionPercent"] >= 2
+                                                      and primary["fasterPairs"] >= 6)
         report["state"] = "complete"
     except BaseException as error:
         report.update(state="failed", error=str(error) or type(error).__name__)
