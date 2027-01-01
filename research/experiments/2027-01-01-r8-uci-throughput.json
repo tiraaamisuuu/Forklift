@@ -1,0 +1,1030 @@
+{
+  "generic": {
+    "sha256": {
+      "forklift": "6c6e5f223e84605e8c5e14b16f7f1b2247940dfaf7e360f734d95724507b4f00",
+      "stockfish": "9bde420202717ce083412027fbfb8c5c935b537591d712be8a8a8bae92f6e8d6",
+      "network": "00ddd7cc60a4190bf52940c5430354fc5d71fc19b02e588b8de6215b1b798daf"
+    },
+    "fens": [
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "r2q1rk1/pp2bppp/2np1n2/2p1p1B1/2P1P3/2NP1N2/PP2QPPP/R4RK1 w - - 0 10",
+      "r1bq1rk1/pp2bppp/2n1pn2/2pp4/2P5/2NP1NP1/PP2PPBP/R1BQ1RK1 w - - 0 9",
+      "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1"
+    ],
+    "hashMiB": 256,
+    "secondsPerPosition": 1,
+    "warmupSeconds": 0.15,
+    "engineReportedNodes": true,
+    "probe": {
+      "successful": true,
+      "exitCode": 0,
+      "uciOk": true,
+      "readyOk": true,
+      "nnueConfirmationRequired": true,
+      "nnueConfirmed": true,
+      "errors": []
+    },
+    "runs": [
+      {
+        "engine": "forklift",
+        "threads": 1,
+        "trial": 0,
+        "positions": [
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 903107,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.0839983000005304
+          },
+          {
+            "position": 1,
+            "best": "f1b1",
+            "nodes": 1031334,
+            "seconds": 1,
+            "depth": 11,
+            "wallSeconds": 1.0800930000004882
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 989399,
+            "seconds": 1,
+            "depth": 14,
+            "wallSeconds": 1.089179200000217
+          },
+          {
+            "position": 3,
+            "best": "b4c4",
+            "nodes": 940009,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.0870212000008905
+          }
+        ],
+        "nps": 965962
+      },
+      {
+        "engine": "stockfish",
+        "threads": 1,
+        "trial": 0,
+        "positions": [
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 370433,
+            "seconds": 1,
+            "depth": 19,
+            "wallSeconds": 1.0379480000010517
+          },
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 397866,
+            "seconds": 1,
+            "depth": 21,
+            "wallSeconds": 1.0383211000007577
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 457525,
+            "seconds": 1.001,
+            "depth": 20,
+            "wallSeconds": 1.0355498000026273
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 886290,
+            "seconds": 1,
+            "depth": 20,
+            "wallSeconds": 1.0320321999970474
+          }
+        ],
+        "nps": 527897
+      },
+      {
+        "engine": "stockfish",
+        "threads": 6,
+        "trial": 0,
+        "positions": [
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 2322416,
+            "seconds": 1,
+            "depth": 21,
+            "wallSeconds": 1.0478866000012204
+          },
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 2289503,
+            "seconds": 1.001,
+            "depth": 18,
+            "wallSeconds": 1.0488379999987956
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 2309576,
+            "seconds": 1,
+            "depth": 18,
+            "wallSeconds": 1.0472960999977659
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 5113289,
+            "seconds": 1,
+            "depth": 35,
+            "wallSeconds": 1.048991700001352
+          }
+        ],
+        "nps": 3007944
+      },
+      {
+        "engine": "forklift",
+        "threads": 6,
+        "trial": 0,
+        "positions": [
+          {
+            "position": 0,
+            "best": "d2d4",
+            "nodes": 1298679,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.0806728999996267
+          },
+          {
+            "position": 1,
+            "best": "a2a4",
+            "nodes": 1515837,
+            "seconds": 1,
+            "depth": 12,
+            "wallSeconds": 1.084442899998976
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 1388379,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.086019900001702
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 885985,
+            "seconds": 1,
+            "depth": 18,
+            "wallSeconds": 1.0861102000017127
+          }
+        ],
+        "nps": 1272220
+      },
+      {
+        "engine": "forklift",
+        "threads": 6,
+        "trial": 1,
+        "positions": [
+          {
+            "position": 1,
+            "best": "a2a4",
+            "nodes": 1913911,
+            "seconds": 1,
+            "depth": 12,
+            "wallSeconds": 1.0885048999989522
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 1326870,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.0966363000006822
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 1026970,
+            "seconds": 1,
+            "depth": 18,
+            "wallSeconds": 1.0825450000011188
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 1313230,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.0952580000011949
+          }
+        ],
+        "nps": 1395245
+      },
+      {
+        "engine": "stockfish",
+        "threads": 6,
+        "trial": 1,
+        "positions": [
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 2427621,
+            "seconds": 1.001,
+            "depth": 20,
+            "wallSeconds": 1.0535321999996086
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 2274775,
+            "seconds": 1.001,
+            "depth": 17,
+            "wallSeconds": 1.04763549999916
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 4820055,
+            "seconds": 1.001,
+            "depth": 35,
+            "wallSeconds": 1.0479556000027515
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 2299244,
+            "seconds": 1,
+            "depth": 19,
+            "wallSeconds": 1.0528040999997756
+          }
+        ],
+        "nps": 2953209
+      },
+      {
+        "engine": "stockfish",
+        "threads": 1,
+        "trial": 1,
+        "positions": [
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 524757,
+            "seconds": 1,
+            "depth": 22,
+            "wallSeconds": 1.0322323000000324
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 460023,
+            "seconds": 1,
+            "depth": 20,
+            "wallSeconds": 1.0348121999995783
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 822118,
+            "seconds": 1,
+            "depth": 18,
+            "wallSeconds": 1.0349645000023884
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 467344,
+            "seconds": 1,
+            "depth": 19,
+            "wallSeconds": 1.0337229000033403
+          }
+        ],
+        "nps": 568560
+      },
+      {
+        "engine": "forklift",
+        "threads": 1,
+        "trial": 1,
+        "positions": [
+          {
+            "position": 1,
+            "best": "f1b1",
+            "nodes": 1017254,
+            "seconds": 1,
+            "depth": 11,
+            "wallSeconds": 1.0884415000000445
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 1020887,
+            "seconds": 1,
+            "depth": 14,
+            "wallSeconds": 1.0891994000012346
+          },
+          {
+            "position": 3,
+            "best": "b4c4",
+            "nodes": 933609,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.0919651000003796
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 978627,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.0878569999986212
+          }
+        ],
+        "nps": 987594
+      },
+      {
+        "engine": "forklift",
+        "threads": 1,
+        "trial": 2,
+        "positions": [
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 1124051,
+            "seconds": 1,
+            "depth": 14,
+            "wallSeconds": 1.0882940000010421
+          },
+          {
+            "position": 3,
+            "best": "b4c4",
+            "nodes": 839145,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.0870757000011508
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 996035,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.0826292999990983
+          },
+          {
+            "position": 1,
+            "best": "f1b1",
+            "nodes": 907181,
+            "seconds": 1,
+            "depth": 11,
+            "wallSeconds": 1.087536099999852
+          }
+        ],
+        "nps": 966603
+      },
+      {
+        "engine": "stockfish",
+        "threads": 1,
+        "trial": 2,
+        "positions": [
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 451674,
+            "seconds": 1.001,
+            "depth": 20,
+            "wallSeconds": 1.0376560000004247
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 814285,
+            "seconds": 1.001,
+            "depth": 18,
+            "wallSeconds": 1.0361212999996496
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 410681,
+            "seconds": 1.001,
+            "depth": 19,
+            "wallSeconds": 1.033436100002291
+          },
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 451258,
+            "seconds": 1,
+            "depth": 21,
+            "wallSeconds": 1.0376374000006763
+          }
+        ],
+        "nps": 531576
+      },
+      {
+        "engine": "stockfish",
+        "threads": 6,
+        "trial": 2,
+        "positions": [
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 2276448,
+            "seconds": 1.001,
+            "depth": 20,
+            "wallSeconds": 1.048112399999809
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 5136257,
+            "seconds": 1,
+            "depth": 34,
+            "wallSeconds": 1.0478259999981674
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 2241628,
+            "seconds": 1.001,
+            "depth": 18,
+            "wallSeconds": 1.0497800999983156
+          },
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 2432834,
+            "seconds": 1,
+            "depth": 18,
+            "wallSeconds": 1.0506526999997732
+          }
+        ],
+        "nps": 3020282
+      },
+      {
+        "engine": "forklift",
+        "threads": 6,
+        "trial": 2,
+        "positions": [
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 1263213,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.0928104999984498
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 965615,
+            "seconds": 1,
+            "depth": 18,
+            "wallSeconds": 1.090082099999563
+          },
+          {
+            "position": 0,
+            "best": "d2d4",
+            "nodes": 1308647,
+            "seconds": 1,
+            "depth": 14,
+            "wallSeconds": 1.087220099998376
+          },
+          {
+            "position": 1,
+            "best": "a2a4",
+            "nodes": 2027100,
+            "seconds": 1,
+            "depth": 12,
+            "wallSeconds": 1.085247499999241
+          }
+        ],
+        "nps": 1391144
+      }
+    ],
+    "medianNps": {
+      "forklift-1": 966603,
+      "stockfish-1": 531576,
+      "stockfish-6": 3007944,
+      "forklift-6": 1391144
+    }
+  },
+  "avx2": {
+    "sha256": {
+      "forklift": "6c6e5f223e84605e8c5e14b16f7f1b2247940dfaf7e360f734d95724507b4f00",
+      "stockfish": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+      "network": "00ddd7cc60a4190bf52940c5430354fc5d71fc19b02e588b8de6215b1b798daf"
+    },
+    "fens": [
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "r2q1rk1/pp2bppp/2np1n2/2p1p1B1/2P1P3/2NP1N2/PP2QPPP/R4RK1 w - - 0 10",
+      "r1bq1rk1/pp2bppp/2n1pn2/2pp4/2P5/2NP1NP1/PP2PPBP/R1BQ1RK1 w - - 0 9",
+      "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1"
+    ],
+    "hashMiB": 256,
+    "secondsPerPosition": 1,
+    "warmupSeconds": 0.15,
+    "engineReportedNodes": true,
+    "probe": {
+      "successful": true,
+      "exitCode": 0,
+      "uciOk": true,
+      "readyOk": true,
+      "nnueConfirmationRequired": true,
+      "nnueConfirmed": true,
+      "errors": []
+    },
+    "runs": [
+      {
+        "engine": "forklift",
+        "threads": 1,
+        "trial": 0,
+        "positions": [
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 879299,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.0800888999947347
+          },
+          {
+            "position": 1,
+            "best": "f1b1",
+            "nodes": 1068198,
+            "seconds": 1,
+            "depth": 11,
+            "wallSeconds": 1.076140099998156
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 1067990,
+            "seconds": 1,
+            "depth": 14,
+            "wallSeconds": 1.0720398999983445
+          },
+          {
+            "position": 3,
+            "best": "b4c4",
+            "nodes": 1004777,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.0675264000019524
+          }
+        ],
+        "nps": 1005066
+      },
+      {
+        "engine": "stockfish",
+        "threads": 1,
+        "trial": 0,
+        "positions": [
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 931251,
+            "seconds": 1,
+            "depth": 21,
+            "wallSeconds": 1.0267731999992975
+          },
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 812018,
+            "seconds": 1,
+            "depth": 23,
+            "wallSeconds": 1.0281137999991188
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 735676,
+            "seconds": 1,
+            "depth": 21,
+            "wallSeconds": 1.030498100000841
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 1355540,
+            "seconds": 1,
+            "depth": 27,
+            "wallSeconds": 1.0306544999984908
+          }
+        ],
+        "nps": 958621
+      },
+      {
+        "engine": "stockfish",
+        "threads": 6,
+        "trial": 0,
+        "positions": [
+          {
+            "position": 0,
+            "best": "d2d4",
+            "nodes": 4399538,
+            "seconds": 1,
+            "depth": 22,
+            "wallSeconds": 1.0385987999979989
+          },
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 4321294,
+            "seconds": 1,
+            "depth": 21,
+            "wallSeconds": 1.0412872999950196
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 4245348,
+            "seconds": 1,
+            "depth": 23,
+            "wallSeconds": 1.0378939000001992
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 7948553,
+            "seconds": 1,
+            "depth": 32,
+            "wallSeconds": 1.040708699998504
+          }
+        ],
+        "nps": 5228683
+      },
+      {
+        "engine": "forklift",
+        "threads": 6,
+        "trial": 0,
+        "positions": [
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 1489173,
+            "seconds": 1,
+            "depth": 14,
+            "wallSeconds": 1.0802572999964468
+          },
+          {
+            "position": 1,
+            "best": "a2a4",
+            "nodes": 1787596,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.0843471000043792
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 1473727,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.0670595999981742
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 1013506,
+            "seconds": 1,
+            "depth": 18,
+            "wallSeconds": 1.0695627000022796
+          }
+        ],
+        "nps": 1441000
+      },
+      {
+        "engine": "forklift",
+        "threads": 6,
+        "trial": 1,
+        "positions": [
+          {
+            "position": 1,
+            "best": "f1d1",
+            "nodes": 1712953,
+            "seconds": 1,
+            "depth": 12,
+            "wallSeconds": 1.079327600004035
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 1287367,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.0849121999999625
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 1048115,
+            "seconds": 1,
+            "depth": 17,
+            "wallSeconds": 1.074785899996641
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 1146292,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.080925299997034
+          }
+        ],
+        "nps": 1298682
+      },
+      {
+        "engine": "stockfish",
+        "threads": 6,
+        "trial": 1,
+        "positions": [
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 4385398,
+            "seconds": 1.001,
+            "depth": 21,
+            "wallSeconds": 1.040363800006162
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 4152503,
+            "seconds": 1,
+            "depth": 20,
+            "wallSeconds": 1.0391681999972207
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 7469278,
+            "seconds": 1,
+            "depth": 36,
+            "wallSeconds": 1.043183300003875
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 4022523,
+            "seconds": 1,
+            "depth": 20,
+            "wallSeconds": 1.0432505999997375
+          }
+        ],
+        "nps": 5006174
+      },
+      {
+        "engine": "stockfish",
+        "threads": 1,
+        "trial": 1,
+        "positions": [
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 996197,
+            "seconds": 1,
+            "depth": 23,
+            "wallSeconds": 1.0296909999960917
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 922534,
+            "seconds": 1,
+            "depth": 22,
+            "wallSeconds": 1.0258867000011378
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 1462569,
+            "seconds": 1,
+            "depth": 29,
+            "wallSeconds": 1.0279584000018076
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 935492,
+            "seconds": 1,
+            "depth": 21,
+            "wallSeconds": 1.0270527000029688
+          }
+        ],
+        "nps": 1079198
+      },
+      {
+        "engine": "forklift",
+        "threads": 1,
+        "trial": 1,
+        "positions": [
+          {
+            "position": 1,
+            "best": "f1b1",
+            "nodes": 1037734,
+            "seconds": 1,
+            "depth": 11,
+            "wallSeconds": 1.0834608000004664
+          },
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 1154259,
+            "seconds": 1,
+            "depth": 14,
+            "wallSeconds": 1.0728582000010647
+          },
+          {
+            "position": 3,
+            "best": "b4c4",
+            "nodes": 946153,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.079683500000101
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 1093827,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.0740231000017957
+          }
+        ],
+        "nps": 1057993
+      },
+      {
+        "engine": "forklift",
+        "threads": 1,
+        "trial": 2,
+        "positions": [
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 1197011,
+            "seconds": 1,
+            "depth": 14,
+            "wallSeconds": 1.0771041000043624
+          },
+          {
+            "position": 3,
+            "best": "b4c4",
+            "nodes": 983273,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.0778477000058047
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 1061315,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.0840089000048465
+          },
+          {
+            "position": 1,
+            "best": "f1b1",
+            "nodes": 1037222,
+            "seconds": 1,
+            "depth": 11,
+            "wallSeconds": 1.073823500002618
+          }
+        ],
+        "nps": 1069705
+      },
+      {
+        "engine": "stockfish",
+        "threads": 1,
+        "trial": 2,
+        "positions": [
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 922534,
+            "seconds": 1,
+            "depth": 22,
+            "wallSeconds": 1.02693089999957
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 1431090,
+            "seconds": 1,
+            "depth": 28,
+            "wallSeconds": 1.0262554000000819
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 926663,
+            "seconds": 1,
+            "depth": 21,
+            "wallSeconds": 1.0273904999994556
+          },
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 810636,
+            "seconds": 1,
+            "depth": 23,
+            "wallSeconds": 1.0281461999984458
+          }
+        ],
+        "nps": 1022731
+      },
+      {
+        "engine": "stockfish",
+        "threads": 6,
+        "trial": 2,
+        "positions": [
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 4341599,
+            "seconds": 1,
+            "depth": 21,
+            "wallSeconds": 1.0396340999941458
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 7903800,
+            "seconds": 1,
+            "depth": 39,
+            "wallSeconds": 1.0414766000030795
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 4251097,
+            "seconds": 1.001,
+            "depth": 21,
+            "wallSeconds": 1.0424424999946496
+          },
+          {
+            "position": 1,
+            "best": "g5f6",
+            "nodes": 4455855,
+            "seconds": 1,
+            "depth": 21,
+            "wallSeconds": 1.0436102000021492
+          }
+        ],
+        "nps": 5236779
+      },
+      {
+        "engine": "forklift",
+        "threads": 6,
+        "trial": 2,
+        "positions": [
+          {
+            "position": 2,
+            "best": "c4d5",
+            "nodes": 1366002,
+            "seconds": 1,
+            "depth": 15,
+            "wallSeconds": 1.0685890000022482
+          },
+          {
+            "position": 3,
+            "best": "b4f4",
+            "nodes": 991305,
+            "seconds": 1,
+            "depth": 19,
+            "wallSeconds": 1.0747243000005255
+          },
+          {
+            "position": 0,
+            "best": "e2e4",
+            "nodes": 1231607,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.0764337000000523
+          },
+          {
+            "position": 1,
+            "best": "a2a4",
+            "nodes": 2147762,
+            "seconds": 1,
+            "depth": 13,
+            "wallSeconds": 1.0809991999994963
+          }
+        ],
+        "nps": 1434169
+      }
+    ],
+    "medianNps": {
+      "forklift-1": 1057993,
+      "stockfish-1": 1022731,
+      "stockfish-6": 5228683,
+      "forklift-6": 1434169
+    }
+  }
+}

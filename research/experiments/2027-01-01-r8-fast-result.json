@@ -1,0 +1,484 @@
+{
+  "plan": {
+    "candidate": "Forklift R8, seed 202610161, native AVX2 + IPO, engine revision 7f383f0",
+    "candidateSha256": "6c6e5f223e84605e8c5e14b16f7f1b2247940dfaf7e360f734d95724507b4f00",
+    "networkSha256": "00ddd7cc60a4190bf52940c5430354fc5d71fc19b02e588b8de6215b1b798daf",
+    "stockfishSha256": "9bde420202717ce083412027fbfb8c5c935b537591d712be8a8a8bae92f6e8d6",
+    "bookSha256": "3f499996ff0b674a04f85f2634811d102dd53b5115841e8f11d18e1f550ba2ca",
+    "rungs": [
+      2300,
+      2550,
+      2800
+    ],
+    "timeControl": "10+0.1",
+    "threads": 1,
+    "hashMb": 256,
+    "concurrency": 6,
+    "gamesPerRung": 48,
+    "seed": 202701020,
+    "seedRule": "base plus UCI_Elo, colour-reversed UHO pairs",
+    "extension": "Only if every rung scores above 50% or every rung below 50%, add one 48-game rung at 3000 or 2100 respectively.",
+    "primary": "Local Stockfish 18 UCI_Elo at 50% using linear interpolation between adjacent scores, following the historical fast ladder.",
+    "uncertainty": "10000 paired-opening bootstrap draws stratified by rating, percentile interval, count off-scale draws explicitly.",
+    "sensitivity": "Fit a decreasing logistic curve with free slope across all settings.",
+    "bootstrapSeed": 202701021,
+    "quality": "Check UCI settings, hashes, PGN totals and opposite colours. Exclude whole opening pairs affected by a technical failure and report exclusions. No early stopping.",
+    "scope": "Exploratory fast-clock pool on a shared Windows desktop, with below-normal process priority."
+  },
+  "scriptSha256": "9290b112bf8aa1e4d19b4f64bb9a87c314f138a7387d956bb33a2c0cd78c6d4d",
+  "rungs": [
+    {
+      "wins": 31,
+      "draws": 5,
+      "losses": 12,
+      "games": 48,
+      "score": 0.6979166666666666,
+      "pairs": {
+        "1r1qk1nr/pb1nppbp/1p1p2p1/2p5/P2P4/2P2NP1/1P2PPBP/RNBQR1K1 w k - 0 1": [
+          1,
+          1
+        ],
+        "r1b1k2r/1pqpbppp/p1n1p3/2p1P3/2P1N1n1/1P3N2/PB1P1PPP/R2QKB1R w KQkq - 0 1": [
+          1,
+          1
+        ],
+        "r1b1kbnr/pp1n1ppp/1q6/3p4/3Pp3/4B3/PPPN1PPP/RNQ1KB1R w KQkq - 0 1": [
+          1,
+          1
+        ],
+        "r1bq1rk1/ppp1b1pp/3p1n2/4np2/2P5/4P1P1/PP2NPBP/RNBQ1RK1 w - - 0 1": [
+          1,
+          0
+        ],
+        "r1bqk2r/1ppnnpb1/3p2pp/p2Pp3/2P1P1PP/2N1B3/PP3P2/R2QKBNR w KQkq - 0 1": [
+          0,
+          0
+        ],
+        "r1bqk2r/2pp2pp/p1nb1n2/1p2p3/B3P3/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 1": [
+          1,
+          1
+        ],
+        "r1bqk2r/pp2bppp/3p1nn1/2pPp1B1/4P2P/2PB1N2/PP3PP1/RN1QK2R w KQkq - 0 1": [
+          1,
+          0.5
+        ],
+        "r1bqk2r/pp2pp1p/5npb/3pB3/2pP4/2P1P3/PP1N1PPP/R2QKB1R w KQkq - 0 1": [
+          1,
+          0
+        ],
+        "r1bqk2r/pppnppbp/6p1/8/2pP3B/2P1PN2/P4PPP/R2QKB1R w KQkq - 0 1": [
+          1,
+          0.5
+        ],
+        "r1bqkb1r/2pn1ppp/p3pn2/P7/1pBP4/4PN2/1P3PPP/RNBQ1RK1 w kq - 0 1": [
+          1,
+          1
+        ],
+        "r1bqkb1r/pp3ppp/4pn2/2Pp4/6n1/2P1BN2/PP1N1PPP/R2QKB1R w KQkq - 0 1": [
+          1,
+          1
+        ],
+        "r2qk1nr/1b1nbppp/pp1pp3/2p5/3PPB2/2PB1N2/PP3PPP/RN1QR1K1 w kq - 0 1": [
+          1,
+          0
+        ],
+        "r2qk2r/ppp1bppp/2npbn2/8/2PNP3/2N5/PP3PPP/R1BQKB1R w KQkq - 0 1": [
+          1,
+          0
+        ],
+        "r2qk2r/pppn1ppp/2np4/2b1p2b/2B1P3/2PP1N1P/PP3PP1/RNBQR1K1 w kq - 0 1": [
+          0,
+          1
+        ],
+        "r2qkbnr/p4ppp/2pp4/4p3/2Pn4/2NB1P2/PP3PPP/R1BQK2R w KQkq - 0 1": [
+          1,
+          1
+        ],
+        "rn1qk1nr/ppp2ppp/4p1b1/4b3/3P2P1/2N5/PPP2PBP/R1BQK2R w KQkq - 0 1": [
+          1,
+          1
+        ],
+        "rn1qkbnr/pp2pppp/2bp4/1N6/2P1P3/4BN2/PP3PPP/R2QKB1R w KQkq - 0 1": [
+          1,
+          0.5
+        ],
+        "rn1qr1k1/ppp2ppp/3b1n2/3Pp2b/2B5/2N2N1P/PPPP1PP1/R1BQR1K1 w - - 0 1": [
+          1,
+          0
+        ],
+        "rn2k1nr/pp2ppb1/1qp3p1/3pPb2/3P3p/1QP2N2/PP1NBPPP/R1B1K2R w KQkq - 0 1": [
+          0,
+          0.5
+        ],
+        "rn2k2r/1bqpppbp/pp3np1/2pP4/2P5/2NBPN2/PP3PPP/R1BQ1RK1 w kq - 0 1": [
+          1,
+          0
+        ],
+        "rnb1k2r/pp1pqpp1/2pb1n1p/8/2PPp3/2N1PN2/PPQ2PPP/R1B1KB1R w KQkq - 0 1": [
+          1,
+          1
+        ],
+        "rnb1kb1r/pp1p1p2/4p2p/2q1P1p1/8/2P2N2/PP3PPP/RN1QKB1R w KQkq - 0 1": [
+          0.5,
+          1
+        ],
+        "rnbqkb1r/p2n1ppp/4p3/3pP3/1p1P1P2/8/PP2N1PP/R1BQKBNR w KQkq - 0 1": [
+          0,
+          1
+        ],
+        "rnbqkb1r/pp1n2pp/2pp4/4p1P1/2P5/2NPB2P/PP3P2/R2QKBNR w KQkq - 0 1": [
+          1,
+          0
+        ]
+      },
+      "excludedFens": [],
+      "rating": 2300,
+      "seed": 202703320,
+      "failures": {
+        "timeForfeits": 0,
+        "crashes": 0,
+        "illegalMoves": 0,
+        "disconnects": 0
+      },
+      "raw": {
+        "candidateWins": 31,
+        "baselineWins": 12,
+        "draws": 5,
+        "candidateScore": 0.698,
+        "games": 48
+      },
+      "started": "2027-01-01T17:26:49+00:00",
+      "completed": "2027-01-01T17:30:40+00:00",
+      "runner": "660183a8050ce78fc0af404af6520b4362f6e9e5",
+      "runnerDirty": false,
+      "host": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "system": "Windows",
+        "release": "11",
+        "machine": "AMD64",
+        "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "logicalCpuCount": 24
+      },
+      "cutechessSha256": "8889f9582dc688c567704cf083f6025baf77f791cde903698c70b3420caf5d7e",
+      "sha256": {
+        "manifest.json": "62b0a144683a0d29e72cf0b623279a481da9b0d80ba9ad4ae6afb69840b88005",
+        "games.pgn": "e03eea1cb408ecff5ebcfe6b5b8167ddd550dfab44c40e2310095def362027b5",
+        "result.json": "9c7a5236808539af5de29e602e275f7d8a20232f6c8cd12e3de5fc3829b4ad00",
+        "match.log": "bb284df8e885a35e5ac0034d91bc165f41e3b77e02b5be132f5ff9fa9253681a"
+      }
+    },
+    {
+      "wins": 23,
+      "draws": 9,
+      "losses": 16,
+      "games": 48,
+      "score": 0.5729166666666666,
+      "pairs": {
+        "1rb1kb1r/1pq2ppp/pNn1pn2/2Pp4/4P3/4BP2/PPP3PP/R2QKBNR w KQk - 0 1": [
+          1,
+          1
+        ],
+        "2kr1bnr/1pq1pppp/p1np4/2p5/2NPP3/2P2b2/PPQ1BPPP/R1B1K2R w KQ - 0 1": [
+          0.5,
+          1
+        ],
+        "r1b1k2r/1pqn1ppp/p1pbpn2/3p4/2PP4/1P1BPN2/PB3PPP/RN1Q1RK1 w kq - 0 1": [
+          1,
+          1
+        ],
+        "r1b1kb1r/1p2pppp/p4n2/2pP4/2Pnq3/5N2/PP2BPPP/RNBQK2R w KQkq - 0 1": [
+          1,
+          0.5
+        ],
+        "r1b1kn1r/ppq1bppp/2pp1n2/3Pp3/2P1P3/2NB2N1/PP3PPP/R1BQK2R w KQkq - 0 1": [
+          0.5,
+          1
+        ],
+        "r1bq1rk1/pp1n1pbp/3p1np1/2pPp1B1/4P3/2P2N2/PP1NBPPP/R2QK2R w KQ e6 0 1": [
+          0,
+          0
+        ],
+        "r1bq3r/ppppk1pp/2n5/2b1P1N1/3p2n1/2P5/PP3PPP/RNBQK2R w KQ - 0 1": [
+          0,
+          1
+        ],
+        "r1bqk1nr/3pppbp/p5p1/np6/3pP3/2N2N2/PPP2PPP/R1BQRBK1 w kq - 0 1": [
+          1,
+          0.5
+        ],
+        "r1bqk1nr/pp1p2pp/1bn2p2/4p3/1PBpP3/2P2N2/P4PPP/RNBQK2R w KQkq - 0 1": [
+          1,
+          0
+        ],
+        "r1bqk2r/pppnbppp/3p1n2/8/3QP3/2N1BP2/PPP3PP/R3KBNR w KQkq - 0 1": [
+          0,
+          0
+        ],
+        "r1bqr1k1/pppnbppp/3pp1n1/8/2PPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 0 1": [
+          1,
+          0.5
+        ],
+        "r2qk1nr/bpp2ppp/p1np4/5b2/2PP4/P1N2N1P/1P3PP1/R1BQKB1R w KQkq - 0 1": [
+          0.5,
+          0
+        ],
+        "r2qk1r1/pp1b1ppp/2nbpn2/1Bpp4/3P4/1PN1PN2/PBP2PPP/R2Q1RK1 w q - 0 1": [
+          1,
+          0
+        ],
+        "r2qk2r/pppb1ppp/5n2/2bPp3/3n4/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 0 1": [
+          1,
+          0
+        ],
+        "r2qkb1r/ppp2ppp/2npb3/4n3/4PQ2/2N4P/PPPB1PP1/R3KBNR w KQkq - 0 1": [
+          1,
+          0
+        ],
+        "r3kb1r/pppnq1p1/3pbn1p/4pp2/1P6/3PPN2/PBPNBPPP/R2Q1RK1 w kq - 0 1": [
+          1,
+          0
+        ],
+        "rn1q1rk1/pp2ppbp/2p1b1p1/3p4/4P1n1/3P1NP1/PPPNQPBP/R1B2RK1 w - - 0 1": [
+          1,
+          1
+        ],
+        "rn1qk2r/p2bppb1/1p1p1np1/2pP3p/2P1P2P/2NB4/PP2NPP1/R1BQK2R w KQkq - 0 1": [
+          1,
+          0
+        ],
+        "rn1qkb1r/pp1b2pp/3p1n2/1BpP4/4pB2/2N5/PPP1Q1PP/R3K1NR w KQkq - 0 1": [
+          0.5,
+          1
+        ],
+        "rn2kb1r/pp3ppp/2pqpn2/7b/2B5/2NPBP2/PPP1Q1PP/R3K1NR w KQkq - 0 1": [
+          0.5,
+          0
+        ],
+        "rnb1k1nr/1pp2ppp/pb1p1q2/3Pp3/P1B1P3/2P2N2/1P3PPP/RNBQ1RK1 w kq - 0 1": [
+          1,
+          0
+        ],
+        "rnb1k1nr/ppq3pp/2p2p2/4p3/1bP5/1P1BPN2/PB3PPP/RN1QK2R w KQkq - 0 1": [
+          1,
+          0
+        ],
+        "rnbqk1nr/1pp1ppb1/3p3p/p2P2p1/2P1PP1B/2N5/PP4PP/R2QKBNR w KQkq - 0 1": [
+          0,
+          1
+        ],
+        "rnq1kbnr/pp1b1pp1/4p2p/2ppP3/3P1NPP/8/PPP1BP2/RNBQK2R w KQkq - 0 1": [
+          1,
+          0.5
+        ]
+      },
+      "excludedFens": [],
+      "rating": 2550,
+      "seed": 202703570,
+      "failures": {
+        "timeForfeits": 0,
+        "crashes": 0,
+        "illegalMoves": 0,
+        "disconnects": 0
+      },
+      "raw": {
+        "candidateWins": 23,
+        "baselineWins": 16,
+        "draws": 9,
+        "candidateScore": 0.573,
+        "games": 48
+      },
+      "started": "2027-01-01T17:30:43+00:00",
+      "completed": "2027-01-01T17:34:47+00:00",
+      "runner": "660183a8050ce78fc0af404af6520b4362f6e9e5",
+      "runnerDirty": false,
+      "host": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "system": "Windows",
+        "release": "11",
+        "machine": "AMD64",
+        "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "logicalCpuCount": 24
+      },
+      "cutechessSha256": "8889f9582dc688c567704cf083f6025baf77f791cde903698c70b3420caf5d7e",
+      "sha256": {
+        "manifest.json": "a0152de2975c71bc88d3c534ffe8a7887acbffabf09e00cfd1f370bd215e3e69",
+        "games.pgn": "4ca0f201c0c9dced9cb0e624263fe030e016a5055caff0ea0b53500c22306a7a",
+        "result.json": "04fba71aa5716f99ee5286b529d172eb539a658f26a8d104bbadb4707a2f30b0",
+        "match.log": "29ce7e5e4b31d72e1835c8ce52e6d509da14bf6d68242acc51a45eb1a2bcbc9c"
+      }
+    },
+    {
+      "wins": 10,
+      "draws": 2,
+      "losses": 36,
+      "games": 48,
+      "score": 0.22916666666666666,
+      "pairs": {
+        "1k1r1b1r/pppqnppp/2npb3/3Np3/Q1P5/3PB1P1/PP2PPBP/R3K1NR w KQ - 0 1": [
+          0,
+          0
+        ],
+        "r1b2rk1/ppqnbppp/2pp1n2/4p3/P2PPP2/2PB1N2/1P4PP/RNBQ1RK1 w - - 0 1": [
+          1,
+          0.5
+        ],
+        "r1bq1rk1/pp1nbpp1/3p1n1p/PBpPp3/4P3/2N2N2/1PP2PPP/R1BQK2R w KQ - 0 1": [
+          0,
+          0
+        ],
+        "r1bq1rk1/pppp1nbp/2n2pp1/4p3/2B1P3/2NPBN1P/PPP2PP1/R2QK2R w KQ - 0 1": [
+          1,
+          0
+        ],
+        "r1bqk1nr/p3p1bp/2p2pp1/3p4/3QPP2/3B4/PPP3PP/RNB1K2R w KQkq - 0 1": [
+          1,
+          0
+        ],
+        "r1bqk2r/pp1p1ppp/2n5/2b1P3/2Bp2n1/5N2/PP3PPP/RNBQ1RK1 w kq - 0 1": [
+          0,
+          0
+        ],
+        "r1bqkb1r/pp1n1p2/3p1npp/3pp3/2P1P2P/2N1BP2/PP4P1/R2QKBNR w KQkq - 0 1": [
+          0,
+          0
+        ],
+        "r1bqkbnr/5ppp/p1pp4/4p3/P3P3/3B4/1PP2PPP/RNBQ1RK1 w kq - 0 1": [
+          1,
+          1
+        ],
+        "r2q1rk1/p1p1bppp/bpnppn2/8/2PPP3/2NBBP2/PP1Q2PP/R3K1NR w KQ - 0 1": [
+          1,
+          0
+        ],
+        "r2q1rk1/ppp1n1pp/2nbpp2/3p4/3PP1b1/2P2NP1/PP1N1PBP/R1BQ1RK1 w - - 0 1": [
+          0,
+          0
+        ],
+        "r2qk1nr/pb1n1pbp/1p1pp1p1/2p5/3PP3/1P4P1/PBP1NPBP/RN1Q1RK1 w kq - 0 1": [
+          1,
+          0
+        ],
+        "r2qk2r/ppp2p2/2npbp1p/2bNp3/2B1P3/3P3P/PPP2PP1/R2QK1NR w KQkq - 0 1": [
+          0,
+          0
+        ],
+        "r2qkb1r/pp1n1ppp/3p1nb1/2pP4/2P1p1P1/2N2P2/PP2PQ1P/R1B1KBNR w KQkq - 0 1": [
+          0.5,
+          0
+        ],
+        "r2qkbnr/1b1p1ppp/p3p3/np6/3pP3/2P2N2/PP3PPP/RNBQRBK1 w kq - 0 1": [
+          0,
+          0
+        ],
+        "rn1qk2r/1pp1bppp/p2p1n2/3Pp3/4P1b1/2NQBN2/PPP1BPPP/R3K2R w KQkq - 0 1": [
+          0,
+          0
+        ],
+        "rn1qk2r/pb1pbppp/1p2p3/2p1P3/5P2/2P2NP1/PPP3BP/R1BQK2R w KQkq - 0 1": [
+          0,
+          0
+        ],
+        "rn1qkb1r/pp3p2/2p1pp2/5b1p/3P3P/2P5/PP2NPP1/R1BQKB1R w KQkq - 0 1": [
+          0,
+          1
+        ],
+        "rn2kb1r/pp2pp2/1qp2npp/3p4/3P1B1P/2N1PB2/PPP2PP1/R2QK2R w KQkq - 0 1": [
+          1,
+          0
+        ],
+        "rnb1k1nr/1pqp1ppp/p3pb2/8/4P3/1N1B4/PPP1QPPP/RNB2RK1 w kq - 0 1": [
+          0,
+          0
+        ],
+        "rnbq1rk1/pp3ppp/3p1n2/2PPp3/8/1Q6/PB1PPPPP/R3KBNR w KQ - 0 1": [
+          0,
+          0
+        ],
+        "rnbqk1nr/5pb1/2p1p1p1/pp1p3p/3PP2P/P1N1BP2/1PPQ2P1/R3KBNR w KQkq - 0 1": [
+          0,
+          0
+        ],
+        "rnbqk1r1/ppp1p3/3p1bpp/5p2/2PP1N1P/2N5/PP2PPP1/R2QKB1R w KQq - 0 1": [
+          0,
+          0
+        ],
+        "rnbqkb1r/1p3ppp/p1p5/2npP3/5P2/2N1P3/PPQ3PP/R1B1KBNR w KQkq - 0 1": [
+          1,
+          0
+        ],
+        "rnq1kb1r/pp2ppp1/2p2n2/5b1p/3P1B1P/6N1/PPP1NPP1/R2QKB1R w KQkq - 0 1": [
+          0,
+          0
+        ]
+      },
+      "excludedFens": [],
+      "rating": 2800,
+      "seed": 202703820,
+      "failures": {
+        "timeForfeits": 0,
+        "crashes": 0,
+        "illegalMoves": 0,
+        "disconnects": 0
+      },
+      "raw": {
+        "candidateWins": 10,
+        "baselineWins": 36,
+        "draws": 2,
+        "candidateScore": 0.229,
+        "games": 48
+      },
+      "started": "2027-01-01T17:34:50+00:00",
+      "completed": "2027-01-01T17:39:11+00:00",
+      "runner": "660183a8050ce78fc0af404af6520b4362f6e9e5",
+      "runnerDirty": false,
+      "host": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "system": "Windows",
+        "release": "11",
+        "machine": "AMD64",
+        "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "logicalCpuCount": 24
+      },
+      "cutechessSha256": "8889f9582dc688c567704cf083f6025baf77f791cde903698c70b3420caf5d7e",
+      "sha256": {
+        "manifest.json": "db77bbbc437117d3ed73fd11723244e38d3acb4531df43fcd6affc047f929b6d",
+        "games.pgn": "d509796a67ea30254d60896d03924a504e061003e5562a3ff3d6888b026ae24c",
+        "result.json": "9110f221f9659c74f1dcf6c7148583f69a6887a3461db336f67210d7869a18a5",
+        "match.log": "596030fc88962e9ff1c6ebb630a089a1201b45fe101638c28dcb4d22244cd86b"
+      }
+    }
+  ],
+  "estimate": {
+    "primary": {
+      "status": "bracketed",
+      "estimate": 2603,
+      "lowerAnchor": 2550,
+      "upperAnchor": 2800
+    },
+    "logisticSensitivity": 2550,
+    "interval95": [
+      2510.5,
+      2660
+    ],
+    "scoreIntervals95": {
+      "2300": [
+        0.5833333333333334,
+        0.8020833333333334
+      ],
+      "2550": [
+        0.46875,
+        0.6770833333333334
+      ],
+      "2800": [
+        0.11458333333333333,
+        0.3541666666666667
+      ]
+    },
+    "resamples": 10000,
+    "bootstrapSeed": 202701021,
+    "statuses": {
+      "bracketed": 9697,
+      "exact_anchor": 303
+    }
+  }
+}
