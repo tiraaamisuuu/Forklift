@@ -3,6 +3,7 @@
 #include "board.hpp"
 #include "evaluation.hpp"
 #include "see.hpp"
+#include <exception>
 
 // ======================== Search (ID + TT + QS + Ordering) ========================
 struct SearchStats {
@@ -24,6 +25,8 @@ struct SearchStats {
     int aspirationResearches=0;
     int configuredThreads=1;
     int workersUsed=1;
+    u64 helperNodes=0;
+    int deepestHelper=0;
     int hardwareThreads=1;
 #if defined(FORKLIFT_ROOT_TIMING)
     // Wall time in disjoint phases, including a partially searched last depth.
@@ -64,6 +67,8 @@ struct SearchScratch {
     std::array<MoveStage, 320> stages{};
 };
 
+struct IndependentTeam;
+
 struct SearchContext {
     static constexpr int MaxSearchPly = 127;
     static constexpr size_t NnueStackSize = 129;
@@ -71,6 +76,8 @@ struct SearchContext {
     static constexpr u64 SingularProofBootstrapNodes = 256;
     TranspositionTable tt;
     TranspositionTable* sharedTT=nullptr;
+    bool independentWorkers=false;
+    std::unique_ptr<IndependentTeam> team;
     SearchStats stats;
     std::chrono::steady_clock::time_point start;
     int softTimeLimitMs=1000;
@@ -128,15 +135,48 @@ public:
     explicit RootWorkerPool(int workerCount)
         : pendingWorkers(0), stopping(false), generation(0){
         threads.reserve(static_cast<size_t>(workerCount));
-        for(int worker = 0; worker < workerCount; worker++){
-            threads.emplace_back([this, worker](){ workerLoop(worker); });
+        try {
+            for(int worker = 0; worker < workerCount; worker++){
+                threads.emplace_back([this, worker](){ workerLoop(worker); });
+            }
+        } catch(...){
+            shutdown();
+            throw;
         }
     }
 
     RootWorkerPool(const RootWorkerPool&) = delete;
     RootWorkerPool& operator=(const RootWorkerPool&) = delete;
 
-    ~RootWorkerPool(){
+    ~RootWorkerPool(){ shutdown(); }
+
+    // A single dispatcher owns the pool. Wait for every worker before the
+    // caller can release any references captured by either callback.
+    void run(const std::function<void(int)>& nextTask,
+             const std::function<void()>& leader = {}){
+        {
+            std::lock_guard<std::mutex> lock(mutex);
+            task = nextTask;
+            failure = nullptr;
+            pendingWorkers = static_cast<int>(threads.size());
+            generation++;
+        }
+        workReady.notify_all();
+        std::exception_ptr leaderFailure;
+        try {
+            if(leader) leader();
+        } catch(...){
+            leaderFailure = std::current_exception();
+        }
+        std::unique_lock<std::mutex> lock(mutex);
+        workFinished.wait(lock, [&](){ return pendingWorkers == 0; });
+        task = {};
+        if(leaderFailure) std::rethrow_exception(leaderFailure);
+        if(failure) std::rethrow_exception(failure);
+    }
+
+private:
+    void shutdown(){
         {
             std::lock_guard<std::mutex> lock(mutex);
             stopping = true;
@@ -148,25 +188,9 @@ public:
         }
     }
 
-    void run(const std::function<void(int)>& nextTask){
-        {
-            std::lock_guard<std::mutex> lock(mutex);
-            task = nextTask;
-            pendingWorkers = static_cast<int>(threads.size());
-            generation++;
-        }
-        workReady.notify_all();
-
-        std::unique_lock<std::mutex> lock(mutex);
-        workFinished.wait(lock, [&](){ return pendingWorkers == 0; });
-        task = {};
-    }
-
-private:
     void workerLoop(int worker){
         size_t observedGeneration = 0;
         while(true){
-            std::function<void(int)> currentTask;
             {
                 std::unique_lock<std::mutex> lock(mutex);
                 workReady.wait(lock, [&](){
@@ -174,13 +198,18 @@ private:
                 });
                 if(stopping) return;
                 observedGeneration = generation;
-                currentTask = task;
             }
 
-            currentTask(worker);
-
+            // The dispatcher cannot change task until pendingWorkers is zero.
+            std::exception_ptr error;
+            try {
+                task(worker);
+            } catch(...){
+                error = std::current_exception();
+            }
             {
                 std::lock_guard<std::mutex> lock(mutex);
+                if(error && !failure) failure = error;
                 pendingWorkers--;
                 if(pendingWorkers == 0) workFinished.notify_one();
             }
@@ -192,9 +221,17 @@ private:
     std::condition_variable workReady;
     std::condition_variable workFinished;
     std::function<void(int)> task;
+    std::exception_ptr failure;
     int pendingWorkers;
     bool stopping;
     size_t generation;
+};
+
+struct IndependentTeam {
+    explicit IndependentTeam(int count) : helpers(static_cast<size_t>(count)), pool(count) {}
+    std::vector<SearchContext> helpers;
+    RootWorkerPool pool;
+    std::atomic<bool> finished{false};
 };
 
 inline int evaluatePosition(const Board& board, const SearchContext& context, int ply){
@@ -1041,9 +1078,17 @@ inline int negamax(Board& bd, SearchContext& ctx, int depth, int alpha, int beta
     return best;
 }
 
+// A standalone search owns the table generation. The parallel dispatcher
+// advances it once before waking workers. Only the leader publishes a root.
+struct IterationRole {
+    bool standalone=true;
+    int helper=0;
+};
+
 inline Move searchBestMoveSingle(Board& bd, SearchContext& ctx, int maxDepth, int softTimeLimitMs, int hardTimeLimitMs,
                                  const std::vector<Move>* rootRestriction = nullptr,
-                                 std::chrono::steady_clock::time_point started = std::chrono::steady_clock::now()){
+                                 std::chrono::steady_clock::time_point started = std::chrono::steady_clock::now(),
+                                 IterationRole role = {}){
     ctx.stats = {};
     ctx.stats.softTimeLimitMs = softTimeLimitMs;
     ctx.stats.hardTimeLimitMs = hardTimeLimitMs;
@@ -1055,7 +1100,7 @@ inline Move searchBestMoveSingle(Board& bd, SearchContext& ctx, int maxDepth, in
     ctx.hardTimeLimitMs = std::max(softTimeLimitMs, hardTimeLimitMs);
     ctx.stop = false;
     ctx.timeCheckCounter = 0;
-    searchTT(ctx).newSearch();
+    if(role.standalone) searchTT(ctx).newSearch();
     const Move noMove = invalidMove();
 
     for(int s=0; s<2; s++){
@@ -1094,6 +1139,12 @@ inline Move searchBestMoveSingle(Board& bd, SearchContext& ctx, int maxDepth, in
     }
     if(rootMoves.empty()) return Move{};
 
+    if(role.helper){
+        // Vary the initial hint, then let each worker's own best move and
+        // the shared TT drive ordering. Never change the set of legal moves.
+        const size_t offset = static_cast<size_t>(role.helper) % rootMoves.size();
+        std::rotate(rootMoves.begin(), rootMoves.begin() + offset, rootMoves.end());
+    }
     Move bestMove = rootMoves[0];
     int bestScore = 0;
     int bestMoveChanges = 0;
@@ -1103,6 +1154,11 @@ inline Move searchBestMoveSingle(Board& bd, SearchContext& ctx, int maxDepth, in
     for(int d=1; d<=maxDepth; d++){
         if(timeUp(ctx)) break;
         if(d > 1 && d >= 4 && softTimeUp(ctx)) break;
+
+        // Stagger the helpers' depth schedules. Keep one helper on every
+        // iteration and always allow the requested final depth.
+        if(role.helper > 1 && d >= 3 && d < maxDepth &&
+           (d + role.helper) % (2 + role.helper % 3) == 0) continue;
 
         int window = INF;
         if(d >= 3 && std::abs(bestScore) < MATE / 2){
@@ -1200,7 +1256,8 @@ inline Move searchBestMoveSingle(Board& bd, SearchContext& ctx, int maxDepth, in
             ctx.stats.bestScore = bestScore;
             ctx.stats.bestMoveChanges = bestMoveChanges;
             ctx.stats.aspirationResearches = aspirationResearches;
-            searchTT(ctx).store(bd.hash, d, scoreToTT(bestScore, 0), TTFlag::Exact, bestMove);
+            if(!role.helper && !rootRestriction)
+                searchTT(ctx).store(bd.hash, d, scoreToTT(bestScore, 0), TTFlag::Exact, bestMove);
 
             const int scoreSwing = std::abs(bestScore - previousScore);
             int extraTime = 0;
@@ -1473,7 +1530,8 @@ inline Move searchBestMoveParallel(Board& bd, SearchContext& ctx, int maxDepth, 
             ctx.stats.depthReached = d;
             ctx.stats.bestScore = bestScore;
             ctx.stats.bestMoveChanges = bestMoveChanges;
-            ctx.tt.store(bd.hash, d, scoreToTT(bestScore, 0), TTFlag::Exact, bestMove);
+            if(!rootRestriction)
+                ctx.tt.store(bd.hash, d, scoreToTT(bestScore, 0), TTFlag::Exact, bestMove);
 
             const int scoreSwing = std::abs(bestScore - previousScore);
             int extraTime = 0;
@@ -1507,6 +1565,70 @@ inline Move searchBestMoveParallel(Board& bd, SearchContext& ctx, int maxDepth, 
     return bestMove;
 }
 
+inline Move searchIndependent(Board& bd, SearchContext& ctx, int maxDepth,
+                              int softMs, int hardMs, int requested,
+                              const std::vector<Move>* restriction,
+                              std::chrono::steady_clock::time_point started){
+    const int count = std::clamp(requested, 2, 64) - 1;
+    if(!ctx.team || int(ctx.team->helpers.size()) != count){
+        ctx.team.reset();
+        try {
+            ctx.team = std::make_unique<IndependentTeam>(count);
+        } catch(const std::system_error&){
+            // A system thread limit must not cost the game.
+            Move best = searchBestMoveSingle(bd, ctx, maxDepth, softMs, hardMs, restriction, started);
+            ctx.stats.configuredThreads = requested;
+            return best;
+        }
+    }
+    auto& team = *ctx.team;
+    team.finished.store(false, std::memory_order_relaxed);
+    auto& table = searchTT(ctx);
+    table.newSearch();
+    const Board root = bd;
+    // Snapshot inputs before the leader starts mutating bd and its histories.
+    // Helper histories and scratch allocations persist between moves. Reset
+    // or replacing the SearchContext drops the entire team.
+    for(auto& helper : team.helpers){
+        helper.sharedTT = &table;
+        helper.abortFlag = &team.finished;
+        helper.evaluator = ctx.evaluator;
+        helper.incrementalNnue = ctx.incrementalNnue;
+        helper.enableProbCut = ctx.enableProbCut;
+        helper.enableSingularExtensions = ctx.enableSingularExtensions;
+        helper.singularProofBudgetPercent = ctx.singularProofBudgetPercent;
+        helper.gameHistory = ctx.gameHistory;
+    }
+    Move best{};
+    team.pool.run([&](int id){
+        Board local = root;
+        auto& helper = team.helpers[static_cast<size_t>(id)];
+        // Helpers run to the shared hard deadline or leader cancellation.
+        searchBestMoveSingle(local, helper, maxDepth, hardMs, hardMs, restriction,
+                             started, {false, id + 1});
+    }, [&](){
+        try {
+            best = searchBestMoveSingle(bd, ctx, maxDepth, softMs, hardMs, restriction,
+                                        started, {false, 0});
+        } catch(...){
+            team.finished.store(true, std::memory_order_relaxed);
+            throw;
+        }
+        team.finished.store(true, std::memory_order_relaxed);
+    });
+    // All helpers have stopped. Count incomplete work without importing a
+    // helper's move, score, time extension, or partially completed depth.
+    for(const auto& helper : team.helpers){
+        accumulateSearchWork(ctx.stats, helper.stats);
+        ctx.stats.helperNodes += helper.stats.nodes + helper.stats.qnodes;
+        ctx.stats.deepestHelper = std::max(ctx.stats.deepestHelper, helper.stats.depthReached);
+    }
+    ctx.stats.configuredThreads = requested;
+    ctx.stats.workersUsed = count + 1;
+    ctx.stats.timeMs = elapsedTimeMs(ctx);
+    return best;
+}
+
 inline Move searchBestMove(Board& bd, SearchContext& ctx, int maxDepth, int softTimeLimitMs, int hardTimeLimitMs,
                            int threadCount=1, const std::vector<Move>* rootRestriction = nullptr,
                            std::chrono::steady_clock::time_point started = std::chrono::steady_clock::now()){
@@ -1517,10 +1639,14 @@ inline Move searchBestMove(Board& bd, SearchContext& ctx, int maxDepth, int soft
         ctx.stats.configuredThreads = requestedThreads;
         return best;
     }
+    if(ctx.independentWorkers)
+        return searchIndependent(bd, ctx, maxDepth, softTimeLimitMs, hardTimeLimitMs,
+                                 requestedThreads, rootRestriction, started);
     return searchBestMoveParallel(bd, ctx, maxDepth, softTimeLimitMs, hardTimeLimitMs, requestedThreads, rootRestriction, started);
 }
 
-inline std::string extractPVFromTT(Board bd, SearchContext& ctx, int maxPlies=12){
+inline std::string extractPVFromTT(Board bd, SearchContext& ctx, int maxPlies=12,
+                                   const Move* rootMove=nullptr){
     std::string pv;
     std::vector<u64> seen;
     seen.reserve((size_t)maxPlies+2);
@@ -1529,10 +1655,14 @@ inline std::string extractPVFromTT(Board bd, SearchContext& ctx, int maxPlies=12
         if(std::find(seen.begin(), seen.end(), bd.hash) != seen.end()) break;
         seen.push_back(bd.hash);
 
-        const auto entry = ctx.tt.probe(bd.hash);
-        if(!entry || entry->key != bd.hash) break;
-
-        Move m = entry->best;
+        Move m;
+        if(ply == 0 && rootMove){
+            m = *rootMove;
+        } else {
+            const auto entry = searchTT(ctx).probe(bd.hash);
+            if(!entry || entry->key != bd.hash) break;
+            m = entry->best;
+        }
 
         MoveList leg;
         bd.genLegalMoves(leg);

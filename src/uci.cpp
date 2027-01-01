@@ -168,6 +168,7 @@ int runUCILoop(int defaultThreads){
     int hashMB = 256;
     int moveOverheadMs = 25;
     bool enableProbCut = false;
+    bool independentWorkers = false;
     bool enableSingularExtensions = false;
     int singularProofBudgetPercent = 0;
 
@@ -194,6 +195,7 @@ int runUCILoop(int defaultThreads){
         search = SearchContext{};
         search.tt.resizeMB(static_cast<size_t>(hashMB));
         search.evaluator = &evaluator;
+        search.independentWorkers = independentWorkers;
         search.enableProbCut = enableProbCut;
         search.enableSingularExtensions = enableSingularExtensions;
         search.singularProofBudgetPercent = singularProofBudgetPercent;
@@ -228,9 +230,14 @@ int runUCILoop(int defaultThreads){
             const long long nps = search.stats.timeMs > 0
                 ? static_cast<long long>((nodes * 1000ULL) / static_cast<u64>(search.stats.timeMs))
                 : 0LL;
-            const std::string pv = extractPVFromTT(root, search, 16);
+            const std::string pv = legal.empty() ? "" : extractPVFromTT(root, search, 16, &best);
 
             std::lock_guard<std::mutex> lock(outputMutex);
+            if(search.independentWorkers){
+                std::cout << "info string workers " << search.stats.workersUsed
+                          << " helpernodes " << search.stats.helperNodes
+                          << " helperdepth " << search.stats.deepestHelper << "\n";
+            }
             std::cout << "info depth " << search.stats.depthReached;
             if(std::abs(search.stats.bestScore) >= MATE - 10000){
                 const int plies = MATE - std::abs(search.stats.bestScore);
@@ -262,6 +269,7 @@ int runUCILoop(int defaultThreads){
                       << " min 1 max " << hardwareThreads << "\n"
                       << "option name Move Overhead type spin default 25 min 0 max 5000\n"
                       << "option name Clear Hash type button\n"
+                      << "option name Independent Workers type check default false\n"
                       << "option name EvalFile type string default <empty>\n"
                       << "option name Use NNUE type check default false\n"
                       << "option name NNUE Weight type spin default 100 min 0 max 100\n"
@@ -306,6 +314,10 @@ int runUCILoop(int defaultThreads){
                     evaluator.setNnueWeight(value);
                     resetSearch();
                 }
+            } else if(lower.find("name independent workers") != std::string::npos && valuePosition != std::string::npos){
+                const auto value = toLowerASCII(trim(line.substr(valuePosition + 7)));
+                independentWorkers = value == "true" || value == "1" || value == "on";
+                resetSearch();
             } else if(lower.find("name probcut") != std::string::npos && valuePosition != std::string::npos){
                 stopSearch();
                 const std::string value = toLowerASCII(trim(line.substr(valuePosition + 7)));
@@ -332,7 +344,9 @@ int runUCILoop(int defaultThreads){
             } else if(lower.find("name threads") != std::string::npos && valuePosition != std::string::npos){
                 int value = 1;
                 if(parseIntStrict(trim(line.substr(valuePosition + 7)), value)){
+                    stopSearch();
                     searchThreads = std::clamp(value, 1, hardwareThreads);
+                    search.team.reset();
                 }
             } else if(lower.find("name move overhead") != std::string::npos && valuePosition != std::string::npos){
                 int value = 25;
