@@ -1,0 +1,1063 @@
+{
+  "status": "complete",
+  "sha256": {
+    "pgn": "9f44689f8851f531ec3983079f653c7d8fdbde02368b49029feb8bef916123e2",
+    "engine": "3890f279b7db29263c09b57bd7a4dbf4ae3c2f2318e38ceba298e361ef1250cb",
+    "teacher": "9bde420202717ce083412027fbfb8c5c935b537591d712be8a8a8bae92f6e8d6",
+    "verified": "ff25cf447dc6137591ecc2522d23f14e2f9bee0a641dda36ec2cd9c67a762c7c",
+    "direct": "6d520c5b936b4494dea6136efaf97ec98a62e80c6402ed5348f6ccd7a62e37a9",
+    "r8": "00ddd7cc60a4190bf52940c5430354fc5d71fc19b02e588b8de6215b1b798daf"
+  },
+  "player": "ForkliftJoint",
+  "options": {
+    "Threads": 1,
+    "Hash": 64
+  },
+  "depth": 11,
+  "teacherDepth": 15,
+  "comparable": 12,
+  "selection": "largest increase in opponent CP from <=200 across consecutive opponent turns",
+  "interpretation": "Loss-selected diagnostics only. MultiPV restricted to union of moves. Mate rows excluded from CP.",
+  "summary": {
+    "verified": {
+      "medianCp": 35,
+      "top": 4,
+      "over100": 2
+    },
+    "direct": {
+      "medianCp": 13,
+      "top": 5,
+      "over100": 1
+    },
+    "r8": {
+      "medianCp": 0,
+      "top": 9,
+      "over100": 1
+    },
+    "played": {
+      "medianCp": 85,
+      "top": 0,
+      "over100": 4
+    }
+  },
+  "decisions": [
+    {
+      "played": "g1g2",
+      "ply": 39,
+      "swing": 121,
+      "opponentBefore": 159,
+      "opponentAfter": 280,
+      "game": 1,
+      "root": "r3k1nr/pbq1bppp/2npp3/1pp5/4P3/2PP1NP1/PP2QPBP/RNB2RK1 w kq - 0 1",
+      "history": [
+        "d3d4",
+        "g8f6",
+        "d4c5",
+        "d6c5",
+        "b1d2",
+        "a7a6",
+        "a2a4",
+        "c5c4",
+        "b2b3",
+        "c4b3",
+        "d2b3",
+        "b5a4",
+        "a1a4",
+        "e8g8",
+        "c1g5",
+        "f8c8",
+        "g5f4",
+        "e6e5",
+        "f4e3",
+        "c8b8",
+        "f1a1",
+        "b7c8",
+        "b3a5",
+        "c6a5",
+        "a4a5",
+        "f6g4",
+        "h2h3",
+        "g4e3",
+        "e2e3",
+        "b8b1",
+        "a1b1",
+        "c7a5",
+        "e3c1",
+        "a5c7",
+        "c1b2",
+        "c8e6",
+        "g2f1",
+        "a6a5"
+      ],
+      "fen": "r5k1/2q1bppp/4b3/p3p3/4P3/2P2NPP/1Q3P2/1R3BK1 w - - 0 20",
+      "choices": {
+        "verified": "b2b7",
+        "direct": "b2b7",
+        "r8": "g1g2",
+        "teacher": "b2b7"
+      },
+      "ranking": {
+        "b2b7": {
+          "cp": -181,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "b2b7",
+            "c7b7",
+            "b1b7",
+            "e7d8",
+            "f3d2",
+            "a5a4",
+            "f1c4",
+            "a4a3"
+          ]
+        },
+        "g1g2": {
+          "cp": -300,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "g1g2",
+            "a5a4",
+            "b2c2",
+            "a4a3",
+            "f1b5",
+            "a8a5",
+            "b5e2",
+            "a3a2"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 0,
+        "direct": 0,
+        "r8": 119,
+        "teacher": 0,
+        "played": 119
+      }
+    },
+    {
+      "played": "d5f6",
+      "ply": 10,
+      "swing": 38,
+      "opponentBefore": 135,
+      "opponentAfter": 173,
+      "game": 2,
+      "root": "r3k1nr/pbq1bppp/2npp3/1pp5/4P3/2PP1NP1/PP2QPBP/RNB2RK1 w kq - 0 1",
+      "history": [
+        "d3d4",
+        "c5d4",
+        "c3d4",
+        "g8f6",
+        "d4d5",
+        "e6d5",
+        "e4d5",
+        "f6d5",
+        "e2b5"
+      ],
+      "fen": "r3k2r/pbq1bppp/2np4/1Q1n4/8/5NP1/PP3PBP/RNB2RK1 b kq - 0 5",
+      "choices": {
+        "verified": "d5b6",
+        "direct": "d5b6",
+        "r8": "d5b6",
+        "teacher": "d5b6"
+      },
+      "ranking": {
+        "d5b6": {
+          "cp": -119,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "d5b6",
+            "f3d4",
+            "d6d5",
+            "d4f5",
+            "e8g8",
+            "b1c3",
+            "a8d8",
+            "f1d1"
+          ]
+        },
+        "d5f6": {
+          "cp": -151,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "d5f6",
+            "f3d4",
+            "d6d5",
+            "d4f5",
+            "e8g8",
+            "b1c3",
+            "a8d8",
+            "c1f4"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 0,
+        "direct": 0,
+        "r8": 0,
+        "teacher": 0,
+        "played": 32
+      }
+    },
+    {
+      "played": "g1f1",
+      "ply": 13,
+      "swing": 108,
+      "opponentBefore": 78,
+      "opponentAfter": 186,
+      "game": 3,
+      "root": "rn1qkb1r/pp3p1p/2p2pb1/4p3/3P4/4B1N1/PPP2PPP/R2QKB1R w KQkq - 0 1",
+      "history": [
+        "f1e2",
+        "h7h5",
+        "e1g1",
+        "h5h4",
+        "g3h5",
+        "b8d7",
+        "f1e1",
+        "d8e7",
+        "c2c4",
+        "e8c8",
+        "d4d5",
+        "e7d6"
+      ],
+      "fen": "2kr1b1r/pp1n1p2/2pq1pb1/3Pp2N/2P4p/4B3/PP2BPPP/R2QR1K1 w - - 1 7",
+      "choices": {
+        "verified": "g1f1",
+        "direct": "a1c1",
+        "r8": "e3a7",
+        "teacher": "e3a7"
+      },
+      "ranking": {
+        "e3a7": {
+          "cp": -81,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "e3a7",
+            "c6c5",
+            "b2b4",
+            "d6a6",
+            "a7c5",
+            "d7c5",
+            "b4c5",
+            "f8c5"
+          ]
+        },
+        "a1c1": {
+          "cp": -97,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "a1c1",
+            "f8h6",
+            "e1f1",
+            "h4h3",
+            "g2g3",
+            "h6e3",
+            "f2e3",
+            "c6d5"
+          ]
+        },
+        "g1f1": {
+          "cp": -165,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "g1f1",
+            "c6d5",
+            "c4d5",
+            "c8b8",
+            "f2f4",
+            "d7b6",
+            "e3f2",
+            "b6d5"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 84,
+        "direct": 16,
+        "r8": 0,
+        "teacher": 0,
+        "played": 84
+      }
+    },
+    {
+      "played": "d7d4",
+      "ply": 24,
+      "swing": 93,
+      "opponentBefore": 178,
+      "opponentAfter": 271,
+      "game": 4,
+      "root": "rn1qkb1r/pp3p1p/2p2pb1/4p3/3P4/4B1N1/PPP2PPP/R2QKB1R w KQkq - 0 1",
+      "history": [
+        "f1e2",
+        "b8d7",
+        "c2c3",
+        "h7h5",
+        "e2h5",
+        "g6h5",
+        "g3h5",
+        "e5d4",
+        "e3d4",
+        "d8e7",
+        "e1f1",
+        "e7e6",
+        "d1f3",
+        "e8c8",
+        "h5f6",
+        "f8g7",
+        "f6d7",
+        "g7d4",
+        "c3d4",
+        "d8d7",
+        "h2h4",
+        "e6c4",
+        "f1g1"
+      ],
+      "fen": "2k4r/pp1r1p2/2p5/8/2qP3P/5Q2/PP3PP1/R5KR b - - 2 12",
+      "choices": {
+        "verified": "d7d4",
+        "direct": "c4d4",
+        "r8": "c4d4",
+        "teacher": "c4d4"
+      },
+      "ranking": {
+        "c4d4": {
+          "cp": -175,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "c4d4",
+            "g2g3",
+            "d4b2",
+            "g1g2",
+            "b2c2",
+            "h1d1",
+            "d7d1",
+            "a1d1"
+          ]
+        },
+        "d7d4": {
+          "cp": -264,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "d7d4",
+            "g2g3",
+            "c4e6",
+            "g1g2",
+            "d4e4",
+            "a1d1",
+            "f7f5",
+            "d1d3"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 89,
+        "direct": 0,
+        "r8": 0,
+        "teacher": 0,
+        "played": 89
+      }
+    },
+    {
+      "played": "d1d6",
+      "ply": 27,
+      "swing": 119,
+      "opponentBefore": 73,
+      "opponentAfter": 192,
+      "game": 5,
+      "root": "rnbqk2r/pppn2bp/3p4/4ppp1/3P4/2P1PN1P/PP2BPPB/RN1QK2R w KQkq - 0 1",
+      "history": [
+        "d4e5",
+        "d6e5",
+        "b1a3",
+        "d8e7",
+        "a3b5",
+        "b8a6",
+        "d1c2",
+        "e8g8",
+        "a1d1",
+        "g8h8",
+        "b2b4",
+        "e5e4",
+        "f3d4",
+        "f5f4",
+        "e1g1",
+        "c7c6",
+        "b5a3",
+        "c6c5",
+        "d4b5",
+        "c5b4",
+        "c3b4",
+        "a6b4",
+        "c2c7",
+        "e7f6",
+        "e3f4",
+        "g5f4"
+      ],
+      "fen": "r1b2r1k/ppQn2bp/5q2/1N6/1n2pp2/N6P/P3BPPB/3R1RK1 w - - 0 14",
+      "choices": {
+        "verified": "f2f3",
+        "direct": "f2f3",
+        "r8": "f2f3",
+        "teacher": "c7d6"
+      },
+      "ranking": {
+        "f2f3": {
+          "cp": -101,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "f2f3",
+            "d7e5",
+            "a3c4",
+            "e5g6",
+            "f3e4",
+            "f6g5",
+            "c4d6",
+            "c8h3"
+          ]
+        },
+        "c7d6": {
+          "cp": -119,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "c7d6",
+            "f6d6",
+            "b5d6",
+            "d7e5",
+            "f1e1",
+            "c8e6",
+            "e2f1",
+            "e6d5"
+          ]
+        },
+        "d1d6": {
+          "cp": -175,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "d1d6",
+            "f6g5",
+            "h3h4",
+            "g5h4",
+            "d6d7",
+            "b4a6",
+            "c7d6",
+            "c8d7"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 0,
+        "direct": 0,
+        "r8": 0,
+        "teacher": 18,
+        "played": 74
+      }
+    },
+    {
+      "played": "e8g8",
+      "ply": 20,
+      "swing": 125,
+      "opponentBefore": 194,
+      "opponentAfter": 319,
+      "game": 6,
+      "root": "rnbqk2r/pppn2bp/3p4/4ppp1/3P4/2P1PN1P/PP2BPPB/RN1QK2R w KQkq - 0 1",
+      "history": [
+        "d4e5",
+        "d6e5",
+        "g2g4",
+        "f5g4",
+        "h3g4",
+        "d8e7",
+        "b1d2",
+        "d7c5",
+        "b2b4",
+        "e5e4",
+        "f3g5",
+        "c5d3",
+        "e1f1",
+        "d3f2",
+        "f1f2",
+        "e7g5",
+        "d2e4",
+        "g5e7",
+        "e2f3"
+      ],
+      "fen": "rnb1k2r/ppp1q1bp/8/8/1P2N1P1/2P1PB2/P4K1B/R2Q3R b kq - 2 10",
+      "choices": {
+        "verified": "b8c6",
+        "direct": "b8c6",
+        "r8": "b8c6",
+        "teacher": "b8c6"
+      },
+      "ranking": {
+        "b8c6": {
+          "cp": -219,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "b8c6",
+            "b4b5",
+            "c6e5",
+            "h2e5",
+            "e7e5",
+            "h1h5",
+            "e5e7",
+            "d1d5"
+          ]
+        },
+        "e8g8": {
+          "cp": -336,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "e8g8",
+            "h2f4",
+            "h7h6",
+            "g4g5",
+            "b8c6",
+            "e4f6",
+            "f8f6",
+            "g5f6"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 0,
+        "direct": 0,
+        "r8": 0,
+        "teacher": 0,
+        "played": 117
+      }
+    },
+    {
+      "played": "e1e7",
+      "ply": 23,
+      "swing": 230,
+      "opponentBefore": 0,
+      "opponentAfter": 230,
+      "game": 7,
+      "root": "r1bqk2r/pppnbpp1/3p4/7p/8/2PBBN2/PPP2PPP/R2QK2R w KQkq - 0 1",
+      "history": [
+        "d1e2",
+        "d7e5",
+        "f3e5",
+        "d6e5",
+        "e1c1",
+        "c7c6",
+        "d3c4",
+        "d8c7",
+        "h1e1",
+        "b7b5",
+        "c4b3",
+        "a7a5",
+        "e3b6",
+        "c7b6",
+        "e2e5",
+        "a8a7",
+        "e5g7",
+        "h8f8",
+        "a2a4",
+        "b5a4",
+        "b3a4",
+        "a7d7"
+      ],
+      "fen": "2b1kr2/3rbpQ1/1qp5/p6p/B7/2P5/1PP2PPP/2KRR3 w - - 1 12",
+      "choices": {
+        "verified": "e1e7",
+        "direct": "h2h3",
+        "r8": "d1d7",
+        "teacher": "d1d7"
+      },
+      "ranking": {
+        "d1d7": {
+          "cp": 17,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "d1d7",
+            "c8d7",
+            "g7e5",
+            "d7e6",
+            "f2f4",
+            "e8d8",
+            "f4f5",
+            "e7g5"
+          ]
+        },
+        "h2h3": {
+          "cp": -110,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "h2h3",
+            "e8d8",
+            "g7e5",
+            "e7c5",
+            "c1b1",
+            "f7f6",
+            "e5h5",
+            "d7d1"
+          ]
+        },
+        "e1e7": {
+          "cp": -237,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "e1e7",
+            "d7e7",
+            "g7g5",
+            "c8g4",
+            "g5d5",
+            "g4d7",
+            "d5h5",
+            "f8g8"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 254,
+        "direct": 127,
+        "r8": 0,
+        "teacher": 0,
+        "played": 254
+      }
+    },
+    {
+      "played": "e8g8",
+      "ply": 8,
+      "swing": 46,
+      "opponentBefore": 175,
+      "opponentAfter": 221,
+      "game": 8,
+      "root": "r1bqk2r/pppnbpp1/3p4/7p/8/2PBBN2/PPP2PPP/R2QK2R w KQkq - 0 1",
+      "history": [
+        "d1e2",
+        "c7c6",
+        "e1c1",
+        "g7g6",
+        "h2h3",
+        "h5h4",
+        "c1b1"
+      ],
+      "fen": "r1bqk2r/pp1nbp2/2pp2p1/8/7p/2PBBN1P/PPP1QPP1/1K1R3R b kq - 1 4",
+      "choices": {
+        "verified": "e8g8",
+        "direct": "e8g8",
+        "r8": "e8g8",
+        "teacher": "d7b6"
+      },
+      "ranking": {
+        "d7b6": {
+          "cp": -185,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "d7b6",
+            "d1e1",
+            "e8f8",
+            "g2g4",
+            "b6d5",
+            "e3d2",
+            "e7f6",
+            "d3e4"
+          ]
+        },
+        "e8g8": {
+          "cp": -212,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "e8g8",
+            "g2g3",
+            "d8a5",
+            "g3h4",
+            "a5h5",
+            "a2a4",
+            "e7f6",
+            "h1g1"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 27,
+        "direct": 27,
+        "r8": 27,
+        "teacher": 0,
+        "played": 27
+      }
+    },
+    {
+      "played": "d1d3",
+      "ply": 17,
+      "swing": 93,
+      "opponentBefore": -81,
+      "opponentAfter": 12,
+      "game": 9,
+      "root": "r1bq1rk1/pppp2pp/2n2n2/5p2/2PP4/2PB1N2/P4PPP/R1BQK2R w KQ - 0 1",
+      "history": [
+        "e1g1",
+        "d7d6",
+        "f1e1",
+        "f6e4",
+        "d4d5",
+        "c6a5",
+        "c4c5",
+        "c8d7",
+        "d3e4",
+        "f5e4",
+        "f3g5",
+        "d8f6",
+        "g5e4",
+        "f6g6",
+        "f2f3",
+        "a8e8"
+      ],
+      "fen": "4rrk1/pppb2pp/3p2q1/n1PP4/4N3/2P2P2/P5PP/R1BQR1K1 w - - 1 9",
+      "choices": {
+        "verified": "d1d3",
+        "direct": "d1d3",
+        "r8": "c5d6",
+        "teacher": "c5d6"
+      },
+      "ranking": {
+        "c5d6": {
+          "cp": 81,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "c5d6",
+            "c7d6",
+            "c1e3",
+            "a7a6",
+            "e3f2",
+            "a5c4",
+            "e4g3",
+            "e8e1"
+          ]
+        },
+        "d1d3": {
+          "cp": -5,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "d1d3",
+            "d6c5",
+            "c3c4",
+            "b7b6",
+            "c1b2",
+            "a5b7",
+            "d3c3",
+            "b7d6"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 86,
+        "direct": 86,
+        "r8": 0,
+        "teacher": 0,
+        "played": 86
+      }
+    },
+    {
+      "played": "g8h8",
+      "ply": 8,
+      "swing": 66,
+      "opponentBefore": 89,
+      "opponentAfter": 155,
+      "game": 10,
+      "root": "r1bq1rk1/pppp2pp/2n2n2/5p2/2PP4/2PB1N2/P4PPP/R1BQK2R w KQ - 0 1",
+      "history": [
+        "e1g1",
+        "d7d6",
+        "f1e1",
+        "f6e4",
+        "d1c2",
+        "d8f6",
+        "c4c5"
+      ],
+      "fen": "r1b2rk1/ppp3pp/2np1q2/2P2p2/3Pn3/2PB1N2/P1Q2PPP/R1B1R1K1 b - - 0 4",
+      "choices": {
+        "verified": "c8e6",
+        "direct": "g8h8",
+        "r8": "d6c5",
+        "teacher": "d6c5"
+      },
+      "ranking": {
+        "d6c5": {
+          "cp": -73,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "d6c5",
+            "a1b1",
+            "b7b6",
+            "c1b2",
+            "f6f7",
+            "d4d5",
+            "f7d5",
+            "e1e4"
+          ]
+        },
+        "c8e6": {
+          "cp": -116,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "c8e6",
+            "a1b1",
+            "d6c5",
+            "b1b7",
+            "e6d5",
+            "b7c7",
+            "f6d6",
+            "c7c6"
+          ]
+        },
+        "g8h8": {
+          "cp": -156,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "g8h8",
+            "c5d6",
+            "c7d6",
+            "a1b1",
+            "b7b6",
+            "d4d5",
+            "c6e7",
+            "c3c4"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 43,
+        "direct": 83,
+        "r8": 0,
+        "teacher": 0,
+        "played": 83
+      }
+    },
+    {
+      "played": "d2d7",
+      "ply": 53,
+      "swing": 72,
+      "opponentBefore": 44,
+      "opponentAfter": 116,
+      "game": 11,
+      "root": "rn1qk2r/ppp1ppbp/3pb1p1/8/3PPB2/2P2P2/PP1Q2PP/R3KBNR w KQkq - 0 1",
+      "history": [
+        "h2h4",
+        "h7h5",
+        "f4g5",
+        "c7c5",
+        "d4c5",
+        "d6c5",
+        "d2d8",
+        "e8d8",
+        "g1e2",
+        "g7e5",
+        "e2f4",
+        "e5f4",
+        "g5f4",
+        "d8e8",
+        "f1b5",
+        "b8d7",
+        "f4e3",
+        "a8c8",
+        "b5e2",
+        "f7f6",
+        "a2a4",
+        "e8f7",
+        "f3f4",
+        "f6f5",
+        "e4e5",
+        "d7b6",
+        "a4a5",
+        "b6c4",
+        "e3c1",
+        "b7b6",
+        "a5b6",
+        "a7b6",
+        "a1b1",
+        "c4a5",
+        "e1f2",
+        "a5b3",
+        "h1d1",
+        "c8a8",
+        "f2e1",
+        "a8a2",
+        "c1e3",
+        "h8c8",
+        "e2b5",
+        "b3a5",
+        "d1d2",
+        "e6b3",
+        "b5e2",
+        "f7f8",
+        "e1f2",
+        "c8b8",
+        "f2g3",
+        "b8a8"
+      ],
+      "fen": "r4k2/4p3/1p4p1/n1p1Pp1p/5P1P/1bP1B1K1/rP1RB1P1/1R6 w - - 20 27",
+      "choices": {
+        "verified": "d2d7",
+        "direct": "e3g1",
+        "r8": "e3g1",
+        "teacher": "g3f2"
+      },
+      "ranking": {
+        "g3f2": {
+          "cp": -59,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "g3f2",
+            "f8e8",
+            "e2b5",
+            "e8f7",
+            "b5e2",
+            "a8a7",
+            "f2e1",
+            "f7e6"
+          ]
+        },
+        "d2d7": {
+          "cp": -68,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "d2d7",
+            "b3c2",
+            "b1e1",
+            "a2b2",
+            "e2f3",
+            "f8e8",
+            "d7d2",
+            "a8d8"
+          ]
+        },
+        "e3g1": {
+          "cp": -69,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "e3g1",
+            "a5c4",
+            "e2c4",
+            "b3c4",
+            "b1d1",
+            "f8e8",
+            "b2b4",
+            "c4b3"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 9,
+        "direct": 10,
+        "r8": 10,
+        "teacher": 0,
+        "played": 9
+      }
+    },
+    {
+      "played": "d8c7",
+      "ply": 14,
+      "swing": 98,
+      "opponentBefore": 193,
+      "opponentAfter": 291,
+      "game": 12,
+      "root": "rn1qk2r/ppp1ppbp/3pb1p1/8/3PPB2/2P2P2/PP1Q2PP/R3KBNR w KQkq - 0 1",
+      "history": [
+        "f4e3",
+        "c7c5",
+        "d4c5",
+        "d6c5",
+        "d2d8",
+        "e8d8",
+        "e3c5",
+        "g7h6",
+        "g1e2",
+        "b8c6",
+        "e2d4",
+        "c6d4",
+        "c5d4"
+      ],
+      "fen": "r2k3r/pp2pp1p/4b1pb/8/3BP3/2P2P2/PP4PP/R3KB1R b KQ - 0 7",
+      "choices": {
+        "verified": "d8c7",
+        "direct": "h8f8",
+        "r8": "f7f6",
+        "teacher": "f7f6"
+      },
+      "ranking": {
+        "f7f6": {
+          "cp": -194,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "f7f6",
+            "g2g3",
+            "d8c7",
+            "f3f4",
+            "a8d8",
+            "a2a4",
+            "c7b8",
+            "a4a5"
+          ]
+        },
+        "h8f8": {
+          "cp": -213,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "h8f8",
+            "g2g3",
+            "d8c7",
+            "h2h4",
+            "f7f6",
+            "h4h5",
+            "g6g5",
+            "f1e2"
+          ]
+        },
+        "d8c7": {
+          "cp": -297,
+          "mate": null,
+          "depth": 15,
+          "pv": [
+            "d8c7",
+            "d4h8",
+            "a8h8",
+            "g2g3",
+            "h6e3",
+            "h2h4",
+            "h8d8",
+            "h1h2"
+          ]
+        }
+      },
+      "lossCp": {
+        "verified": 103,
+        "direct": 19,
+        "r8": 0,
+        "teacher": 0,
+        "played": 103
+      }
+    }
+  ]
+}
