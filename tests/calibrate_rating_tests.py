@@ -22,6 +22,12 @@ SPEC.loader.exec_module(calibrate_rating)
 
 
 class CalibrateRatingTests(unittest.TestCase):
+    def test_uses_exact_counts_over_rounded_log(self) -> None:
+        result = {"completed": True, "score": {"candidateWins": 21, "baselineWins": 20,
+                  "draws": 7, "games": 48, "candidateScore": 0.510}}
+        rung = calibrate_rating.rung_summary(2550, ROOT, result)
+        self.assertEqual(rung["candidateScore"], 24.5 / 48)
+
     def test_parse_rungs_sorts_and_validates(self) -> None:
         self.assertEqual(calibrate_rating.parse_rungs("1900, 1320,1600"), [1320, 1600, 1900])
         with self.assertRaisesRegex(RuntimeError, "duplicates"):

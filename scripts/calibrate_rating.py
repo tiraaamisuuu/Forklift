@@ -44,6 +44,10 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--engine-version")
     parser.add_argument("--engine-arg", action="append", default=[])
     parser.add_argument("--engine-option", action="append", default=[], metavar="NAME=VALUE")
+    parser.add_argument("--engine-eval-file", type=Path,
+                        help="Pin the candidate NNUE and require Forklift's UCI load confirmation")
+    parser.add_argument("--distinct-seeds", action="store_true",
+                        help="Use base seed plus opponent rating for each rung")
     parser.add_argument("--rungs", default="1320,1600,1900,2200,2500")
     parser.add_argument("--games", type=int, default=100)
     parser.add_argument("--tc", default="10+0.1")
@@ -209,6 +213,10 @@ def rung_summary(
     if not isinstance(failures, dict):
         failures = {}
     relative_elo = elo.get("difference")
+    fraction = score.get("candidateScore")
+    counts = [score.get(key) for key in ("candidateWins", "baselineWins", "draws")]
+    if all(type(v) is int and v >= 0 for v in counts) and sum(counts) > 0:
+        fraction = (counts[0] + 0.5 * counts[2]) / sum(counts)
     return {
         "uciElo": uci_elo,
         "attempt": str(attempt.resolve()),
@@ -217,7 +225,7 @@ def rung_summary(
         "candidateWins": score.get("candidateWins"),
         "stockfishWins": score.get("baselineWins"),
         "draws": score.get("draws"),
-        "candidateScore": score.get("candidateScore"),
+        "candidateScore": fraction,
         "relativeElo": relative_elo,
         "relativeEloUncertainty": elo.get("uncertainty"),
         "anchoredPointEstimate": (
@@ -386,6 +394,11 @@ def main() -> int:
     }
     candidate_configuration = configuration["candidate"]
     assert isinstance(candidate_configuration, dict)
+    network = args.engine_eval_file.expanduser().resolve(strict=True) if args.engine_eval_file else None
+    if network is not None:
+        candidate_configuration["network"] = dict(path=str(network), sha256=compare_engines.file_sha256(network))
+    if args.distinct_seeds:
+        configuration["rungSeeds"] = {str(r): args.seed + r for r in rungs}
     if args.engine_exe:
         candidate_path = args.engine_exe.expanduser().resolve()
         if not candidate_path.is_file():
@@ -452,6 +465,8 @@ def main() -> int:
     rung_results: list[dict[str, object]] = []
     compare_script = ROOT / "scripts" / "compare_engines.py"
     for rung in rungs:
+        if network and compare_engines.file_sha256(network) != candidate_configuration["network"]["sha256"]:
+            raise RuntimeError("candidate network changed during calibration")
         rung_dir = run_dir / f"rung-{rung}"
         rung_dir.mkdir(exist_ok=True)
         existing_attempt = completed_attempt(rung_dir)
@@ -479,7 +494,7 @@ def main() -> int:
             "--hash", str(args.hash_mb),
             "--concurrency", str(args.concurrency),
             "--build-jobs", str(args.build_jobs),
-            "--seed", str(args.seed),
+            "--seed", str(args.seed + rung if args.distinct_seeds else args.seed),
             "--output-dir", str(match_dir),
         ]
         if args.engine_exe:
@@ -508,6 +523,8 @@ def main() -> int:
         ]
         for option in args.engine_option:
             command += ["--candidate-option", option]
+        if network:
+            command += ["--candidate-eval-file", str(network)]
 
         exit_code = run_and_tee(command, attempt / "driver.log")
         result_path = match_dir / "result.json"
@@ -528,6 +545,8 @@ def main() -> int:
             return 1
         rung_results.append(rung_summary(rung, attempt, result))
 
+    if network and compare_engines.file_sha256(network) != candidate_configuration["network"]["sha256"]:
+        raise RuntimeError("candidate network changed during calibration")
     estimate = estimate_local_rating(rung_results)
     summary: dict[str, object] = {
         "schemaVersion": 1,
