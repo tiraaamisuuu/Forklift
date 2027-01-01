@@ -26,7 +26,7 @@ class OpeningPairs(unittest.TestCase):
         self.assertEqual(data["score"], .75)
 
     def test_invalid_game_pairs(self):
-        for pgn in [self.pgn.replace("start", "other", 1), self.pgn * 2, ""]:
+        for pgn in [self.pgn.replace("start", "other", 1), self.pgn + "\n" + self.pgn, "", self.pgn * 2]:
             with self.assertRaises(ValueError):
                 self.path.write_text(pgn)
                 summarize(self.path, self.result, self.plan)
