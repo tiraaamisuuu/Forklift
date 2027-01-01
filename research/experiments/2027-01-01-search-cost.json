@@ -1,0 +1,2516 @@
+{
+  "leaf": {
+    "schemaVersion": 1,
+    "state": "complete",
+    "startedAt": "2027-01-01T17:01:05.885904+00:00",
+    "binarySourceCommitDeclared": {
+      "reference": "21f9ffb8b1fd8df2591ae72e2dc8fe13b774eda2",
+      "candidate": "3b8d8700a52404f2699ded7e908e5d745dfa2c2c"
+    },
+    "binaries": {
+      "reference": {
+        "path": "E:\\Dev\\Chess-Engine\\build-nnue-native-ipo-screen\\Release\\chess-engine-tools.exe",
+        "sha256": "784244751565dc205dced4ffdc657469fd4fb7cf7652348545b608908e2d5280",
+        "cmakeSettings": {
+          "BUILD_TESTING": "ON",
+          "CHESS_BUILD_GUI": "OFF",
+          "CHESS_ENABLE_IPO": "ON",
+          "CHESS_NATIVE_ARCH": "ON",
+          "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+          "CMAKE_GENERATOR": "Visual Studio 18 2026",
+          "CMAKE_HOME_DIRECTORY": "E:/Dev/Chess-Engine"
+        },
+        "uci": {
+          "path": "E:\\Dev\\Chess-Engine\\build-nnue-native-ipo-screen\\Release\\chess-engine-uci.exe",
+          "sha256": "22a5f52138fe78d4d06d4dcee1db4e3842a4451816900de6b8fd7d19607e94a6"
+        }
+      },
+      "candidate": {
+        "path": "E:\\Dev\\Chess-Engine\\.tools\\worktrees\\strength-20270101\\build-study\\Release\\chess-engine-tools.exe",
+        "sha256": "ff36bd5bb2390cf61c519b878c1e615c3a7a564b37e6de616cd24323547e0707",
+        "cmakeSettings": {
+          "BUILD_TESTING": "ON",
+          "CHESS_BUILD_GUI": "OFF",
+          "CHESS_ENABLE_IPO": "ON",
+          "CHESS_NATIVE_ARCH": "ON",
+          "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+          "CMAKE_GENERATOR": "Visual Studio 18 2026",
+          "CMAKE_HOME_DIRECTORY": "E:/Dev/Chess-Engine/.tools/worktrees/strength-20270101"
+        },
+        "uci": {
+          "path": "E:\\Dev\\Chess-Engine\\.tools\\worktrees\\strength-20270101\\build-study\\Release\\chess-engine-uci.exe",
+          "sha256": "8106a03eb86a08322528ff0504471f9b751de1fdbf1f4e3ebbe8c582158d8bca"
+        }
+      }
+    },
+    "network": {
+      "path": "E:\\Dev\\Chess-Engine\\networks\\verified-shared-v1\\model.nnue",
+      "sha256": "ff25cf447dc6137591ecc2522d23f14e2f9bee0a641dda36ec2cd9c67a762c7c"
+    },
+    "book": {
+      "path": "E:\\Dev\\Chess-Engine\\.tools\\openings\\UHO_4060_v4.epd",
+      "sha256": "3f499996ff0b674a04f85f2634811d102dd53b5115841e8f11d18e1f550ba2ca",
+      "totalPositions": 241670
+    },
+    "protocol": {
+      "trialsPerEvaluator": 7,
+      "defaultSuiteDepth": 12,
+      "breadthDepth": 10,
+      "breadthCount": 16,
+      "breadthSeed": 20270101,
+      "breadthIndices": [
+        218975,
+        219697,
+        205488,
+        210180,
+        140720,
+        64684,
+        171888,
+        127020,
+        175674,
+        198352,
+        1956,
+        213636,
+        60792,
+        92699,
+        219646,
+        162265
+      ],
+      "breadthFens": [
+        "r1bqk2r/p2ppnbp/2p2pp1/2p5/4PP2/2NP4/PPP1N1PP/R1BQ1RK1 w kq - 1 9",
+        "r2qk1nr/1bpp1ppp/p2b4/1p6/3pP3/1B6/PPPPQPPP/RNB2RK1 w kq - 4 9",
+        "r2qk1nr/1b1nppbp/pp1p2p1/2p5/3PP1P1/2N1B3/PPPQNPBP/R3K2R w KQkq - 0 9",
+        "rnbqk2r/ppp2ppp/8/4p3/2PPp3/4P3/PP1QNPPP/R3KB1R w KQkq - 0 9",
+        "r1bqk2r/pp1nbppp/1n1pp3/8/2PP1P2/2N2N2/PP4PP/R1BQKB1R w KQkq - 4 9",
+        "rn1q1rk1/pbppbppp/1p2p3/4P1B1/3P3P/2P2N2/P1P2PP1/R2QKB1R w KQ - 1 9",
+        "rn2kb1r/pp2p1pp/3p1n2/2q5/6b1/2N2N2/PPP1PPB1/R1BQK2R w KQkq - 0 9",
+        "r2qkbnr/pp2ppp1/2n1b2p/3pP2P/3P2P1/8/PP3P2/RNBQKBNR w KQkq - 1 9",
+        "r2q1rk1/pppn1ppp/3b1n2/1B4Bb/4P3/5N1P/PPP2PP1/RN1QK2R w KQ - 5 9",
+        "r2qkb1r/pp1n1ppp/2p1pnb1/8/3PP3/2NB1N2/PPP3PP/R1BQK2R w KQkq - 2 9",
+        "rn3rk1/pp2ppbp/2ppbnp1/q7/2PPP3/2N3PP/PP2NPB1/R1BQK2R w KQ - 3 9",
+        "r1b1k2r/ppqn1pbp/2pp1np1/4p3/3PPP2/2PB1N1P/PP4P1/RNBQ1RK1 w kq - 4 9",
+        "r1bqk1nr/pp4b1/2np2pp/2p1p3/2P5/2NP2P1/PP2PPB1/R1BQK1NR w KQkq - 0 9",
+        "r2q1rk1/pbpnppbp/1p1p2pn/8/2PPPP2/2NB1N2/PP4PP/R1BQ1RK1 w - - 7 9",
+        "r2qkb1r/pp2pppp/2np1n2/8/4PP2/2N2b1P/PPP3P1/R1BQKB1R w KQkq - 0 9",
+        "rnbqk2r/p5bp/1ppp1ppn/4p3/3PPB2/2PB1N2/PP1N1PPP/R2Q1RK1 w kq - 0 9"
+      ],
+      "threads": 1,
+      "hashMiB": 128,
+      "nnueWeight": 100,
+      "incrementalNnue": true,
+      "probCut": false,
+      "singular": false,
+      "timeCeilingPerPositionMs": 30000,
+      "warmupsPerBinaryAndEvaluator": 1,
+      "maximumWallSeconds": 900,
+      "order": "alternate evaluators and within-pair binary order; fixed seven paired trials",
+      "interpretation": "same-tree elapsed cost, not Elo; diagnostic timers are attribution only",
+      "hostCondition": "Shared Windows desktop, below-normal priority, concurrent interactive workload",
+      "exploratory": true
+    },
+    "wallSeconds": 99.0068597999998,
+    "sameTreeComparisonsPassed": true,
+    "results": {
+      "nnue": {
+        "pairedCandidateOverReference": [
+          1.0374531835205993,
+          0.9579004920721705,
+          1.1038709677419354,
+          1.0215698022768125,
+          1.0169398907103826,
+          0.8643549209586946,
+          0.7876815222834251
+        ],
+        "medianTimeRatio": 1.0169398907103826,
+        "fasterPairs": 3,
+        "medianTimeReductionPercent": -1.69398907103826,
+        "impliedSameTreeNpsGainPercent": -1.6657710908113965
+      },
+      "classical": {
+        "pairedCandidateOverReference": [
+          0.8357467935457178,
+          0.940733772342427,
+          0.9938212927756654,
+          1.0705719557195572,
+          0.8564334085778781,
+          0.8181436371272575,
+          0.810471657291216
+        ],
+        "medianTimeRatio": 0.8564334085778781,
+        "fasterPairs": 6,
+        "medianTimeReductionPercent": 14.356659142212191,
+        "impliedSameTreeNpsGainPercent": 16.76331049024775
+      }
+    },
+    "timingFields": [
+      "phase",
+      "trial",
+      "binary",
+      "evaluator",
+      "kernel",
+      "suiteMs"
+    ],
+    "timing": [
+      [
+        "warmup",
+        -1,
+        "reference",
+        "nnue",
+        "sse2",
+        1679
+      ],
+      [
+        "warmup",
+        -1,
+        "candidate",
+        "nnue",
+        "sse2",
+        1745
+      ],
+      [
+        "warmup",
+        -1,
+        "reference",
+        "classical",
+        "n/a",
+        2578
+      ],
+      [
+        "warmup",
+        -1,
+        "candidate",
+        "classical",
+        "n/a",
+        2120
+      ],
+      [
+        "timing",
+        0,
+        "reference",
+        "nnue",
+        "sse2",
+        1602
+      ],
+      [
+        "timing",
+        0,
+        "candidate",
+        "nnue",
+        "sse2",
+        1662
+      ],
+      [
+        "timing",
+        0,
+        "candidate",
+        "classical",
+        "n/a",
+        2020
+      ],
+      [
+        "timing",
+        0,
+        "reference",
+        "classical",
+        "n/a",
+        2417
+      ],
+      [
+        "timing",
+        1,
+        "reference",
+        "classical",
+        "n/a",
+        2126
+      ],
+      [
+        "timing",
+        1,
+        "candidate",
+        "classical",
+        "n/a",
+        2000
+      ],
+      [
+        "timing",
+        1,
+        "candidate",
+        "nnue",
+        "sse2",
+        1752
+      ],
+      [
+        "timing",
+        1,
+        "reference",
+        "nnue",
+        "sse2",
+        1829
+      ],
+      [
+        "timing",
+        2,
+        "reference",
+        "nnue",
+        "sse2",
+        1550
+      ],
+      [
+        "timing",
+        2,
+        "candidate",
+        "nnue",
+        "sse2",
+        1711
+      ],
+      [
+        "timing",
+        2,
+        "candidate",
+        "classical",
+        "n/a",
+        2091
+      ],
+      [
+        "timing",
+        2,
+        "reference",
+        "classical",
+        "n/a",
+        2104
+      ],
+      [
+        "timing",
+        3,
+        "reference",
+        "classical",
+        "n/a",
+        2168
+      ],
+      [
+        "timing",
+        3,
+        "candidate",
+        "classical",
+        "n/a",
+        2321
+      ],
+      [
+        "timing",
+        3,
+        "candidate",
+        "nnue",
+        "sse2",
+        1705
+      ],
+      [
+        "timing",
+        3,
+        "reference",
+        "nnue",
+        "sse2",
+        1669
+      ],
+      [
+        "timing",
+        4,
+        "reference",
+        "nnue",
+        "sse2",
+        1830
+      ],
+      [
+        "timing",
+        4,
+        "candidate",
+        "nnue",
+        "sse2",
+        1861
+      ],
+      [
+        "timing",
+        4,
+        "candidate",
+        "classical",
+        "n/a",
+        1897
+      ],
+      [
+        "timing",
+        4,
+        "reference",
+        "classical",
+        "n/a",
+        2215
+      ],
+      [
+        "timing",
+        5,
+        "reference",
+        "classical",
+        "n/a",
+        2381
+      ],
+      [
+        "timing",
+        5,
+        "candidate",
+        "classical",
+        "n/a",
+        1948
+      ],
+      [
+        "timing",
+        5,
+        "candidate",
+        "nnue",
+        "sse2",
+        1695
+      ],
+      [
+        "timing",
+        5,
+        "reference",
+        "nnue",
+        "sse2",
+        1961
+      ],
+      [
+        "timing",
+        6,
+        "reference",
+        "nnue",
+        "sse2",
+        1997
+      ],
+      [
+        "timing",
+        6,
+        "candidate",
+        "nnue",
+        "sse2",
+        1573
+      ],
+      [
+        "timing",
+        6,
+        "candidate",
+        "classical",
+        "n/a",
+        1873
+      ],
+      [
+        "timing",
+        6,
+        "reference",
+        "classical",
+        "n/a",
+        2311
+      ],
+      [
+        "breadth",
+        0,
+        "reference",
+        "nnue",
+        "sse2",
+        354
+      ],
+      [
+        "breadth",
+        0,
+        "candidate",
+        "nnue",
+        "sse2",
+        356
+      ],
+      [
+        "breadth",
+        0,
+        "reference",
+        "classical",
+        "n/a",
+        387
+      ],
+      [
+        "breadth",
+        0,
+        "candidate",
+        "classical",
+        "n/a",
+        338
+      ],
+      [
+        "breadth",
+        1,
+        "candidate",
+        "nnue",
+        "sse2",
+        338
+      ],
+      [
+        "breadth",
+        1,
+        "reference",
+        "nnue",
+        "sse2",
+        339
+      ],
+      [
+        "breadth",
+        1,
+        "candidate",
+        "classical",
+        "n/a",
+        409
+      ],
+      [
+        "breadth",
+        1,
+        "reference",
+        "classical",
+        "n/a",
+        355
+      ],
+      [
+        "breadth",
+        2,
+        "reference",
+        "nnue",
+        "sse2",
+        307
+      ],
+      [
+        "breadth",
+        2,
+        "candidate",
+        "nnue",
+        "sse2",
+        321
+      ],
+      [
+        "breadth",
+        2,
+        "reference",
+        "classical",
+        "n/a",
+        855
+      ],
+      [
+        "breadth",
+        2,
+        "candidate",
+        "classical",
+        "n/a",
+        732
+      ],
+      [
+        "breadth",
+        3,
+        "candidate",
+        "nnue",
+        "sse2",
+        235
+      ],
+      [
+        "breadth",
+        3,
+        "reference",
+        "nnue",
+        "sse2",
+        298
+      ],
+      [
+        "breadth",
+        3,
+        "candidate",
+        "classical",
+        "n/a",
+        390
+      ],
+      [
+        "breadth",
+        3,
+        "reference",
+        "classical",
+        "n/a",
+        421
+      ],
+      [
+        "breadth",
+        4,
+        "reference",
+        "nnue",
+        "sse2",
+        277
+      ],
+      [
+        "breadth",
+        4,
+        "candidate",
+        "nnue",
+        "sse2",
+        306
+      ],
+      [
+        "breadth",
+        4,
+        "reference",
+        "classical",
+        "n/a",
+        428
+      ],
+      [
+        "breadth",
+        4,
+        "candidate",
+        "classical",
+        "n/a",
+        355
+      ],
+      [
+        "breadth",
+        5,
+        "candidate",
+        "nnue",
+        "sse2",
+        107
+      ],
+      [
+        "breadth",
+        5,
+        "reference",
+        "nnue",
+        "sse2",
+        86
+      ],
+      [
+        "breadth",
+        5,
+        "candidate",
+        "classical",
+        "n/a",
+        498
+      ],
+      [
+        "breadth",
+        5,
+        "reference",
+        "classical",
+        "n/a",
+        466
+      ],
+      [
+        "breadth",
+        6,
+        "reference",
+        "nnue",
+        "sse2",
+        288
+      ],
+      [
+        "breadth",
+        6,
+        "candidate",
+        "nnue",
+        "sse2",
+        269
+      ],
+      [
+        "breadth",
+        6,
+        "reference",
+        "classical",
+        "n/a",
+        298
+      ],
+      [
+        "breadth",
+        6,
+        "candidate",
+        "classical",
+        "n/a",
+        282
+      ],
+      [
+        "breadth",
+        7,
+        "candidate",
+        "nnue",
+        "sse2",
+        146
+      ],
+      [
+        "breadth",
+        7,
+        "reference",
+        "nnue",
+        "sse2",
+        119
+      ],
+      [
+        "breadth",
+        7,
+        "candidate",
+        "classical",
+        "n/a",
+        320
+      ],
+      [
+        "breadth",
+        7,
+        "reference",
+        "classical",
+        "n/a",
+        369
+      ],
+      [
+        "breadth",
+        8,
+        "reference",
+        "nnue",
+        "sse2",
+        76
+      ],
+      [
+        "breadth",
+        8,
+        "candidate",
+        "nnue",
+        "sse2",
+        80
+      ],
+      [
+        "breadth",
+        8,
+        "reference",
+        "classical",
+        "n/a",
+        420
+      ],
+      [
+        "breadth",
+        8,
+        "candidate",
+        "classical",
+        "n/a",
+        446
+      ],
+      [
+        "breadth",
+        9,
+        "candidate",
+        "nnue",
+        "sse2",
+        139
+      ],
+      [
+        "breadth",
+        9,
+        "reference",
+        "nnue",
+        "sse2",
+        141
+      ],
+      [
+        "breadth",
+        9,
+        "candidate",
+        "classical",
+        "n/a",
+        621
+      ],
+      [
+        "breadth",
+        9,
+        "reference",
+        "classical",
+        "n/a",
+        689
+      ],
+      [
+        "breadth",
+        10,
+        "reference",
+        "nnue",
+        "sse2",
+        224
+      ],
+      [
+        "breadth",
+        10,
+        "candidate",
+        "nnue",
+        "sse2",
+        228
+      ],
+      [
+        "breadth",
+        10,
+        "reference",
+        "classical",
+        "n/a",
+        311
+      ],
+      [
+        "breadth",
+        10,
+        "candidate",
+        "classical",
+        "n/a",
+        279
+      ],
+      [
+        "breadth",
+        11,
+        "candidate",
+        "nnue",
+        "sse2",
+        395
+      ],
+      [
+        "breadth",
+        11,
+        "reference",
+        "nnue",
+        "sse2",
+        496
+      ],
+      [
+        "breadth",
+        11,
+        "candidate",
+        "classical",
+        "n/a",
+        296
+      ],
+      [
+        "breadth",
+        11,
+        "reference",
+        "classical",
+        "n/a",
+        313
+      ],
+      [
+        "breadth",
+        12,
+        "reference",
+        "nnue",
+        "sse2",
+        748
+      ],
+      [
+        "breadth",
+        12,
+        "candidate",
+        "nnue",
+        "sse2",
+        657
+      ],
+      [
+        "breadth",
+        12,
+        "reference",
+        "classical",
+        "n/a",
+        705
+      ],
+      [
+        "breadth",
+        12,
+        "candidate",
+        "classical",
+        "n/a",
+        532
+      ],
+      [
+        "breadth",
+        13,
+        "candidate",
+        "nnue",
+        "sse2",
+        408
+      ],
+      [
+        "breadth",
+        13,
+        "reference",
+        "nnue",
+        "sse2",
+        452
+      ],
+      [
+        "breadth",
+        13,
+        "candidate",
+        "classical",
+        "n/a",
+        666
+      ],
+      [
+        "breadth",
+        13,
+        "reference",
+        "classical",
+        "n/a",
+        636
+      ],
+      [
+        "breadth",
+        14,
+        "reference",
+        "nnue",
+        "sse2",
+        83
+      ],
+      [
+        "breadth",
+        14,
+        "candidate",
+        "nnue",
+        "sse2",
+        88
+      ],
+      [
+        "breadth",
+        14,
+        "reference",
+        "classical",
+        "n/a",
+        95
+      ],
+      [
+        "breadth",
+        14,
+        "candidate",
+        "classical",
+        "n/a",
+        81
+      ],
+      [
+        "breadth",
+        15,
+        "candidate",
+        "nnue",
+        "sse2",
+        275
+      ],
+      [
+        "breadth",
+        15,
+        "reference",
+        "nnue",
+        "sse2",
+        358
+      ],
+      [
+        "breadth",
+        15,
+        "candidate",
+        "classical",
+        "n/a",
+        547
+      ],
+      [
+        "breadth",
+        15,
+        "reference",
+        "classical",
+        "n/a",
+        619
+      ]
+    ]
+  },
+  "signatures": {
+    "nnue/suite": [
+      {
+        "name": "Start",
+        "best": "d2d4",
+        "depth": 12,
+        "score": 34,
+        "nodes": 349696,
+        "qnodes": 68209,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      },
+      {
+        "name": "Middlegame 1",
+        "best": "f1b1",
+        "depth": 12,
+        "score": 46,
+        "nodes": 343677,
+        "qnodes": 87263,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      },
+      {
+        "name": "Middlegame 2",
+        "best": "c4d5",
+        "depth": 12,
+        "score": -16,
+        "nodes": 202327,
+        "qnodes": 47128,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      },
+      {
+        "name": "Endgame",
+        "best": "b4f4",
+        "depth": 12,
+        "score": 26,
+        "nodes": 73429,
+        "qnodes": 15808,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/suite": [
+      {
+        "name": "Start",
+        "best": "g1f3",
+        "depth": 12,
+        "score": 21,
+        "nodes": 180825,
+        "qnodes": 84177,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      },
+      {
+        "name": "Middlegame 1",
+        "best": "e2d1",
+        "depth": 12,
+        "score": 10,
+        "nodes": 298220,
+        "qnodes": 206882,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      },
+      {
+        "name": "Middlegame 2",
+        "best": "c1f4",
+        "depth": 12,
+        "score": -41,
+        "nodes": 144373,
+        "qnodes": 90759,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      },
+      {
+        "name": "Endgame",
+        "best": "b4f4",
+        "depth": 12,
+        "score": 8,
+        "nodes": 80182,
+        "qnodes": 26622,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/0": [
+      {
+        "name": "Custom",
+        "best": "c1e3",
+        "depth": 10,
+        "score": 61,
+        "nodes": 150523,
+        "qnodes": 46109,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/0": [
+      {
+        "name": "Custom",
+        "best": "c1e3",
+        "depth": 10,
+        "score": 119,
+        "nodes": 97519,
+        "qnodes": 87938,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/1": [
+      {
+        "name": "Custom",
+        "best": "e4e5",
+        "depth": 10,
+        "score": 135,
+        "nodes": 168995,
+        "qnodes": 35243,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/1": [
+      {
+        "name": "Custom",
+        "best": "d2d3",
+        "depth": 10,
+        "score": 51,
+        "nodes": 121688,
+        "qnodes": 56102,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/2": [
+      {
+        "name": "Custom",
+        "best": "h2h3",
+        "depth": 10,
+        "score": 78,
+        "nodes": 147262,
+        "qnodes": 41954,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/2": [
+      {
+        "name": "Custom",
+        "best": "f2f3",
+        "depth": 10,
+        "score": 110,
+        "nodes": 166904,
+        "qnodes": 183360,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/3": [
+      {
+        "name": "Custom",
+        "best": "d2c2",
+        "depth": 10,
+        "score": 93,
+        "nodes": 122128,
+        "qnodes": 18187,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/3": [
+      {
+        "name": "Custom",
+        "best": "d2c2",
+        "depth": 10,
+        "score": 54,
+        "nodes": 111919,
+        "qnodes": 55220,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/4": [
+      {
+        "name": "Custom",
+        "best": "f1d3",
+        "depth": 10,
+        "score": 105,
+        "nodes": 102750,
+        "qnodes": 22203,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/4": [
+      {
+        "name": "Custom",
+        "best": "f1d3",
+        "depth": 10,
+        "score": 47,
+        "nodes": 97055,
+        "qnodes": 57814,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/5": [
+      {
+        "name": "Custom",
+        "best": "f1d3",
+        "depth": 10,
+        "score": 109,
+        "nodes": 44618,
+        "qnodes": 10451,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/5": [
+      {
+        "name": "Custom",
+        "best": "g5e7",
+        "depth": 10,
+        "score": -5,
+        "nodes": 102659,
+        "qnodes": 106229,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/6": [
+      {
+        "name": "Custom",
+        "best": "c1e3",
+        "depth": 10,
+        "score": 98,
+        "nodes": 145409,
+        "qnodes": 31673,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/6": [
+      {
+        "name": "Custom",
+        "best": "f3e5",
+        "depth": 10,
+        "score": -19,
+        "nodes": 95750,
+        "qnodes": 47637,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/7": [
+      {
+        "name": "Custom",
+        "best": "b1c3",
+        "depth": 10,
+        "score": 87,
+        "nodes": 65532,
+        "qnodes": 13160,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/7": [
+      {
+        "name": "Custom",
+        "best": "h1h4",
+        "depth": 10,
+        "score": 0,
+        "nodes": 101425,
+        "qnodes": 71658,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/8": [
+      {
+        "name": "Custom",
+        "best": "b5d7",
+        "depth": 10,
+        "score": 85,
+        "nodes": 40539,
+        "qnodes": 12102,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/8": [
+      {
+        "name": "Custom",
+        "best": "b5d7",
+        "depth": 10,
+        "score": 97,
+        "nodes": 88396,
+        "qnodes": 113954,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/9": [
+      {
+        "name": "Custom",
+        "best": "e1g1",
+        "depth": 10,
+        "score": 82,
+        "nodes": 71844,
+        "qnodes": 19787,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/9": [
+      {
+        "name": "Custom",
+        "best": "e1g1",
+        "depth": 10,
+        "score": 61,
+        "nodes": 137298,
+        "qnodes": 179741,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/10": [
+      {
+        "name": "Custom",
+        "best": "d4d5",
+        "depth": 10,
+        "score": 50,
+        "nodes": 94471,
+        "qnodes": 29818,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/10": [
+      {
+        "name": "Custom",
+        "best": "d4d5",
+        "depth": 10,
+        "score": 51,
+        "nodes": 89869,
+        "qnodes": 58860,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/11": [
+      {
+        "name": "Custom",
+        "best": "b1a3",
+        "depth": 10,
+        "score": 49,
+        "nodes": 206572,
+        "qnodes": 54908,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/11": [
+      {
+        "name": "Custom",
+        "best": "f4e5",
+        "depth": 10,
+        "score": 73,
+        "nodes": 63834,
+        "qnodes": 58260,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/12": [
+      {
+        "name": "Custom",
+        "best": "g1f3",
+        "depth": 10,
+        "score": 56,
+        "nodes": 323343,
+        "qnodes": 82152,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/12": [
+      {
+        "name": "Custom",
+        "best": "g2e4",
+        "depth": 10,
+        "score": 36,
+        "nodes": 169641,
+        "qnodes": 118452,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/13": [
+      {
+        "name": "Custom",
+        "best": "f1e1",
+        "depth": 10,
+        "score": 73,
+        "nodes": 198560,
+        "qnodes": 83254,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/13": [
+      {
+        "name": "Custom",
+        "best": "h2h3",
+        "depth": 10,
+        "score": 130,
+        "nodes": 137470,
+        "qnodes": 185281,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/14": [
+      {
+        "name": "Custom",
+        "best": "d1f3",
+        "depth": 10,
+        "score": 92,
+        "nodes": 46145,
+        "qnodes": 8381,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/14": [
+      {
+        "name": "Custom",
+        "best": "d1f3",
+        "depth": 10,
+        "score": 45,
+        "nodes": 30495,
+        "qnodes": 17602,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "nnue/15": [
+      {
+        "name": "Custom",
+        "best": "f4h6",
+        "depth": 10,
+        "score": 108,
+        "nodes": 150838,
+        "qnodes": 48279,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ],
+    "classical/15": [
+      {
+        "name": "Custom",
+        "best": "f4g3",
+        "depth": 10,
+        "score": 165,
+        "nodes": 133919,
+        "qnodes": 168862,
+        "searchCounters": {
+          "probcut": "0/0",
+          "singular": "0/0",
+          "singularPathMax": "0",
+          "singularProofNodes": "0",
+          "singularSkipped": "0"
+        }
+      }
+    ]
+  },
+  "leafAndAvx2": {
+    "schemaVersion": 1,
+    "state": "complete",
+    "startedAt": "2027-01-01T17:07:22.996353+00:00",
+    "binarySourceCommitDeclared": {
+      "reference": "21f9ffb8b1fd8df2591ae72e2dc8fe13b774eda2",
+      "candidate": "0acf55c74ed16257d41c809c657b25ceddf0031b"
+    },
+    "binaries": {
+      "reference": {
+        "path": "E:\\Dev\\Chess-Engine\\build-nnue-native-ipo-screen\\Release\\chess-engine-tools.exe",
+        "sha256": "784244751565dc205dced4ffdc657469fd4fb7cf7652348545b608908e2d5280",
+        "cmakeSettings": {
+          "BUILD_TESTING": "ON",
+          "CHESS_BUILD_GUI": "OFF",
+          "CHESS_ENABLE_IPO": "ON",
+          "CHESS_NATIVE_ARCH": "ON",
+          "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+          "CMAKE_GENERATOR": "Visual Studio 18 2026",
+          "CMAKE_HOME_DIRECTORY": "E:/Dev/Chess-Engine"
+        },
+        "uci": {
+          "path": "E:\\Dev\\Chess-Engine\\build-nnue-native-ipo-screen\\Release\\chess-engine-uci.exe",
+          "sha256": "22a5f52138fe78d4d06d4dcee1db4e3842a4451816900de6b8fd7d19607e94a6"
+        }
+      },
+      "candidate": {
+        "path": "E:\\Dev\\Chess-Engine\\.tools\\worktrees\\strength-20270101\\build-study\\Release\\chess-engine-tools.exe",
+        "sha256": "705b657f1619b677a5d8a9e12c5dc658b454f2aebd659dd65aa8aae0eb02386a",
+        "cmakeSettings": {
+          "BUILD_TESTING": "ON",
+          "CHESS_BUILD_GUI": "OFF",
+          "CHESS_ENABLE_IPO": "ON",
+          "CHESS_NATIVE_ARCH": "ON",
+          "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+          "CMAKE_GENERATOR": "Visual Studio 18 2026",
+          "CMAKE_HOME_DIRECTORY": "E:/Dev/Chess-Engine/.tools/worktrees/strength-20270101"
+        },
+        "uci": {
+          "path": "E:\\Dev\\Chess-Engine\\.tools\\worktrees\\strength-20270101\\build-study\\Release\\chess-engine-uci.exe",
+          "sha256": "3890f279b7db29263c09b57bd7a4dbf4ae3c2f2318e38ceba298e361ef1250cb"
+        }
+      }
+    },
+    "network": {
+      "path": "E:\\Dev\\Chess-Engine\\networks\\verified-shared-v1\\model.nnue",
+      "sha256": "ff25cf447dc6137591ecc2522d23f14e2f9bee0a641dda36ec2cd9c67a762c7c"
+    },
+    "book": {
+      "path": "E:\\Dev\\Chess-Engine\\.tools\\openings\\UHO_4060_v4.epd",
+      "sha256": "3f499996ff0b674a04f85f2634811d102dd53b5115841e8f11d18e1f550ba2ca",
+      "totalPositions": 241670
+    },
+    "protocol": {
+      "trialsPerEvaluator": 7,
+      "defaultSuiteDepth": 12,
+      "breadthDepth": 10,
+      "breadthCount": 16,
+      "breadthSeed": 20270101,
+      "breadthIndices": [
+        218975,
+        219697,
+        205488,
+        210180,
+        140720,
+        64684,
+        171888,
+        127020,
+        175674,
+        198352,
+        1956,
+        213636,
+        60792,
+        92699,
+        219646,
+        162265
+      ],
+      "breadthFens": [
+        "r1bqk2r/p2ppnbp/2p2pp1/2p5/4PP2/2NP4/PPP1N1PP/R1BQ1RK1 w kq - 1 9",
+        "r2qk1nr/1bpp1ppp/p2b4/1p6/3pP3/1B6/PPPPQPPP/RNB2RK1 w kq - 4 9",
+        "r2qk1nr/1b1nppbp/pp1p2p1/2p5/3PP1P1/2N1B3/PPPQNPBP/R3K2R w KQkq - 0 9",
+        "rnbqk2r/ppp2ppp/8/4p3/2PPp3/4P3/PP1QNPPP/R3KB1R w KQkq - 0 9",
+        "r1bqk2r/pp1nbppp/1n1pp3/8/2PP1P2/2N2N2/PP4PP/R1BQKB1R w KQkq - 4 9",
+        "rn1q1rk1/pbppbppp/1p2p3/4P1B1/3P3P/2P2N2/P1P2PP1/R2QKB1R w KQ - 1 9",
+        "rn2kb1r/pp2p1pp/3p1n2/2q5/6b1/2N2N2/PPP1PPB1/R1BQK2R w KQkq - 0 9",
+        "r2qkbnr/pp2ppp1/2n1b2p/3pP2P/3P2P1/8/PP3P2/RNBQKBNR w KQkq - 1 9",
+        "r2q1rk1/pppn1ppp/3b1n2/1B4Bb/4P3/5N1P/PPP2PP1/RN1QK2R w KQ - 5 9",
+        "r2qkb1r/pp1n1ppp/2p1pnb1/8/3PP3/2NB1N2/PPP3PP/R1BQK2R w KQkq - 2 9",
+        "rn3rk1/pp2ppbp/2ppbnp1/q7/2PPP3/2N3PP/PP2NPB1/R1BQK2R w KQ - 3 9",
+        "r1b1k2r/ppqn1pbp/2pp1np1/4p3/3PPP2/2PB1N1P/PP4P1/RNBQ1RK1 w kq - 4 9",
+        "r1bqk1nr/pp4b1/2np2pp/2p1p3/2P5/2NP2P1/PP2PPB1/R1BQK1NR w KQkq - 0 9",
+        "r2q1rk1/pbpnppbp/1p1p2pn/8/2PPPP2/2NB1N2/PP4PP/R1BQ1RK1 w - - 7 9",
+        "r2qkb1r/pp2pppp/2np1n2/8/4PP2/2N2b1P/PPP3P1/R1BQKB1R w KQkq - 0 9",
+        "rnbqk2r/p5bp/1ppp1ppn/4p3/3PPB2/2PB1N2/PP1N1PPP/R2Q1RK1 w kq - 0 9"
+      ],
+      "threads": 1,
+      "hashMiB": 128,
+      "nnueWeight": 100,
+      "incrementalNnue": true,
+      "probCut": false,
+      "singular": false,
+      "timeCeilingPerPositionMs": 30000,
+      "warmupsPerBinaryAndEvaluator": 1,
+      "maximumWallSeconds": 900,
+      "order": "alternate evaluators and within-pair binary order; fixed seven paired trials",
+      "interpretation": "same-tree elapsed cost, not Elo; diagnostic timers are attribution only",
+      "hostCondition": "Shared Windows desktop, below-normal priority, concurrent interactive workload",
+      "exploratory": true
+    },
+    "wallSeconds": 89.36228370000026,
+    "sameTreeComparisonsPassed": true,
+    "results": {
+      "nnue": {
+        "pairedCandidateOverReference": [
+          0.7397989355411,
+          0.648491879350348,
+          0.6378531073446327,
+          0.8077669902912621,
+          0.6729688298415942,
+          0.7419745608721987,
+          0.7236431690580162
+        ],
+        "medianTimeRatio": 0.7236431690580162,
+        "fasterPairs": 7,
+        "medianTimeReductionPercent": 27.63568309419838,
+        "impliedSameTreeNpsGainPercent": 38.189655172413794
+      },
+      "classical": {
+        "pairedCandidateOverReference": [
+          0.9051197745420385,
+          0.7919831223628692,
+          0.9225456339417859,
+          0.883068288119738,
+          0.9215301618440412,
+          0.9722222222222222,
+          0.9289590527873705
+        ],
+        "medianTimeRatio": 0.9215301618440412,
+        "fasterPairs": 7,
+        "medianTimeReductionPercent": 7.846983815595876,
+        "impliedSameTreeNpsGainPercent": 8.515167642362954
+      }
+    },
+    "timingFields": [
+      "phase",
+      "trial",
+      "binary",
+      "evaluator",
+      "kernel",
+      "suiteMs"
+    ],
+    "timing": [
+      [
+        "warmup",
+        -1,
+        "reference",
+        "nnue",
+        "sse2",
+        1679
+      ],
+      [
+        "warmup",
+        -1,
+        "candidate",
+        "nnue",
+        "avx2",
+        1217
+      ],
+      [
+        "warmup",
+        -1,
+        "reference",
+        "classical",
+        "n/a",
+        2155
+      ],
+      [
+        "warmup",
+        -1,
+        "candidate",
+        "classical",
+        "n/a",
+        2108
+      ],
+      [
+        "timing",
+        0,
+        "reference",
+        "nnue",
+        "sse2",
+        1691
+      ],
+      [
+        "timing",
+        0,
+        "candidate",
+        "nnue",
+        "avx2",
+        1251
+      ],
+      [
+        "timing",
+        0,
+        "candidate",
+        "classical",
+        "n/a",
+        1927
+      ],
+      [
+        "timing",
+        0,
+        "reference",
+        "classical",
+        "n/a",
+        2129
+      ],
+      [
+        "timing",
+        1,
+        "reference",
+        "classical",
+        "n/a",
+        2370
+      ],
+      [
+        "timing",
+        1,
+        "candidate",
+        "classical",
+        "n/a",
+        1877
+      ],
+      [
+        "timing",
+        1,
+        "candidate",
+        "nnue",
+        "avx2",
+        1118
+      ],
+      [
+        "timing",
+        1,
+        "reference",
+        "nnue",
+        "sse2",
+        1724
+      ],
+      [
+        "timing",
+        2,
+        "reference",
+        "nnue",
+        "sse2",
+        1770
+      ],
+      [
+        "timing",
+        2,
+        "candidate",
+        "nnue",
+        "avx2",
+        1129
+      ],
+      [
+        "timing",
+        2,
+        "candidate",
+        "classical",
+        "n/a",
+        1870
+      ],
+      [
+        "timing",
+        2,
+        "reference",
+        "classical",
+        "n/a",
+        2027
+      ],
+      [
+        "timing",
+        3,
+        "reference",
+        "classical",
+        "n/a",
+        2138
+      ],
+      [
+        "timing",
+        3,
+        "candidate",
+        "classical",
+        "n/a",
+        1888
+      ],
+      [
+        "timing",
+        3,
+        "candidate",
+        "nnue",
+        "avx2",
+        1248
+      ],
+      [
+        "timing",
+        3,
+        "reference",
+        "nnue",
+        "sse2",
+        1545
+      ],
+      [
+        "timing",
+        4,
+        "reference",
+        "nnue",
+        "sse2",
+        1957
+      ],
+      [
+        "timing",
+        4,
+        "candidate",
+        "nnue",
+        "avx2",
+        1317
+      ],
+      [
+        "timing",
+        4,
+        "candidate",
+        "classical",
+        "n/a",
+        1879
+      ],
+      [
+        "timing",
+        4,
+        "reference",
+        "classical",
+        "n/a",
+        2039
+      ],
+      [
+        "timing",
+        5,
+        "reference",
+        "classical",
+        "n/a",
+        2016
+      ],
+      [
+        "timing",
+        5,
+        "candidate",
+        "classical",
+        "n/a",
+        1960
+      ],
+      [
+        "timing",
+        5,
+        "candidate",
+        "nnue",
+        "avx2",
+        1225
+      ],
+      [
+        "timing",
+        5,
+        "reference",
+        "nnue",
+        "sse2",
+        1651
+      ],
+      [
+        "timing",
+        6,
+        "reference",
+        "nnue",
+        "sse2",
+        1603
+      ],
+      [
+        "timing",
+        6,
+        "candidate",
+        "nnue",
+        "avx2",
+        1160
+      ],
+      [
+        "timing",
+        6,
+        "candidate",
+        "classical",
+        "n/a",
+        1883
+      ],
+      [
+        "timing",
+        6,
+        "reference",
+        "classical",
+        "n/a",
+        2027
+      ],
+      [
+        "breadth",
+        0,
+        "reference",
+        "nnue",
+        "sse2",
+        325
+      ],
+      [
+        "breadth",
+        0,
+        "candidate",
+        "nnue",
+        "avx2",
+        225
+      ],
+      [
+        "breadth",
+        0,
+        "reference",
+        "classical",
+        "n/a",
+        386
+      ],
+      [
+        "breadth",
+        0,
+        "candidate",
+        "classical",
+        "n/a",
+        389
+      ],
+      [
+        "breadth",
+        1,
+        "candidate",
+        "nnue",
+        "avx2",
+        290
+      ],
+      [
+        "breadth",
+        1,
+        "reference",
+        "nnue",
+        "sse2",
+        314
+      ],
+      [
+        "breadth",
+        1,
+        "candidate",
+        "classical",
+        "n/a",
+        347
+      ],
+      [
+        "breadth",
+        1,
+        "reference",
+        "classical",
+        "n/a",
+        355
+      ],
+      [
+        "breadth",
+        2,
+        "reference",
+        "nnue",
+        "sse2",
+        284
+      ],
+      [
+        "breadth",
+        2,
+        "candidate",
+        "nnue",
+        "avx2",
+        229
+      ],
+      [
+        "breadth",
+        2,
+        "reference",
+        "classical",
+        "n/a",
+        818
+      ],
+      [
+        "breadth",
+        2,
+        "candidate",
+        "classical",
+        "n/a",
+        662
+      ],
+      [
+        "breadth",
+        3,
+        "candidate",
+        "nnue",
+        "avx2",
+        181
+      ],
+      [
+        "breadth",
+        3,
+        "reference",
+        "nnue",
+        "sse2",
+        230
+      ],
+      [
+        "breadth",
+        3,
+        "candidate",
+        "classical",
+        "n/a",
+        382
+      ],
+      [
+        "breadth",
+        3,
+        "reference",
+        "classical",
+        "n/a",
+        320
+      ],
+      [
+        "breadth",
+        4,
+        "reference",
+        "nnue",
+        "sse2",
+        214
+      ],
+      [
+        "breadth",
+        4,
+        "candidate",
+        "nnue",
+        "avx2",
+        159
+      ],
+      [
+        "breadth",
+        4,
+        "reference",
+        "classical",
+        "n/a",
+        312
+      ],
+      [
+        "breadth",
+        4,
+        "candidate",
+        "classical",
+        "n/a",
+        278
+      ],
+      [
+        "breadth",
+        5,
+        "candidate",
+        "nnue",
+        "avx2",
+        63
+      ],
+      [
+        "breadth",
+        5,
+        "reference",
+        "nnue",
+        "sse2",
+        83
+      ],
+      [
+        "breadth",
+        5,
+        "candidate",
+        "classical",
+        "n/a",
+        480
+      ],
+      [
+        "breadth",
+        5,
+        "reference",
+        "classical",
+        "n/a",
+        441
+      ],
+      [
+        "breadth",
+        6,
+        "reference",
+        "nnue",
+        "sse2",
+        262
+      ],
+      [
+        "breadth",
+        6,
+        "candidate",
+        "nnue",
+        "avx2",
+        188
+      ],
+      [
+        "breadth",
+        6,
+        "reference",
+        "classical",
+        "n/a",
+        285
+      ],
+      [
+        "breadth",
+        6,
+        "candidate",
+        "classical",
+        "n/a",
+        258
+      ],
+      [
+        "breadth",
+        7,
+        "candidate",
+        "nnue",
+        "avx2",
+        99
+      ],
+      [
+        "breadth",
+        7,
+        "reference",
+        "nnue",
+        "sse2",
+        144
+      ],
+      [
+        "breadth",
+        7,
+        "candidate",
+        "classical",
+        "n/a",
+        315
+      ],
+      [
+        "breadth",
+        7,
+        "reference",
+        "classical",
+        "n/a",
+        346
+      ],
+      [
+        "breadth",
+        8,
+        "reference",
+        "nnue",
+        "sse2",
+        74
+      ],
+      [
+        "breadth",
+        8,
+        "candidate",
+        "nnue",
+        "avx2",
+        52
+      ],
+      [
+        "breadth",
+        8,
+        "reference",
+        "classical",
+        "n/a",
+        411
+      ],
+      [
+        "breadth",
+        8,
+        "candidate",
+        "classical",
+        "n/a",
+        413
+      ],
+      [
+        "breadth",
+        9,
+        "candidate",
+        "nnue",
+        "avx2",
+        138
+      ],
+      [
+        "breadth",
+        9,
+        "reference",
+        "nnue",
+        "sse2",
+        162
+      ],
+      [
+        "breadth",
+        9,
+        "candidate",
+        "classical",
+        "n/a",
+        674
+      ],
+      [
+        "breadth",
+        9,
+        "reference",
+        "classical",
+        "n/a",
+        691
+      ],
+      [
+        "breadth",
+        10,
+        "reference",
+        "nnue",
+        "sse2",
+        181
+      ],
+      [
+        "breadth",
+        10,
+        "candidate",
+        "nnue",
+        "avx2",
+        156
+      ],
+      [
+        "breadth",
+        10,
+        "reference",
+        "classical",
+        "n/a",
+        394
+      ],
+      [
+        "breadth",
+        10,
+        "candidate",
+        "classical",
+        "n/a",
+        270
+      ],
+      [
+        "breadth",
+        11,
+        "candidate",
+        "nnue",
+        "avx2",
+        310
+      ],
+      [
+        "breadth",
+        11,
+        "reference",
+        "nnue",
+        "sse2",
+        403
+      ],
+      [
+        "breadth",
+        11,
+        "candidate",
+        "classical",
+        "n/a",
+        220
+      ],
+      [
+        "breadth",
+        11,
+        "reference",
+        "classical",
+        "n/a",
+        253
+      ],
+      [
+        "breadth",
+        12,
+        "reference",
+        "nnue",
+        "sse2",
+        766
+      ],
+      [
+        "breadth",
+        12,
+        "candidate",
+        "nnue",
+        "avx2",
+        556
+      ],
+      [
+        "breadth",
+        12,
+        "reference",
+        "classical",
+        "n/a",
+        590
+      ],
+      [
+        "breadth",
+        12,
+        "candidate",
+        "classical",
+        "n/a",
+        622
+      ],
+      [
+        "breadth",
+        13,
+        "candidate",
+        "nnue",
+        "avx2",
+        295
+      ],
+      [
+        "breadth",
+        13,
+        "reference",
+        "nnue",
+        "sse2",
+        418
+      ],
+      [
+        "breadth",
+        13,
+        "candidate",
+        "classical",
+        "n/a",
+        557
+      ],
+      [
+        "breadth",
+        13,
+        "reference",
+        "classical",
+        "n/a",
+        714
+      ],
+      [
+        "breadth",
+        14,
+        "reference",
+        "nnue",
+        "sse2",
+        91
+      ],
+      [
+        "breadth",
+        14,
+        "candidate",
+        "nnue",
+        "avx2",
+        62
+      ],
+      [
+        "breadth",
+        14,
+        "reference",
+        "classical",
+        "n/a",
+        88
+      ],
+      [
+        "breadth",
+        14,
+        "candidate",
+        "classical",
+        "n/a",
+        93
+      ],
+      [
+        "breadth",
+        15,
+        "candidate",
+        "nnue",
+        "avx2",
+        202
+      ],
+      [
+        "breadth",
+        15,
+        "reference",
+        "nnue",
+        "sse2",
+        284
+      ],
+      [
+        "breadth",
+        15,
+        "candidate",
+        "classical",
+        "n/a",
+        538
+      ],
+      [
+        "breadth",
+        15,
+        "reference",
+        "classical",
+        "n/a",
+        726
+      ]
+    ]
+  }
+}

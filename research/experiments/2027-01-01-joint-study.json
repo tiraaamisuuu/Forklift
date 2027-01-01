@@ -1,0 +1,770 @@
+{
+  "arms": [
+    {
+      "cppVerification": {
+        "exactMatch": true,
+        "executable": "E:\\Dev\\Chess-Engine\\build-nnue-native-ipo-screen\\Release\\chess-engine-tools.exe",
+        "executableSha256": "784244751565dc205dced4ffdc657469fd4fb7cf7652348545b608908e2d5280",
+        "positions": [
+          {
+            "cppCp": 42,
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "pythonCp": 42
+          },
+          {
+            "cppCp": 83,
+            "fen": "r2q1rk1/pp2bppp/2np1n2/2p1p1B1/2P1P3/2NP1N2/PP2QPPP/R4RK1 w - - 0 10",
+            "pythonCp": 83
+          },
+          {
+            "cppCp": 0,
+            "fen": "r1bq1rk1/pp2bppp/2n1pn2/2pp4/2P5/2NP1NP1/PP2PPBP/R1BQ1RK1 b - - 0 9",
+            "pythonCp": 0
+          },
+          {
+            "cppCp": -125,
+            "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+            "pythonCp": -125
+          }
+        ]
+      },
+      "diagnostic": {
+        "floatBrier": 0.009625370106610387,
+        "floatTeacherRmseCp": 430.33978036410633,
+        "perSample": {
+          "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610161\\direct\\diagnostic-samples.npz",
+          "sha256": "55a985e4fcc1791323d1b13c24637b6ef15a24116794b3f6401e1fdfa4f8814a"
+        },
+        "quantizedBrier": 0.00962498804673896,
+        "quantizedMaxAbsErrorCpVsFloat": 3.704071044921875,
+        "quantizedRmseCpVsFloat": 0.8611477990504066,
+        "quantizedTeacherRmseCp": 430.39049874067854,
+        "quantizedTransformerRecomputed": true,
+        "samples": 32000,
+        "selectedTransformerSha256": "2b386925db5b970ff4e75389931340068d104e07ec650933611b72f8bb162921"
+      },
+      "elapsedSeconds": 266.12407429999803,
+      "gpuMetrics": {
+        "elapsedCudaStreamSpanMs": 265555.0625,
+        "peakAllocatedBytes": 330873856,
+        "peakReservedBytes": 408944640,
+        "timingNote": "CUDA event span includes CPU dispatch/export gaps; not active GPU compute time"
+      },
+      "history": [
+        {
+          "epoch": 0,
+          "selected": true,
+          "trainingPositions": 0,
+          "updates": 0,
+          "validationBrier": 0.009763881197396008
+        },
+        {
+          "elapsedSeconds": 133.8953453000031,
+          "epoch": 1,
+          "permutationEncoding": "C-contiguous little-endian int64 source row indices",
+          "permutationSha256": "8cbe02b24864a4b7212f82de3eae9a5f4e2471b8d4be012fcfa2c0e58e3dd907",
+          "selected": true,
+          "trainBrier": 0.006175100746788799,
+          "trainingPositions": 5000000,
+          "updates": 2442,
+          "validationBrier": 0.009571302257573083
+        },
+        {
+          "elapsedSeconds": 129.92767810000078,
+          "epoch": 2,
+          "permutationEncoding": "C-contiguous little-endian int64 source row indices",
+          "permutationSha256": "2e5db66dd2286d5560bf504015bb2e1dfe4289f68ecc0f7b086a8f38a8fe07cf",
+          "selected": true,
+          "trainBrier": 0.0059727304948365215,
+          "trainingPositions": 10000000,
+          "updates": 4884,
+          "validationBrier": 0.009546861488048985
+        }
+      ],
+      "initialPredictionsExact": true,
+      "initialTransformerSha256": "6462fc8873ea1a4d473b0be4ef65dea9ad27056eee6aff59af598f3520688198",
+      "initialValidationBrier": 0.009763881197396008,
+      "initialization": {
+        "loadedTensors": 5,
+        "mode": "weights-only-new-optimizer",
+        "newZeroOutputResidualHead": false,
+        "sha256": "ef3ca1273c287f5a79b342946d129f6b217f13fb185ba129dc8b80a133a52643",
+        "source": "E:\\Dev\\Forklift-Research\\models\\nnue-v2-factorization-20260912\\shared\\model.pt"
+      },
+      "network": {
+        "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610161\\direct\\model.nnue",
+        "sha256": "6d520c5b936b4494dea6136efaf97ec98a62e80c6402ed5348f6ccd7a62e37a9"
+      },
+      "rawWeights": {
+        "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610161\\direct\\model.pt",
+        "sha256": "877fd2e2ba309eb433b2e9279142fa3bac980ab66dd85b50adff7567988da097"
+      },
+      "residualHidden": 0,
+      "seed": 202610161,
+      "selectedEpoch": 2,
+      "selectedTransformerSha256": "2b386925db5b970ff4e75389931340068d104e07ec650933611b72f8bb162921",
+      "trainingPositions": 10000000,
+      "transformerChanged": true,
+      "updates": 4884,
+      "validationBrier": 0.009546861488048985
+    },
+    {
+      "cppVerification": {
+        "exactMatch": true,
+        "executable": "E:\\Dev\\Chess-Engine\\build-nnue-native-ipo-screen\\Release\\chess-engine-tools.exe",
+        "executableSha256": "784244751565dc205dced4ffdc657469fd4fb7cf7652348545b608908e2d5280",
+        "positions": [
+          {
+            "cppCp": 44,
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "pythonCp": 44
+          },
+          {
+            "cppCp": 90,
+            "fen": "r2q1rk1/pp2bppp/2np1n2/2p1p1B1/2P1P3/2NP1N2/PP2QPPP/R4RK1 w - - 0 10",
+            "pythonCp": 90
+          },
+          {
+            "cppCp": 9,
+            "fen": "r1bq1rk1/pp2bppp/2n1pn2/2pp4/2P5/2NP1NP1/PP2PPBP/R1BQ1RK1 b - - 0 9",
+            "pythonCp": 9
+          },
+          {
+            "cppCp": -115,
+            "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+            "pythonCp": -115
+          }
+        ]
+      },
+      "diagnostic": {
+        "floatBrier": 0.009454338931355364,
+        "floatTeacherRmseCp": 434.45874097013984,
+        "perSample": {
+          "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610161\\residual-8\\diagnostic-samples.npz",
+          "sha256": "662f97c2653b7ac7ca1e3fe7840c36bb275e2763ee1ff9e6cfff4f3c0444466f"
+        },
+        "quantizedBrier": 0.00945242699379893,
+        "quantizedMaxAbsErrorCpVsFloat": 5.01092529296875,
+        "quantizedRmseCpVsFloat": 0.9371253378289353,
+        "quantizedTeacherRmseCp": 434.51936496691377,
+        "quantizedTransformerRecomputed": true,
+        "samples": 32000,
+        "selectedTransformerSha256": "f0ea5fdd88c69c29469e0b3562223d9d346b1c9a5fbd57db22ad495180263db9"
+      },
+      "elapsedSeconds": 272.54203060000145,
+      "gpuMetrics": {
+        "elapsedCudaStreamSpanMs": 272246.15625,
+        "peakAllocatedBytes": 330943488,
+        "peakReservedBytes": 411041792,
+        "timingNote": "CUDA event span includes CPU dispatch/export gaps; not active GPU compute time"
+      },
+      "history": [
+        {
+          "epoch": 0,
+          "selected": true,
+          "trainingPositions": 0,
+          "updates": 0,
+          "validationBrier": 0.009763881197396008
+        },
+        {
+          "elapsedSeconds": 133.07349769999928,
+          "epoch": 1,
+          "permutationEncoding": "C-contiguous little-endian int64 source row indices",
+          "permutationSha256": "8cbe02b24864a4b7212f82de3eae9a5f4e2471b8d4be012fcfa2c0e58e3dd907",
+          "selected": true,
+          "trainBrier": 0.0061281452406802845,
+          "trainingPositions": 5000000,
+          "updates": 2442,
+          "validationBrier": 0.009493912409560627
+        },
+        {
+          "elapsedSeconds": 137.68734219999897,
+          "epoch": 2,
+          "permutationEncoding": "C-contiguous little-endian int64 source row indices",
+          "permutationSha256": "2e5db66dd2286d5560bf504015bb2e1dfe4289f68ecc0f7b086a8f38a8fe07cf",
+          "selected": true,
+          "trainBrier": 0.005807140596194664,
+          "trainingPositions": 10000000,
+          "updates": 4884,
+          "validationBrier": 0.009371857158493946
+        }
+      ],
+      "initialPredictionsExact": true,
+      "initialTransformerSha256": "6462fc8873ea1a4d473b0be4ef65dea9ad27056eee6aff59af598f3520688198",
+      "initialValidationBrier": 0.009763881197396008,
+      "initialization": {
+        "loadedTensors": 5,
+        "mode": "weights-only-new-optimizer",
+        "newZeroOutputResidualHead": true,
+        "sha256": "ef3ca1273c287f5a79b342946d129f6b217f13fb185ba129dc8b80a133a52643",
+        "source": "E:\\Dev\\Forklift-Research\\models\\nnue-v2-factorization-20260912\\shared\\model.pt"
+      },
+      "network": {
+        "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610161\\residual-8\\model.nnue",
+        "sha256": "00ddd7cc60a4190bf52940c5430354fc5d71fc19b02e588b8de6215b1b798daf"
+      },
+      "rawWeights": {
+        "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610161\\residual-8\\model.pt",
+        "sha256": "a589ab2d0f294e4e9b5806653bdbc850c15c1a0d5987009558b6fabbff195564"
+      },
+      "residualHidden": 8,
+      "seed": 202610161,
+      "selectedEpoch": 2,
+      "selectedTransformerSha256": "f0ea5fdd88c69c29469e0b3562223d9d346b1c9a5fbd57db22ad495180263db9",
+      "trainingPositions": 10000000,
+      "transformerChanged": true,
+      "updates": 4884,
+      "validationBrier": 0.009371857158493946
+    },
+    {
+      "cppVerification": {
+        "exactMatch": true,
+        "executable": "E:\\Dev\\Chess-Engine\\build-nnue-native-ipo-screen\\Release\\chess-engine-tools.exe",
+        "executableSha256": "784244751565dc205dced4ffdc657469fd4fb7cf7652348545b608908e2d5280",
+        "positions": [
+          {
+            "cppCp": 46,
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "pythonCp": 46
+          },
+          {
+            "cppCp": 81,
+            "fen": "r2q1rk1/pp2bppp/2np1n2/2p1p1B1/2P1P3/2NP1N2/PP2QPPP/R4RK1 w - - 0 10",
+            "pythonCp": 81
+          },
+          {
+            "cppCp": 0,
+            "fen": "r1bq1rk1/pp2bppp/2n1pn2/2pp4/2P5/2NP1NP1/PP2PPBP/R1BQ1RK1 b - - 0 9",
+            "pythonCp": 0
+          },
+          {
+            "cppCp": -121,
+            "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+            "pythonCp": -121
+          }
+        ]
+      },
+      "diagnostic": {
+        "floatBrier": 0.009626415984295663,
+        "floatTeacherRmseCp": 430.3984430855071,
+        "perSample": {
+          "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610162\\direct\\diagnostic-samples.npz",
+          "sha256": "f65b13f1fa1718128cd76495a58b3e533812ef695b6f4f35e9796c9605162fef"
+        },
+        "quantizedBrier": 0.009625423125302492,
+        "quantizedMaxAbsErrorCpVsFloat": 3.5101470947265625,
+        "quantizedRmseCpVsFloat": 0.8169752381105987,
+        "quantizedTeacherRmseCp": 430.4311417419167,
+        "quantizedTransformerRecomputed": true,
+        "samples": 32000,
+        "selectedTransformerSha256": "8ff6e2a3292f3f318f115eeeccc5ebad1411475d58c11c4ed06f7975ddc71c76"
+      },
+      "elapsedSeconds": 260.15974690000075,
+      "gpuMetrics": {
+        "elapsedCudaStreamSpanMs": 259871.359375,
+        "peakAllocatedBytes": 330849792,
+        "peakReservedBytes": 411041792,
+        "timingNote": "CUDA event span includes CPU dispatch/export gaps; not active GPU compute time"
+      },
+      "history": [
+        {
+          "epoch": 0,
+          "selected": true,
+          "trainingPositions": 0,
+          "updates": 0,
+          "validationBrier": 0.009763881197396008
+        },
+        {
+          "elapsedSeconds": 131.7322374000032,
+          "epoch": 1,
+          "permutationEncoding": "C-contiguous little-endian int64 source row indices",
+          "permutationSha256": "951198f4bde7c434ff3d672493004b699c31b8f73706ed321bb2bb83b505c4d3",
+          "selected": true,
+          "trainBrier": 0.00617506469012162,
+          "trainingPositions": 5000000,
+          "updates": 2442,
+          "validationBrier": 0.009575518028515778
+        },
+        {
+          "elapsedSeconds": 126.6774499000021,
+          "epoch": 2,
+          "permutationEncoding": "C-contiguous little-endian int64 source row indices",
+          "permutationSha256": "15a4817b6ed28fe83cb4bf63f34e0dff3d8b0f468ff42ec5e914a5c74ce1f13b",
+          "selected": true,
+          "trainBrier": 0.005972754654808629,
+          "trainingPositions": 10000000,
+          "updates": 4884,
+          "validationBrier": 0.009546844728388583
+        }
+      ],
+      "initialPredictionsExact": true,
+      "initialTransformerSha256": "6462fc8873ea1a4d473b0be4ef65dea9ad27056eee6aff59af598f3520688198",
+      "initialValidationBrier": 0.009763881197396008,
+      "initialization": {
+        "loadedTensors": 5,
+        "mode": "weights-only-new-optimizer",
+        "newZeroOutputResidualHead": false,
+        "sha256": "ef3ca1273c287f5a79b342946d129f6b217f13fb185ba129dc8b80a133a52643",
+        "source": "E:\\Dev\\Forklift-Research\\models\\nnue-v2-factorization-20260912\\shared\\model.pt"
+      },
+      "network": {
+        "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610162\\direct\\model.nnue",
+        "sha256": "0f38bce7bbf0e25789e054e8ae3b2f3c02792446afb84f55516efca81a7a54f6"
+      },
+      "rawWeights": {
+        "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610162\\direct\\model.pt",
+        "sha256": "23fdc5e01fcf8e5e7541e0e52859eaa78c030772f0f56bdc6515b0fbd39c988a"
+      },
+      "residualHidden": 0,
+      "seed": 202610162,
+      "selectedEpoch": 2,
+      "selectedTransformerSha256": "8ff6e2a3292f3f318f115eeeccc5ebad1411475d58c11c4ed06f7975ddc71c76",
+      "trainingPositions": 10000000,
+      "transformerChanged": true,
+      "updates": 4884,
+      "validationBrier": 0.009546844728388583
+    },
+    {
+      "cppVerification": {
+        "exactMatch": true,
+        "executable": "E:\\Dev\\Chess-Engine\\build-nnue-native-ipo-screen\\Release\\chess-engine-tools.exe",
+        "executableSha256": "784244751565dc205dced4ffdc657469fd4fb7cf7652348545b608908e2d5280",
+        "positions": [
+          {
+            "cppCp": 42,
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "pythonCp": 42
+          },
+          {
+            "cppCp": 84,
+            "fen": "r2q1rk1/pp2bppp/2np1n2/2p1p1B1/2P1P3/2NP1N2/PP2QPPP/R4RK1 w - - 0 10",
+            "pythonCp": 84
+          },
+          {
+            "cppCp": 8,
+            "fen": "r1bq1rk1/pp2bppp/2n1pn2/2pp4/2P5/2NP1NP1/PP2PPBP/R1BQ1RK1 b - - 0 9",
+            "pythonCp": 8
+          },
+          {
+            "cppCp": -112,
+            "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+            "pythonCp": -112
+          }
+        ]
+      },
+      "diagnostic": {
+        "floatBrier": 0.009429671640713852,
+        "floatTeacherRmseCp": 438.9372118750944,
+        "perSample": {
+          "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610162\\residual-8\\diagnostic-samples.npz",
+          "sha256": "9dd982251b7b30f94107a0814a2efe8be1c57eb2bc336fd7ee70f10885bfab30"
+        },
+        "quantizedBrier": 0.009428643837883784,
+        "quantizedMaxAbsErrorCpVsFloat": 4.407354354858398,
+        "quantizedRmseCpVsFloat": 1.017402659522459,
+        "quantizedTeacherRmseCp": 438.9969143897825,
+        "quantizedTransformerRecomputed": true,
+        "samples": 32000,
+        "selectedTransformerSha256": "657baed1a25fbaaea2812808e48c9c8182023bba4683225b7840bb982cb9de39"
+      },
+      "elapsedSeconds": 256.1437163999981,
+      "gpuMetrics": {
+        "elapsedCudaStreamSpanMs": 255882.640625,
+        "peakAllocatedBytes": 330919424,
+        "peakReservedBytes": 411041792,
+        "timingNote": "CUDA event span includes CPU dispatch/export gaps; not active GPU compute time"
+      },
+      "history": [
+        {
+          "epoch": 0,
+          "selected": true,
+          "trainingPositions": 0,
+          "updates": 0,
+          "validationBrier": 0.009763881197396008
+        },
+        {
+          "elapsedSeconds": 127.90797190000012,
+          "epoch": 1,
+          "permutationEncoding": "C-contiguous little-endian int64 source row indices",
+          "permutationSha256": "951198f4bde7c434ff3d672493004b699c31b8f73706ed321bb2bb83b505c4d3",
+          "selected": true,
+          "trainBrier": 0.0061040725293151025,
+          "trainingPositions": 5000000,
+          "updates": 2442,
+          "validationBrier": 0.009442248517493248
+        },
+        {
+          "elapsedSeconds": 126.63336809999964,
+          "epoch": 2,
+          "permutationEncoding": "C-contiguous little-endian int64 source row indices",
+          "permutationSha256": "15a4817b6ed28fe83cb4bf63f34e0dff3d8b0f468ff42ec5e914a5c74ce1f13b",
+          "selected": true,
+          "trainBrier": 0.0057899335272713365,
+          "trainingPositions": 10000000,
+          "updates": 4884,
+          "validationBrier": 0.009347724453237517
+        }
+      ],
+      "initialPredictionsExact": true,
+      "initialTransformerSha256": "6462fc8873ea1a4d473b0be4ef65dea9ad27056eee6aff59af598f3520688198",
+      "initialValidationBrier": 0.009763881197396008,
+      "initialization": {
+        "loadedTensors": 5,
+        "mode": "weights-only-new-optimizer",
+        "newZeroOutputResidualHead": true,
+        "sha256": "ef3ca1273c287f5a79b342946d129f6b217f13fb185ba129dc8b80a133a52643",
+        "source": "E:\\Dev\\Forklift-Research\\models\\nnue-v2-factorization-20260912\\shared\\model.pt"
+      },
+      "network": {
+        "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610162\\residual-8\\model.nnue",
+        "sha256": "d12b641c89b7b72297af2289b8fb5463815f2eada931cded454ef9b1917e48af"
+      },
+      "rawWeights": {
+        "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610162\\residual-8\\model.pt",
+        "sha256": "169631f4e22e273afb7657b583ffb7f4a5544a9980e96d9a0fdbaf3b35ae5818"
+      },
+      "residualHidden": 8,
+      "seed": 202610162,
+      "selectedEpoch": 2,
+      "selectedTransformerSha256": "657baed1a25fbaaea2812808e48c9c8182023bba4683225b7840bb982cb9de39",
+      "trainingPositions": 10000000,
+      "transformerChanged": true,
+      "updates": 4884,
+      "validationBrier": 0.009347724453237517
+    }
+  ],
+  "audit": {
+    "descriptor": {
+      "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\diagnostic-descriptor.npz",
+      "sha256": "1b7739d9bc7d443b94a6b2187a91a5f3998bd3e868d5156c2c778cf4ddd47f91"
+    },
+    "diagnosticGamesExcludeOldValidationAndTest": true,
+    "diagnosticInputsUniqueAndExcludeOldValidationAndTest": true,
+    "fullSourceGameIdsDisjoint": true,
+    "inputAuditScope": "selected diagnostic versus old validation/test; not full training-source input audit",
+    "parentValidationGames": 224934,
+    "sourceAndAllCacheFileHashesRecheckedAtCompletion": true,
+    "trainingGames": 1812069
+  },
+  "completedAt": "2026-10-16T13:28:41.147792+00:00",
+  "configuration": {
+    "batch_size": 2048,
+    "bootstrap_resamples": 1000,
+    "cache": "E:\\Dev\\Forklift-Research\\models\\nnue-head-study-20261015\\cache\\manifest.json",
+    "cpp_tools": "E:\\Dev\\Chess-Engine\\build-nnue-native-ipo-screen\\Release\\chess-engine-tools.exe",
+    "cpu_threads": 4,
+    "device": "cuda",
+    "diagnostic_count": 32000,
+    "diagnostic_seed": 20261016,
+    "epochs": 2,
+    "expected_source_sha256": "ef3ca1273c287f5a79b342946d129f6b217f13fb185ba129dc8b80a133a52643",
+    "feature_factorization": true,
+    "head_lr": 0.0001,
+    "hidden": 256,
+    "hidden_scale": 1024,
+    "max_seconds": 2700,
+    "output": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study",
+    "output_scale": 32,
+    "residual_weight_scale": 256,
+    "residual_widths": [
+      0,
+      8
+    ],
+    "seeds": [
+      202610161,
+      202610162
+    ],
+    "source_weights": "E:\\Dev\\Forklift-Research\\models\\nnue-v2-factorization-20260912\\shared\\model.pt",
+    "target_scale": 600,
+    "train": "E:\\ChessData\\halfkp-5m-sf18-20k\\train.nnuebin",
+    "transformer_lr": 0.00001,
+    "validation": "E:\\ChessData\\halfkp-5m-sf18-20k\\validation.nnuebin",
+    "wdl_scale": 400,
+    "weight_decay": 0.000001,
+    "workers": 2
+  },
+  "device": {
+    "cpuThreads": 4,
+    "cudaVersion": "13.0",
+    "deterministicAlgorithms": true,
+    "gpuName": "NVIDIA GeForce RTX 3070",
+    "loaderWorkers": 2,
+    "requested": "cuda",
+    "tf32": false,
+    "torchVersion": "2.12.1+cu130"
+  },
+  "elapsedSeconds": 1083.9924586000016,
+  "frozenSelectionSha256": "49c4436d4562c77cd0e97058902a9eda80e649560331f386f67a28926d078954",
+  "metadataCache": {
+    "path": "E:\\Dev\\Forklift-Research\\models\\nnue-head-study-20261015\\cache\\manifest.json",
+    "sha256": "2148024ce07da3116f72b922a808eab9d77b0bac24227b384cf778e5db0c6af4"
+  },
+  "pairedComparisons": [
+    {
+      "float": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.00026280954006413526,
+          -0.0001697709887419638
+        ],
+        "meanResidualMinusDirect": -0.00021746713766002191,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "quantized": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.00026367699558941935,
+          -0.00017216016929620057
+        ],
+        "meanResidualMinusDirect": -0.0002189413162078498,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "reference": "pretrained-source",
+      "residualHidden": 0,
+      "seed": 202610161
+    },
+    {
+      "float": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.0002627783874694767,
+          -0.00016857603230342744
+        ],
+        "meanResidualMinusDirect": -0.00021642124652983006,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "quantized": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.0002650651944903187,
+          -0.00017086257272409588
+        ],
+        "meanResidualMinusDirect": -0.00021850623764431618,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "reference": "pretrained-source",
+      "residualHidden": 0,
+      "seed": 202610162
+    },
+    {
+      "float": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.00019582229227788246,
+          -0.00014463466820964065
+        ],
+        "meanResidualMinusDirect": -0.00017103116440266152,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "quantized": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.00019714416150898973,
+          -0.00014628787172014235
+        ],
+        "meanResidualMinusDirect": -0.00017256105294002617,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "reference": "matched-trained-direct",
+      "residualHidden": 8,
+      "seed": 202610161
+    },
+    {
+      "float": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.00022178550331505392,
+          -0.0001720845093858056
+        ],
+        "meanResidualMinusDirect": -0.000196744331573317,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "quantized": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.00022210161680853957,
+          -0.00017228360490664362
+        ],
+        "meanResidualMinusDirect": -0.0001967792874187097,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "reference": "matched-trained-direct",
+      "residualHidden": 8,
+      "seed": 202610162
+    }
+  ],
+  "primaryPairedComparisons": [
+    {
+      "aggregation": "mean paired per-position difference over seeds, then bootstrap whole games",
+      "float": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.00026558885170381303,
+          -0.00016895560543873952
+        ],
+        "meanResidualMinusDirect": -0.000216944192094926,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "offlineGate": {
+        "cppExportsExact": true,
+        "floatCiUpperBelowZero": true,
+        "integerDirectionImproved": true,
+        "passed": true,
+        "validationPassed": true
+      },
+      "quantized": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.00026762246286401504,
+          -0.00017084081733900037
+        ],
+        "meanResidualMinusDirect": -0.00021872377692608302,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "reference": "pretrained-source",
+      "residualHidden": 0,
+      "seeds": [
+        202610161,
+        202610162
+      ]
+    },
+    {
+      "aggregation": "mean paired per-position difference over seeds, then bootstrap whole games",
+      "float": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.00020757862847612272,
+          -0.00015931600390020175
+        ],
+        "meanResidualMinusDirect": -0.0001838877479879893,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "offlineGate": {
+        "cppExportsExact": true,
+        "directAdaptationGatePassed": true,
+        "floatCiUpperBelowZero": true,
+        "integerDirectionImproved": true,
+        "passed": true,
+        "validationPassed": true
+      },
+      "quantized": {
+        "bootstrapResamples": 1000,
+        "games": 29167,
+        "interpretation": "negative favors residual; exploratory, not Elo or cross-seed certainty",
+        "interval95": [
+          -0.00020865133119169532,
+          -0.00015983700878115356
+        ],
+        "meanResidualMinusDirect": -0.00018467017017936794,
+        "method": "paired position-weighted percentile bootstrap, whole-game clusters",
+        "positions": 32000
+      },
+      "reference": "matched-trained-direct",
+      "residualHidden": 8,
+      "seeds": [
+        202610161,
+        202610162
+      ]
+    }
+  ],
+  "protocol": {
+    "cachedActivationsUsed": false,
+    "checkpointSelection": "minimum validation Brier over epochs 0..epochs; earliest tie",
+    "deadlineCaveat": "an OS file read or individual CUDA call cannot be pre-empted by this Python process; use an external watchdog for an absolute wall cap",
+    "deadlinePolicy": "cooperative checks between batches, hash chunks, evaluation chunks and stages; C++ subprocess timeout; no auto-extension",
+    "frozenTransformer": false,
+    "novelArchitectureClaim": false,
+    "objective": "teacher WDL Brier",
+    "optimizer": "AdamW, constant differential learning rates",
+    "resultWeight": 0,
+    "strengthEvidence": false,
+    "testCaveat": "source model was selected on parent validation; diagnostic is not globally untouched",
+    "testPolicy": "fresh diagnostic labels opened only after all-arm selection seal"
+  },
+  "schemaVersion": 1,
+  "sourceDiagnostic": {
+    "floatBrier": 0.009842837249878536,
+    "floatTeacherRmseCp": 434.7845432080653,
+    "perSample": {
+      "path": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\source-diagnostic.npz",
+      "sha256": "49ec9a41cb42b50e6b3622d4c63fecd6a8695a7b4501fe0401355c1084755dc4"
+    },
+    "quantizedBrier": 0.009843929362946808,
+    "quantizedMaxAbsErrorCpVsFloat": 3.064849853515625,
+    "quantizedRmseCpVsFloat": 0.7977740466323724,
+    "quantizedTeacherRmseCp": 434.83887037326826,
+    "quantizedTransformerRecomputed": true,
+    "samples": 32000,
+    "selectedTransformerSha256": "6462fc8873ea1a4d473b0be4ef65dea9ad27056eee6aff59af598f3520688198"
+  },
+  "sourceWeights": {
+    "path": "E:\\Dev\\Forklift-Research\\models\\nnue-v2-factorization-20260912\\shared\\model.pt",
+    "sha256": "ef3ca1273c287f5a79b342946d129f6b217f13fb185ba129dc8b80a133a52643"
+  },
+  "sources": {
+    "parentValidation": {
+      "bytes": 25898568,
+      "count": 616632,
+      "path": "E:\\ChessData\\halfkp-5m-sf18-20k\\validation.nnuebin",
+      "sha256": "6ff96ade7525f345fbea59255edd301d01a348495603e9ff8e001c2acb294db7"
+    },
+    "train": {
+      "bytes": 210000024,
+      "count": 5000000,
+      "path": "E:\\ChessData\\halfkp-5m-sf18-20k\\train.nnuebin",
+      "sha256": "560a7dbc0b3e4a75ea3dbc1fa707a70485f3691fbbae3acbf224e4581d16c208"
+    }
+  },
+  "state": "complete",
+  "validationScreen": {
+    "directEligible": true,
+    "directPerSeedReductionVsSourcePercent": [
+      2.2226787171980447,
+      2.2228503667712394
+    ],
+    "residualComparisons": [
+      {
+        "eligible": true,
+        "perSeedRelativeReductionPercent": [
+          1.8331085014076511,
+          2.085718169888737
+        ],
+        "residualHidden": 8
+      }
+    ],
+    "rule": "at least 1% relative reduction in every seed; test labels not used"
+  }
+}

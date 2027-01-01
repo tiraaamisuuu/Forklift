@@ -1,0 +1,358 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "createdAt": "2027-01-01T17:03:13+00:00",
+    "runnerCommit": "b09c363fb45e1a7808c3b00f96518e57515e2b4a",
+    "runnerDirty": false,
+    "host": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "system": "Windows",
+      "release": "11",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+      "logicalCpuCount": 24
+    },
+    "configuration": {
+      "games": 12,
+      "timeControl": "5+0.05",
+      "threads": 1,
+      "hashMb": 128,
+      "engineResources": {
+        "baseline": {
+          "threads": 1,
+          "hashMb": 128
+        },
+        "candidate": {
+          "threads": 1,
+          "hashMb": 128
+        }
+      },
+      "concurrency": 2,
+      "seed": 202701013,
+      "sprt": {
+        "enabled": false,
+        "elo0": 0,
+        "elo1": 5
+      }
+    },
+    "engines": [
+      {
+        "side": "Candidate",
+        "matchName": "ForkliftJoint",
+        "source": "external",
+        "selector": "E:\\Dev\\Chess-Engine\\.tools\\worktrees\\strength-20270101\\build-study\\Release\\chess-engine-uci.exe",
+        "ref": null,
+        "commit": null,
+        "version": "3b8d870",
+        "path": "E:\\Dev\\Chess-Engine\\.tools\\worktrees\\strength-20270101\\build-study\\Release\\chess-engine-uci.exe",
+        "sha256": "8106a03eb86a08322528ff0504471f9b751de1fdbf1f4e3ebbe8c582158d8bca",
+        "args": [],
+        "uci": {
+          "name": "Forklift v1.1.0",
+          "author": "Alfie Corthine",
+          "options": [
+            {
+              "name": "Hash",
+              "type": "spin",
+              "default": "256",
+              "min": 1,
+              "max": 4096
+            },
+            {
+              "name": "Threads",
+              "type": "spin",
+              "default": "1",
+              "min": 1,
+              "max": 24
+            },
+            {
+              "name": "Move Overhead",
+              "type": "spin",
+              "default": "25",
+              "min": 0,
+              "max": 5000
+            },
+            {
+              "name": "Clear Hash",
+              "type": "button"
+            },
+            {
+              "name": "EvalFile",
+              "type": "string",
+              "default": "<empty>"
+            },
+            {
+              "name": "Use NNUE",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "NNUE Weight",
+              "type": "spin",
+              "default": "100",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "name": "ProbCut",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "Singular Extensions",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "Singular Proof Budget",
+              "type": "spin",
+              "default": "0",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        },
+        "configurationProbe": {
+          "successful": true,
+          "exitCode": 0,
+          "uciOk": true,
+          "readyOk": true,
+          "nnueConfirmationRequired": true,
+          "nnueConfirmed": true,
+          "errors": []
+        },
+        "configuredOptions": [
+          {
+            "name": "Hash",
+            "value": "128"
+          },
+          {
+            "name": "Threads",
+            "value": "1"
+          },
+          {
+            "name": "NNUE Weight",
+            "value": "100"
+          },
+          {
+            "name": "EvalFile",
+            "value": "E:\\Dev\\Forklift-Research\\models\\nnue-joint-study-20261016\\study\\seed-202610161\\direct\\model.nnue"
+          },
+          {
+            "name": "Use NNUE",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "side": "Baseline",
+        "matchName": "SF18",
+        "source": "external",
+        "selector": "E:\\Dev\\Chess-Engine\\.tools\\user-engines\\external-stockfish-18\\stockfish-windows-x86-64.exe",
+        "ref": null,
+        "commit": null,
+        "version": "18",
+        "path": "E:\\Dev\\Chess-Engine\\.tools\\user-engines\\external-stockfish-18\\stockfish-windows-x86-64.exe",
+        "sha256": "9bde420202717ce083412027fbfb8c5c935b537591d712be8a8a8bae92f6e8d6",
+        "args": [],
+        "uci": {
+          "name": "Stockfish 18",
+          "author": "the Stockfish developers (see AUTHORS file)",
+          "options": [
+            {
+              "name": "Debug Log File",
+              "type": "string",
+              "default": "<empty>"
+            },
+            {
+              "name": "NumaPolicy",
+              "type": "string",
+              "default": "auto"
+            },
+            {
+              "name": "Threads",
+              "type": "spin",
+              "default": "1",
+              "min": 1,
+              "max": 1024
+            },
+            {
+              "name": "Hash",
+              "type": "spin",
+              "default": "16",
+              "min": 1,
+              "max": 33554432
+            },
+            {
+              "name": "Clear Hash",
+              "type": "button"
+            },
+            {
+              "name": "Ponder",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "MultiPV",
+              "type": "spin",
+              "default": "1",
+              "min": 1,
+              "max": 256
+            },
+            {
+              "name": "Skill Level",
+              "type": "spin",
+              "default": "20",
+              "min": 0,
+              "max": 20
+            },
+            {
+              "name": "Move Overhead",
+              "type": "spin",
+              "default": "10",
+              "min": 0,
+              "max": 5000
+            },
+            {
+              "name": "nodestime",
+              "type": "spin",
+              "default": "0",
+              "min": 0,
+              "max": 10000
+            },
+            {
+              "name": "UCI_Chess960",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "UCI_LimitStrength",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "UCI_Elo",
+              "type": "spin",
+              "default": "1320",
+              "min": 1320,
+              "max": 3190
+            },
+            {
+              "name": "UCI_ShowWDL",
+              "type": "check",
+              "default": "false"
+            },
+            {
+              "name": "SyzygyPath",
+              "type": "string",
+              "default": "<empty>"
+            },
+            {
+              "name": "SyzygyProbeDepth",
+              "type": "spin",
+              "default": "1",
+              "min": 1,
+              "max": 100
+            },
+            {
+              "name": "Syzygy50MoveRule",
+              "type": "check",
+              "default": "true"
+            },
+            {
+              "name": "SyzygyProbeLimit",
+              "type": "spin",
+              "default": "7",
+              "min": 0,
+              "max": 7
+            },
+            {
+              "name": "EvalFile",
+              "type": "string",
+              "default": "nn-c288c895ea92.nnue"
+            },
+            {
+              "name": "EvalFileSmall",
+              "type": "string",
+              "default": "nn-37f18f62d772.nnue"
+            }
+          ]
+        },
+        "configurationProbe": {
+          "successful": true,
+          "exitCode": 0,
+          "uciOk": true,
+          "readyOk": true,
+          "nnueConfirmationRequired": false,
+          "nnueConfirmed": true,
+          "errors": []
+        },
+        "configuredOptions": [
+          {
+            "name": "Hash",
+            "value": "128"
+          },
+          {
+            "name": "Threads",
+            "value": "1"
+          }
+        ]
+      }
+    ],
+    "openings": {
+      "path": "E:\\Dev\\Chess-Engine\\.tools\\openings\\UHO_4060_v4.epd",
+      "sha256": "3f499996ff0b674a04f85f2634811d102dd53b5115841e8f11d18e1f550ba2ca",
+      "paired": true,
+      "order": "random"
+    },
+    "cutechess": {
+      "path": "E:\\Dev\\Chess-Engine\\.tools\\cutechess-windows\\cutechess-1.5.1-win64\\cutechess-cli.exe",
+      "sha256": "8889f9582dc688c567704cf083f6025baf77f791cde903698c70b3420caf5d7e"
+    },
+    "artifacts": {
+      "pgn": "E:\\Dev\\Forklift-Research\\matches\\sf18-anchor-20270101\\games.pgn",
+      "log": "E:\\Dev\\Forklift-Research\\matches\\sf18-anchor-20270101\\match.log",
+      "result": "E:\\Dev\\Forklift-Research\\matches\\sf18-anchor-20270101\\result.json"
+    }
+  },
+  "result": {
+    "schemaVersion": 1,
+    "completed": true,
+    "processExitCode": 0,
+    "expectedGames": 12,
+    "finishedGames": 12,
+    "score": {
+      "candidateWins": 0,
+      "baselineWins": 12,
+      "draws": 0,
+      "candidateScore": 0,
+      "games": 12
+    },
+    "elo": {
+      "difference": null,
+      "uncertainty": null,
+      "losPercent": 0,
+      "drawRatioPercent": 0,
+      "display": "-inf +/- nan"
+    },
+    "sprt": {
+      "enabled": false,
+      "decision": "disabled"
+    },
+    "terminations": {
+      "White wins by adjudication": 6,
+      "Black wins by adjudication": 6
+    },
+    "failures": {
+      "timeForfeits": 0,
+      "crashes": 0,
+      "illegalMoves": 0,
+      "disconnects": 0
+    },
+    "completedAt": "2027-01-01T17:04:30+00:00",
+    "manifest": "E:\\Dev\\Forklift-Research\\matches\\sf18-anchor-20270101\\manifest.json",
+    "pgn": "E:\\Dev\\Forklift-Research\\matches\\sf18-anchor-20270101\\games.pgn",
+    "log": "E:\\Dev\\Forklift-Research\\matches\\sf18-anchor-20270101\\match.log"
+  },
+  "pgnSha256": "9f44689f8851f531ec3983079f653c7d8fdbde02368b49029feb8bef916123e2"
+}
