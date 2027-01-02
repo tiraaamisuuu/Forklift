@@ -68,6 +68,7 @@ jobs:
           node --check web/app.js
           python tests/web_nnue_profile_tests.py
           python tests/web_api_smoke.py --engine ./build/chess-engine-uci
+          python tests/web_api_smoke.py --engine ./build/chess-engine-uci --independent-workers
 
   windows-desktop:
     # SFML 2.6.2's official VC17 archive targets the Visual Studio 2022 ABI.

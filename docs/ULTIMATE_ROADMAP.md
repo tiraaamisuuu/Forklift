@@ -30,10 +30,10 @@ leave historical results dated.
    `python scripts/worker_study.py` to reproduce results from the
    committed evidence. Native UCI lifecycle checks passed with and without
    R8. The first attempt stays separate. No repeat or longer match is due.
-2. **Check the player entry point.** Confirm scheduler selection and
-   fallback through the R8 launcher, the web service and UCI. Keep the
-   default profile unchanged. Distinguish requested threads from workers
-   that actually searched.
+2. **Player entry point verified.** The [opt-in R8 launcher](DEVELOPMENT.md#independent-workers-in-the-web-board)
+   showed six workers after e4 and during analysis in Chrome. HTTP checks
+   verified a 50 ms fallback, parallel analysis and imported-engine isolation.
+   Repeat after changes to worker dispatch or web profiles.
 3. **Investigate what helped.** Design an aspiration control using the
    same leader and helpers, and measure short-clock fallback frequency.
    Freeze the design before collection. With a new budget, use fresh

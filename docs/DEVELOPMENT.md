@@ -368,6 +368,36 @@ The October training run used a 3070. The subsequent projection study used
 a 4070 Ti. [Hardware history](results/2027-01-01-forklift-strength.md)
 matters when comparing timings.
 
+### Independent workers in the web board
+
+Use a source checkout with a [worker-capable build](BENCHMARKING.md#prepare-the-test-pc)
+and the locally provisioned R8 file. The published desktop release predates
+this experiment. On Windows, the following example assumes the native
+`build-workers` tree and `networks/joint-r8-202610161/joint-r8.nnue`.
+
+```powershell
+.\Play-Forklift-R8.cmd -IndependentWorkers -Threads 6 -CheckOnly
+.\Play-Forklift-R8.cmd -IndependentWorkers -Threads 6
+```
+
+For a linked checkout append `-EnginePath $engine -NetworkPath $net`
+to both commands using [these paths](BENCHMARKING.md#prepare-the-test-pc).
+The launcher verifies the model digest. The check reports the engine
+digest and checks UCI options. Only an actual move verifies helper work.
+Start a game as White, play e4, open **Analysis** and select **Analyse
+position**. The count is actual/requested. A 50 ms budget should show
+one worker. A longer search can use the team. The move and analysis have
+separate budgets. The API exposes `workers`, `requestedWorkers`,
+`helperNodes` and `helperDepth` on the last move and analysis. Missing
+telemetry is reported as unavailable.
+
+For a portable test without weights or a Windows launcher, run
+`python web/server.py --engine ./build-cloud/chess-engine-uci --threads 2 --independent-workers`.
+The flag applies only to the local Forklift executable and its evaluation
+profiles. Imported engines retain their own search policies. Use between
+2 and 64 threads within the engine's advertised limit. Omitting the flag
+preserves normal search. Ordinary launch still selects one thread.
+
 ### Moving between machines
 
 Push a small branch commit and record its full SHA, checks run, dirty files

@@ -105,7 +105,34 @@ class ExplicitVerifiedNnueProfileTests(unittest.TestCase):
             self.assertEqual(service.default_profile_id, "current-classical")
             self.assertEqual(service.controllers[web_server.chess.BLACK], "current-classical")
             self.assertEqual(session_type.call_args.args[0].profile_id, "current-classical")
+            self.assertFalse(session_type.call_args.kwargs["independent_workers"])
             service.close()
+
+    def test_worker_mode_requires_parallel_threads_and_a_capable_engine(self) -> None:
+        with mock.patch.object(web_server.chess.engine.SimpleEngine, "popen_uci") as start:
+            for threads in (1, 65):
+                with self.assertRaisesRegex(ValueError, "between 2 and 64"):
+                    web_server.GameService(self.engine, threads=threads, independent_workers=True)
+            start.assert_not_called()
+            start.return_value.options = {"Threads": None}
+            with self.assertRaisesRegex(ValueError, "does not support independent workers"):
+                web_server.GameService(self.engine, threads=2, independent_workers=True)
+            start.return_value.quit.assert_called_once()
+
+    def test_local_worker_activation_and_telemetry(self) -> None:
+        with mock.patch.object(web_server.chess.engine.SimpleEngine, "popen_uci") as start:
+            start.return_value.options = {"Threads": None, "Independent Workers": None}
+            service = web_server.GameService(self.engine, threads=6, independent_workers=True)
+            self.addCleanup(service.close)
+            start.return_value.configure.assert_called_once_with({"Threads": 6, "Independent Workers": True})
+            session = service.sessions["current-classical"]
+            for text, used in (("workers 6 helpernodes 222 helperdepth 9", 6),
+                               ("workers 1 helpernodes 0 helperdepth 0", 1), ("unrelated", None)):
+                info = service._engine_info({"string": text}, service.board, session)
+                self.assertEqual(info["requestedWorkers"], 6)
+                self.assertEqual(info.get("workers"), used)
+                if used == 6:
+                    self.assertEqual((info["helperNodes"], info["helperDepth"]), (222, 9))
 
     def test_explicit_default_uses_verified_profile_and_manual_classical_stays_available(self) -> None:
         with mock.patch.object(web_server, "EngineSession") as session_type:
@@ -160,6 +187,7 @@ class ExplicitVerifiedNnueProfileTests(unittest.TestCase):
     def test_cli_flags_are_opt_in_and_unknown_default_has_clear_startup_error(self) -> None:
         with mock.patch.object(sys, "argv", ["server.py"]):
             args = web_server.parse_arguments()
+            self.assertFalse(args.independent_workers)
             self.assertIsNone(args.default_profile)
             self.assertIsNone(args.verified_nnue)
         arguments = ["server.py", "--verified-nnue", str(self.network),

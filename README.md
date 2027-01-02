@@ -143,6 +143,9 @@ Windows. Add `-Native` for the tested AVX2+IPO build on a compatible PC.
 Classical remains selectable; ordinary launchers and release defaults are
 unchanged. See [verified model setup and local performance](docs/NNUE.md#verified-shared-model-in-the-web-ui).
 
+For the experimental R8 profile, see [independent workers in the web board](docs/DEVELOPMENT.md#independent-workers-in-the-web-board).
+The opt-in launcher displays the actual worker count in Analysis.
+
 Build the Forklift desktop app with SFML 2.6 available:
 
 ```powershell

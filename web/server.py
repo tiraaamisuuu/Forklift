@@ -14,6 +14,7 @@ import mimetypes
 import os
 from pathlib import Path
 import platform
+import re
 import secrets
 import shutil
 import signal
@@ -461,8 +462,10 @@ def discover_profiles(engine_path: Path, nnue_path: Path | None,
 
 
 class EngineSession:
-    def __init__(self, profile: EngineProfile, threads: int, hash_mb: int):
+    def __init__(self, profile: EngineProfile, threads: int, hash_mb: int,
+                 independent_workers: bool = False):
         self.profile = profile
+        self.worker_threads = threads if independent_workers else None
         self.engine: chess.engine.SimpleEngine | None = None
         self.engine_name = profile.name
         self.error: str | None = None
@@ -482,6 +485,10 @@ class EngineSession:
                 configuration["Threads"] = max(1, threads)
             if "Hash" in self.engine.options:
                 configuration["Hash"] = max(1, hash_mb)
+            if independent_workers:
+                if "Threads" not in self.engine.options or "Independent Workers" not in self.engine.options:
+                    raise RuntimeError("The selected binary does not support independent workers")
+                configuration["Independent Workers"] = True
             if profile.eval_file:
                 if "EvalFile" not in self.engine.options:
                     raise RuntimeError(f"{profile.name} does not support an EvalFile option")
@@ -513,8 +520,11 @@ class EngineSession:
 class GameService:
     def __init__(self, engine_path: Path, threads: int = 1, hash_mb: int = 256,
                  nnue_path: Path | None = None, default_profile_id: str | None = None,
-                 verified_nnue_path: Path | None = None):
+                 verified_nnue_path: Path | None = None, independent_workers: bool = False):
         self.lock = threading.RLock()
+        if independent_workers and not 2 <= threads <= 64:
+            raise ValueError("Independent workers require --threads between 2 and 64")
+        self.worker_command = (str(engine_path), "--uci") if independent_workers else None
         discovered = discover_profiles(engine_path, nnue_path, verified_nnue_path)
         self.profiles = {profile.profile_id: profile for profile in discovered}
         self.default_profile_id = discovered[0].profile_id if default_profile_id is None else default_profile_id
@@ -541,7 +551,9 @@ class GameService:
         self.last_analysis: dict[str, Any] = {}
         self.game_tokens: dict[str, object] = {}
         self.library_token = secrets.token_urlsafe(24)
-        self._session(self.default_profile_id)
+        initial = self._session(self.default_profile_id)
+        if independent_workers and initial.profile.command == self.worker_command and initial.error:
+            raise ValueError(initial.error)
 
     @property
     def engine(self) -> chess.engine.SimpleEngine | None:
@@ -552,8 +564,10 @@ class GameService:
         if profile_id not in self.profiles:
             raise ValueError(f"Unknown engine profile: {profile_id}")
         if profile_id not in self.sessions:
+            profile = self.profiles[profile_id]
             self.sessions[profile_id] = EngineSession(
-                self.profiles[profile_id], self.threads, self.hash_mb
+                profile, self.threads, self.hash_mb,
+                independent_workers=profile.command == self.worker_command and profile.kind in ("current", "nnue"),
             )
         return self.sessions[profile_id]
 
@@ -903,7 +917,7 @@ class GameService:
             )
             if result.move is None or result.move not in self.board.legal_moves:
                 raise RuntimeError(f"{session.profile.name} did not return a legal move")
-            self.last_engine_info = self._engine_info(result.info, self.board)
+            self.last_engine_info = self._engine_info(result.info, self.board, session)
             self.last_engine_info.update({
                 "profileId": profile_id,
                 "profileName": session.profile.name,
@@ -930,7 +944,7 @@ class GameService:
                 game=self.game_tokens.setdefault(profile_id, object()),
                 info=chess.engine.INFO_ALL,
             )
-            analysis = self._engine_info(information, self.board)
+            analysis = self._engine_info(information, self.board, session)
             principal_variation = information.get("pv", [])[:10]
             replay = self.board.copy(stack=False)
             san_line: list[str] = []
@@ -1057,7 +1071,8 @@ class GameService:
             "moves": moves,
         }
 
-    def _engine_info(self, information: dict[str, Any], board: chess.Board) -> dict[str, Any]:
+    def _engine_info(self, information: dict[str, Any], board: chess.Board,
+                     session: EngineSession) -> dict[str, Any]:
         score = information.get("score")
         centipawns: int | None = None
         mate: int | None = None
@@ -1065,7 +1080,15 @@ class GameService:
             white_score = score.pov(chess.WHITE)
             mate = white_score.mate()
             centipawns = white_score.score(mate_score=100_000)
+        workers = {}
+        if session.worker_threads:
+            workers["requestedWorkers"] = session.worker_threads
+            telemetry = re.fullmatch(r"workers (\d+) helpernodes (\d+) helperdepth (\d+)",
+                                     information.get("string", ""))
+            if telemetry:
+                workers.update(zip(("workers", "helperNodes", "helperDepth"), map(int, telemetry.groups())))
         return {
+            **workers,
             "depth": information.get("depth"),
             "seldepth": information.get("seldepth"),
             "nodes": information.get("nodes"),
@@ -1342,6 +1365,8 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--threads", type=int, default=1)
+    parser.add_argument("--independent-workers", action="store_true",
+                        help="Opt into the experimental scheduler for local Forklift profiles")
     parser.add_argument("--hash", type=int, default=256, dest="hash_mb")
     parser.add_argument("--nnue", type=Path)
     parser.add_argument("--verified-nnue", type=Path,
@@ -1356,7 +1381,7 @@ def main() -> int:
     args = parse_arguments()
     try:
         service = GameService(args.engine.expanduser().resolve(), args.threads, args.hash_mb,
-                              args.nnue, args.default_profile, args.verified_nnue)
+                              args.nnue, args.default_profile, args.verified_nnue, args.independent_workers)
     except (OSError, ValueError) as error:
         raise SystemExit(f"Unable to start web GUI: {error}") from error
     WebHandler.service = service

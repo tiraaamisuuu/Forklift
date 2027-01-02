@@ -2,6 +2,7 @@ param(
     [switch]$CheckOnly,
     [switch]$NoOpen,
     [switch]$Residual,
+    [switch]$IndependentWorkers,
     [ValidateRange(1, 65535)][int]$Port = 8766,
     [ValidateRange(1, 256)][int]$Threads = 1,
     [string]$EnginePath,
@@ -20,7 +21,13 @@ function Get-ForkliftFileDigest([string]$Path) {
     }
 }
 $Root = Split-Path -Parent $PSScriptRoot
-if (-not $EnginePath) { $EnginePath = Join-Path $Root 'build-study\Release\chess-engine-uci.exe' }
+if ($IndependentWorkers -and ($Threads -lt 2 -or $Threads -gt 64)) {
+    throw "Independent workers require -Threads between 2 and 64."
+}
+if (-not $EnginePath) {
+    $Build = if ($IndependentWorkers) { 'build-workers' } else { 'build-study' }
+    $EnginePath = Join-Path $Root "$Build\Release\chess-engine-uci.exe"
+}
 if (-not $NetworkPath) {
     $Model = if ($Residual) { "joint-r8" } else { "joint-direct" }
     $NetworkPath = Join-Path $Root "networks\$Model-202610161\$Model.nnue"
@@ -40,13 +47,25 @@ $Profile = "nnue-" + $Stem.ToLowerInvariant()
 $ServerArguments = @("--nnue", $NetworkPath, "--default-profile", $Profile,
                      "--port", "$Port", "--threads", "$Threads", "--host", "127.0.0.1")
 if ($NoOpen) { $ServerArguments += "--no-open" }
+if ($IndependentWorkers) { $ServerArguments += "--independent-workers" }
 if ($CheckOnly) {
-    $Response = @("uci", "setoption name EvalFile value $NetworkPath",
-        "setoption name NNUE Weight value 100", "setoption name Use NNUE value true",
-        "isready", "quit") | & $EnginePath --uci
+    $Commands = @("uci", "setoption name EvalFile value $NetworkPath",
+        "setoption name NNUE Weight value 100", "setoption name Use NNUE value true")
+    if ($IndependentWorkers) {
+        $Commands += "setoption name Threads value $Threads"
+        $Commands += "setoption name Independent Workers value true"
+    }
+    $Response = ($Commands + @("isready", "quit")) | & $EnginePath --uci
     if ($LASTEXITCODE -ne 0 -or $Response -notcontains "info string NNUE loaded: $NetworkPath" -or
         $Response -notcontains "readyok" -or ($Response -match "NNUE load failed|Use NNUE requires")) {
         throw "The engine did not confirm the joint NNUE."
+    }
+    if ($IndependentWorkers) {
+        $ThreadOption = $Response -match '^option name Threads type spin .* max [0-9]+$'
+        if ($Response -notcontains 'option name Independent Workers type check default false' -or
+            -not $ThreadOption -or [int](($ThreadOption[0] -split ' ')[-1]) -lt $Threads) {
+            throw "This build cannot use the requested independent workers."
+        }
     }
     [PSCustomObject]@{ Profile = $Profile; NetworkSha256 = $Expected
         EngineSha256 = Get-ForkliftFileDigest $EnginePath
@@ -69,6 +88,7 @@ try {
     }
     $env:ENGINE_BIN = $EnginePath
     & (Join-Path $PSScriptRoot "run_web_gui.ps1") @ServerArguments
+    if ($LASTEXITCODE -ne 0) { throw "Forklift server failed to start or exited with an error." }
 } finally {
     $env:ENGINE_BIN = $Previous
     $env:WEB_VENV = $PreviousWebVenv

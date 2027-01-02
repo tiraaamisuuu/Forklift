@@ -88,7 +88,7 @@ let orientation = "white";
 let orientationPreference = "auto";
 let selectedSquare = null;
 let dragState = null;
-let suppressClickUntil = 0;
+let suppressDragClick = null;
 let busy = false;
 let pendingPromotion = [];
 let analysisSequence = 0;
@@ -285,7 +285,7 @@ function renderBoard() {
       fileLabel.textContent = squareName[0];
       square.append(fileLabel);
     }
-    square.addEventListener("click", () => handleSquare(squareName));
+    square.addEventListener("click", (event) => handleSquare(squareName, event));
     elements.board.append(square);
   });
 }
@@ -332,7 +332,9 @@ function finishPieceDrag(event, cancelled = false) {
   );
   currentDrag.floating.remove();
   dragState = null;
-  suppressClickUntil = performance.now() + 300;
+  // Ignore only the click synthesized from this pointer release. A second
+  // deliberate click on a destination can arrive within the same 300 ms.
+  suppressDragClick = { square: targetSquare, until: performance.now() + 300 };
 
   const candidates = legalFrom(currentDrag.from).filter((move) => move.to === targetSquare);
   if (!cancelled && travelled > 3 && candidates.length) {
@@ -351,8 +353,11 @@ document.addEventListener("pointermove", (event) => {
 document.addEventListener("pointerup", (event) => finishPieceDrag(event));
 document.addEventListener("pointercancel", (event) => finishPieceDrag(event, true));
 
-function handleSquare(squareName) {
-  if (performance.now() < suppressClickUntil || busy || !state?.canMove) return;
+function handleSquare(squareName, event) {
+  const pending = suppressDragClick;
+  suppressDragClick = null;
+  if (event.detail && pending?.square === squareName && performance.now() < pending.until) return;
+  if (busy || !state?.canMove) return;
   if (selectedSquare) {
     const candidates = legalFrom(selectedSquare).filter((move) => move.to === squareName);
     if (candidates.length) {
@@ -616,7 +621,11 @@ function renderMoves() {
 
 function renderAnalysis() {
   if (!state) return;
-  const analysis = state.engine.analysis || state.engine.lastMove || {};
+  const analysis = state.engine.analysis?.depth != null ? state.engine.analysis : state.engine.lastMove || {};
+  const workers = analysis.requestedWorkers
+    ? (analysis.workers == null ? " · Worker count unavailable"
+        : ` · ${analysis.workers}/${analysis.requestedWorkers} workers`)
+    : "";
   const score = formatScore(analysis);
   elements.analysisScore.textContent = score;
   elements.evaluationScore.textContent = score;
@@ -631,7 +640,7 @@ function renderAnalysis() {
     elements.analysisPv.textContent = analysisError;
   } else {
     elements.analysisDepth.textContent = analysis.depth
-      ? `Depth ${analysis.depth} · ${analysis.profileName || state.engine.name} · White perspective`
+      ? `Depth ${analysis.depth}${workers} · ${analysis.profileName || state.engine.name} · White perspective`
       : "Ready to analyse this position";
     elements.analysisPv.textContent = analysis.pv?.length
       ? analysis.pv.join("  ")

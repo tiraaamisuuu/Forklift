@@ -43,6 +43,7 @@ test need python-chess. Full training tests may import PyTorch.
 python tests/worker_uci_stress.py ./build-cloud/chess-engine-uci
 node --check web/app.js
 python tests/web_api_smoke.py --engine ./build-cloud/chess-engine-uci
+python tests/web_api_smoke.py --engine ./build-cloud/chess-engine-uci --independent-workers
 ```
 
 ```powershell
@@ -52,6 +53,7 @@ python tests/worker_uci_stress.py $uci
 python tests/uci_clock_regression.py $uci
 node --check web/app.js
 python tests/web_api_smoke.py --engine $uci
+python tests/web_api_smoke.py --engine $uci --independent-workers
 ```
 
 ## Isolation

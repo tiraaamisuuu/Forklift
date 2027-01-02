@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--engine", required=True, type=Path)
+    parser.add_argument("--independent-workers", action="store_true")
     parser.add_argument("--verified-nnue", type=Path,
                         help="Also exercise the pinned verified model as the explicit startup profile")
     return parser.parse_args()
@@ -90,6 +91,8 @@ def main() -> int:
     if args.verified_nnue:
         server_command.extend(["--verified-nnue", str(args.verified_nnue.resolve()),
                                "--default-profile", "verified-shared-nnue"])
+    if args.independent_workers:
+        server_command.extend(["--independent-workers", "--threads", "2"])
     server = subprocess.Popen(
         server_command,
         cwd=ROOT,
@@ -176,6 +179,7 @@ def main() -> int:
         state = request(base, "/api/move", {"uci": "e2e4"})
         state = request(base, "/api/engine-move", {})
         assert state["engine"]["lastMove"]["profileId"] == imported_profile["id"]
+        assert "requestedWorkers" not in state["engine"]["lastMove"]
         state = request(base, "/api/new", {"mode": "pvp"})
         state = request(base, "/api/engines/remove", {"profileId": imported_profile["id"]}, headers={
             "X-Engine-Library-Token": state["engineLibrary"]["token"],
@@ -183,7 +187,7 @@ def main() -> int:
         assert all(profile["id"] != imported_profile["id"] for profile in state["profiles"])
         state = request(base, "/api/new", {
             "mode": "pvc", "side": "white", "engineProfile": profile_id,
-            "engineTimeMs": 100,
+            "engineTimeMs": 50 if args.independent_workers else 100,
         })
 
         state = request(base, "/api/move", {"uci": "e2e4"})
@@ -197,6 +201,13 @@ def main() -> int:
         assert isinstance(analysis["pv"], list)
         assert analysis["profileName"]
         assert analysis["profileId"] == profile_id
+        played = state["engine"]["lastMove"]
+        if args.independent_workers:
+            assert played["requestedWorkers"] == analysis["requestedWorkers"] == 2
+            assert played["workers"] == 1 and played["helperNodes"] == 0
+            assert analysis["workers"] == 2 and 0 < analysis["helperNodes"] <= analysis["nodes"]
+        else:
+            assert "requestedWorkers" not in played and "requestedWorkers" not in analysis
 
         exported = request(base, "/api/export", {
             "format": "pgn", "event": "Web Export Test", "white": "Alice", "black": "Engine",
