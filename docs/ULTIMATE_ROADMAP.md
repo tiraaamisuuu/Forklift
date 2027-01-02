@@ -40,11 +40,11 @@ leave historical results dated.
    1.298 in a separate comparison. Next isolate helper depth staggering
    and duplicate work in a diagnostic build. Any strength confirmation
    needs a new budget, fresh openings and adequate power.
-4. **Independent correctness work.** Add a bare-king stalemate regression
-   for the [forced Qc7 example](results/2027-01-01-stockfish-18-audit.md#3-a-shared-blind-spot-at-the-search-horizon).
-   Include mate and escape controls, mirrored positions and narrow windows.
-   Keep a fix out of the worker comparison. Next profile redundant evaluation,
-   deferred move generation and incorrect late reductions separately.
+4. **Separate correctness work.** [Bare-king stalemate](results/2027-01-02-terminal-and-clock.md)
+   was fixed after the pilot. This leaves quiet stalemates with blocked
+   material outside the guard. Add targeted fixtures before broadening it.
+   Check wall-clock outliers against the new reader timestamps. Preserve
+   raw timeouts even if a later build passes.
 5. **Later research.** Confirm retained continuation history and quiescence
    pruning at a slower clock. Compare R8 with verified V1 on fresh openings.
    The [RIFT pilot](../research/experiments/2027-01-01-rift-replay.json)

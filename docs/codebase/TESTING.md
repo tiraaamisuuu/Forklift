@@ -52,6 +52,8 @@ $uci = 'build-cloud/Release/chess-engine-uci.exe'
 & build-cloud/Release/chess-engine-tools.exe --perft-tests --max-depth 3
 python tests/worker_uci_stress.py $uci
 python tests/uci_clock_regression.py $uci
+python tests/uci_clock_regression.py $uci --independent-workers
+python tests/uci_terminal_tests.py $uci --threads 2
 node --check web/app.js
 python tests/web_api_smoke.py --engine $uci
 python tests/web_api_smoke.py --engine $uci --independent-workers
