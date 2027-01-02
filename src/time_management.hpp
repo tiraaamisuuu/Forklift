@@ -58,12 +58,7 @@ inline int guiTimeProfileCapMs(GuiTimeProfile profile, int autoMaxMs){
 }
 
 inline int countNonKingPieces(const Board& board){
-    int pieces = 0;
-    for(const Piece& p : board.b){
-        if(isNone(p) || p.t == PieceType::King) continue;
-        pieces++;
-    }
-    return pieces;
+    return board.nonKingCount(Color::White) + board.nonKingCount(Color::Black);
 }
 
 inline int positionComplexityScale(const Board& board, int legalMoves){

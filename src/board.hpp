@@ -9,6 +9,7 @@ struct Board {
 
     int epSquare = -1;          // en passant target square index or -1
     u8 castling = 0b1111;       // 1=WK,2=WQ,4=BK,8=BQ
+    std::array<u8, 2> nonKings{};
     int halfmoveClock = 0;      // 50-move heuristic
     int fullmoveNumber = 1;
     std::array<int, 2> kingSquare{{-1, -1}};
@@ -21,6 +22,7 @@ struct Board {
         stm = Color::White;
         epSquare = -1;
         castling = 0b1111;
+        nonKings = {};
         halfmoveClock = 0;
         fullmoveNumber = 1;
         kingSquare = {{-1, -1}};
@@ -181,16 +183,25 @@ struct Board {
         return hasEnPassantCapture() ? epSquare % 8 : 8;
     }
 
+    int nonKingCount(Color side) const {
+        return nonKings[static_cast<size_t>(side)];
+    }
+
+    // FEN, reset and hand-built positions share this rebuild, even without
+    // Zobrist keys. Only a capture changes these counts during legal play.
     void recomputeHash(){
-        if(!z){ hash=0; return; }
+        nonKings = {};
         u64 h=0;
         for(int i=0;i<64;i++){
             Piece p=b[i];
             if(isNone(p)) continue;
             int c = (p.c==Color::White)?0:1;
+            if(p.t != PieceType::King) ++nonKings[c];
+            if(!z) continue;
             int pt = (int)p.t;
             h ^= z->psq[c][pt][i];
         }
+        if(!z){ hash=0; return; }
         if(stm==Color::Black) h ^= z->sideToMove;
         h ^= z->castling[castling & 0xF];
         h ^= z->epFile[enPassantHashFile()];
@@ -515,6 +526,9 @@ struct Board {
             }
         }
 
+        if(!isNone(u.captured) && u.captured.t != PieceType::King)
+            --nonKings[static_cast<size_t>(u.captured.c)];
+
         if(z){
             int mc = (moving.c==Color::White)?0:1;
             hash ^= z->psq[mc][(int)moving.t][(int)m.from];
@@ -627,6 +641,8 @@ struct Board {
         fullmoveNumber = u.fullmoveNumber;
         kingSquare = u.kingSquare;
         hash = u.hash;
+        if(!isNone(u.captured) && u.captured.t != PieceType::King)
+            ++nonKings[static_cast<size_t>(u.captured.c)];
 
         Piece moved = b[m.to];
 

@@ -19,7 +19,7 @@ void expect(bool condition, const std::string& message){
 bool samePosition(const Board& lhs, const Board& rhs){
     if(lhs.stm != rhs.stm || lhs.epSquare != rhs.epSquare || lhs.castling != rhs.castling ||
        lhs.halfmoveClock != rhs.halfmoveClock || lhs.fullmoveNumber != rhs.fullmoveNumber ||
-       lhs.kingSquare != rhs.kingSquare || lhs.hash != rhs.hash){
+       lhs.kingSquare != rhs.kingSquare || lhs.hash != rhs.hash || lhs.nonKings != rhs.nonKings){
         return false;
     }
     for(size_t index = 0; index < lhs.b.size(); index++){
@@ -86,7 +86,9 @@ void testMakeUnmakeAndHash(const Zobrist& zobrist){
         expect(board.makeMove(move, undo), "random legal move should be makeable");
         undoStack.push_back(undo);
         const u64 incrementalHash = board.hash;
+        const auto counts = board.nonKings;
         board.recomputeHash();
+        expect(board.nonKings == counts, "random playout material counts should match full scan");
         expect(board.hash == incrementalHash, "random playout hash should remain incremental");
     }
     while(!undoStack.empty()){
@@ -453,6 +455,9 @@ void testIncrementalNnue(const Zobrist& zobrist, u32 hidden){
         expect(move.from < 64, label + " move should be legal");
         Undo undo{};
         if(move.from < 64 && board.makeMove(move, undo)){
+            Board rebuilt = board;
+            rebuilt.recomputeHash();
+            expect(rebuilt.nonKings == board.nonKings, label + " material counters");
             NnueAccumulator child;
             child.values[0].assign(hidden, -12345);
             child.values[1].assign(hidden, 12345);
@@ -886,6 +891,72 @@ void testSingularExtensions(const Zobrist& zobrist){
            "aborted exclusion searches must unwind all temporary state");
 }
 
+void testBareKingHorizon(const Zobrist& zobrist){
+    auto ctx = std::make_unique<SearchContext>();
+    ctx->tt.resizeMB(1);
+    ctx->hardTimeLimitMs = 60000;
+    ctx->start = std::chrono::steady_clock::now();
+    for(const auto fen : {
+            "k7/2Q5/2K5/8/8/8/8/8 b - - 1 1",
+            "7k/5Q2/5K2/8/8/8/8/8 b - - 1 1",
+            "8/8/8/8/8/2k5/2q5/K7 w - - 1 2",
+            "8/8/8/8/8/5k2/5q2/7K w - - 1 2"}){
+        Board b;
+        b.setZobrist(&zobrist);
+        expect(b.loadFEN(fen), "stalemate position loads");
+        const Board saved = b;
+        MoveList legal;
+        b.genLegalMoves(legal);
+        expect(legal.empty() && !b.inCheck(b.stm), "fixture is stalemate");
+        ctx->repetition = {b.hash};
+        for(int ply : {1, SearchContext::MaxSearchPly}){
+            for(int alpha : {-INF, -3001, 25}){
+                const int beta = alpha == -INF ? INF : alpha + 1;
+                expect(quiescence(b, *ctx, alpha, beta, ply) == 0, "stalemate before stand pat");
+                expect(quiescence(b, *ctx, alpha, beta, ply, 5000) == 0, "stalemate before cached cutoff");
+                for(int depth : {0, 1, 3}){
+                    expect(negamax(b, *ctx, depth, alpha, beta, ply, invalidMove(), true) == 0,
+                           "stalemate before static pruning or ply limit");
+                }
+            }
+        }
+        expect(samePosition(b, saved) && ctx->activeScratch == 0 && ctx->repetition == std::vector<u64>{b.hash},
+               "stalemate probes preserve the position and search state");
+    }
+    Board b;
+    expect(b.loadFEN("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1"), "unhashed EP board");
+    expect(b.nonKingCount(Color::White) == 1 && b.nonKingCount(Color::Black) == 1,
+           "FEN without Zobrist keys still has piece counts");
+    const Board savedEp = b;
+    Undo ep{};
+    expect(b.makeMove(findMove(b, "e5d6"), ep), "EP removes the last pawn");
+    expect(b.nonKingCount(Color::Black) == 0 && b.nonKingCount(Color::White) == 1,
+           "capture exposes a bare king");
+    b.undoMove(ep);
+    expect(samePosition(b, savedEp), "EP undo restores material");
+    expect(b.loadFEN("4r1k1/8/8/8/8/8/3pR3/4K3 w - - 0 1"), "pin board");
+    const Board savedPin = b;
+    MoveList pseudo;
+    b.genPseudoMoves(pseudo);
+    bool rejected = false;
+    for(const Move& m : pseudo){
+        if(moveToUCI(m) != "e2d2") continue;
+        Undo undo{};
+        rejected = !b.makeMove(m, undo);
+    }
+    expect(rejected && samePosition(b, savedPin), "rejected capture restores material");
+    b.setZobrist(&zobrist);
+    expect(b.loadFEN("k7/8/2KQ4/8/8/8/8/8 b - - 0 1"), "live king escape");
+    ctx->repetition = {b.hash};
+    expect(quiescence(b, *ctx, -INF, INF, 1) < 0, "bare king with an escape is still losing");
+    expect(b.loadFEN("k7/1Q6/2K5/8/8/8/8/8 b - - 0 1"), "mate control");
+    ctx->repetition = {b.hash};
+    expect(quiescence(b, *ctx, -INF, INF, 1) == -MATE + 1, "mate is not stalemate");
+    expect(b.loadFEN("k7/1Q6/8/8/8/8/8/7K b - - 0 1"), "capture escape");
+    ctx->repetition = {b.hash};
+    expect(quiescence(b, *ctx, -INF, INF, 1) == 0, "undefended queen can be taken");
+}
+
 void testQuiescenceReuse(const Zobrist& zobrist){
     auto ctx = std::make_unique<SearchContext>();
     ctx->hardTimeLimitMs = 60000;
@@ -1233,6 +1304,7 @@ int main(){
     testProbCut(zobrist);
     testSingularExtensions(zobrist);
     testQuiescenceReuse(zobrist);
+    testBareKingHorizon(zobrist);
     testSearchPlySafety(zobrist);
     testSearchDeadlineAndBudget(zobrist);
     testClockTimeManagement(zobrist);

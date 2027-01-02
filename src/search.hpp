@@ -552,13 +552,12 @@ inline bool hasNonPawnMaterial(const Board& bd, Color side){
     return false;
 }
 
-inline int nonKingPieceCount(const Board& bd, Color side){
-    int count = 0;
-    for(const auto& p : bd.b){
-        if(isNone(p) || p.c != side || p.t == PieceType::King) continue;
-        count++;
-    }
-    return count;
+// Called only outside check. A bare king cannot stand pat with no legal
+// destination. Use normal move legality, including captures of undefended pieces.
+inline bool bareKingStalemate(Board& bd, MoveList& legal){
+    if(bd.nonKingCount(bd.stm) != 0) return false;
+    bd.genLegalMoves(legal);
+    return legal.empty();
 }
 
 inline bool isThreefoldRepetition(const Board& bd, const SearchContext& ctx){
@@ -598,6 +597,7 @@ inline int quiescence(Board& bd, SearchContext& ctx, int alpha, int beta, int pl
         return 0;
     }
     if(bd.insufficientMaterial()) return 0;
+    if(!inCheck && bareKingStalemate(bd, scratch.frame().lists[0])) return 0;
 
     // Check extensions and check evasions can otherwise recurse indefinitely
     // through pathological checking cycles. Keep every search inside the
@@ -713,7 +713,7 @@ inline int negamax(Board& bd, SearchContext& ctx, int depth, int alpha, int beta
             return 0;
         }
         if(bd.halfmoveClock >= 100 || isThreefoldRepetition(bd, ctx) ||
-           bd.insufficientMaterial()){
+           bd.insufficientMaterial() || bareKingStalemate(bd, scratch.frame().lists[0])){
             return 0;
         }
         return evaluatePosition(bd, ctx, ply);
@@ -740,6 +740,8 @@ inline int negamax(Board& bd, SearchContext& ctx, int depth, int alpha, int beta
     bool inCheck = bd.inCheck(bd.stm);
     int staticEval = 0;
     if(!inCheck){
+        // Reverse futility and TT cutoffs precede ordinary move generation.
+        if(bareKingStalemate(bd, scratch.frame().lists[0])) return 0;
         staticEval = evaluatePosition(bd, ctx, ply);
         if(ply < 128) ctx.staticEvalByPly[ply] = staticEval;
     } else if(ply < 128){
@@ -803,7 +805,7 @@ inline int negamax(Board& bd, SearchContext& ctx, int depth, int alpha, int beta
 
     // Null-move pruning: aggressive cut when position is quiet enough and side has material.
     if(!excludedNode && allowNullMove && !pvNode && depth >= 3 && !inCheck &&
-       hasNonPawnMaterial(bd, bd.stm) && nonKingPieceCount(bd, bd.stm) >= 2){
+       bd.nonKingCount(bd.stm) >= 2 && hasNonPawnMaterial(bd, bd.stm)){
         NullUndo nullUndo{};
         bd.makeNullMove(nullUndo);
         advanceNnueNull(ctx, ply);
