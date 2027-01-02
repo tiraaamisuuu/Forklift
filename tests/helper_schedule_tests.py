@@ -1,4 +1,6 @@
 """Portable paired controls. Reject trace contamination and unbalanced samples."""
+import hashlib
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -22,6 +24,12 @@ def fixture(trace):
 
 
 class HelperScheduleTests(unittest.TestCase):
+    def test_archived_schedule(self):
+        data = h.read(h.CONTRACT.with_name("2027-01-02-helper-schedule-result.json"))
+        self.assertEqual(h.analyse(data), data["summary"])
+        digest = hashlib.sha256((json.dumps(data) + "\r\n").encode()).hexdigest()
+        self.assertEqual(digest, "01aa15aae15cf1017cedc8fd9d30dc3d5a74fb8e47dfa439991448d6e8758690")
+
     def test_distinct_counts_and_ratio(self):
         timed = h.summarise(fixture(False), False)
         trace = h.summarise(fixture(True), True)

@@ -37,8 +37,9 @@ leave historical results dated.
 3. **Aspiration control complete.** [All 192 searches](results/2027-01-02-independent-workers.md#aspiration-and-clock-controls)
    completed. Independent full windows beat root splitting by a median
    factor of 1.525. Ordinary independent aspiration added a factor of
-   1.298 in a separate comparison. Next isolate helper depth staggering
-   and duplicate work in a diagnostic build. Any strength confirmation
+   1.298 in a separate comparison. [Staggering helper depths](results/2027-01-02-helper-schedule.md)
+   gave a 1.202× median ratio and less board overlap on the reused positions.
+   Check both effects on fresh positions before interpreting them. Any strength confirmation
    needs a new budget, fresh openings and adequate power.
 4. **Separate correctness work.** [Bare-king stalemate](results/2027-01-02-terminal-and-clock.md)
    was fixed after the pilot. This leaves quiet stalemates with blocked
