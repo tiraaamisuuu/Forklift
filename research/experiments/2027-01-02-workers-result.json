@@ -1,0 +1,502 @@
+{
+  "archive": "matches/r8-workers-20270102-0817",
+  "plan": "2027-01-01-workers-plan.json",
+  "status": "completed",
+  "type": "exploratory",
+  "screenStartUtc": "2027-01-02T08:16:24.4552867Z",
+  "screenEndUtc": "2027-01-02T08:18:44.8589117Z",
+  "runnerDirty": false,
+  "engineSource": "8324011cdcab3f7ec94a365bcc05590753964610",
+  "host": {
+    "cpu": "Ryzen 9 5900X 12C/24T",
+    "gpu": "RTX 4070 Ti (unused)",
+    "ramGiB": 32,
+    "os": "Windows 11 Home 10.0.26300",
+    "compiler": "MSVC 19.50.35725 x64 Release AVX2 + IPO",
+    "priority": "BelowNormal launcher",
+    "power": "High performance",
+    "preflightBusyCoresApprox": {
+      "screen": 1.043,
+      "pilot": 0.735
+    },
+    "python": "3.13.14"
+  },
+  "rawRows": "2027-01-02-workers.csv",
+  "screenSha256": "69ba29c7a6462c2ca8a3418a6eece8dcf8910f6177af5f2a67d5ac1dffd1ac8e",
+  "screen": {
+    "sha256": {
+      "engine": "967f5263e4096cdd2db94cf76cf51415e961dad58f2a7d388efc9bc8aa9f3864",
+      "network": "00ddd7cc60a4190bf52940c5430354fc5d71fc19b02e588b8de6215b1b798daf",
+      "stockfish": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+      "plan": "0f8df14dc51530751a4a9e5c81c918e472cc330e9ac3b7da18bae1c3520baeff"
+    },
+    "probe": {
+      "successful": true,
+      "exitCode": 0,
+      "uciOk": true,
+      "readyOk": true,
+      "nnueConfirmationRequired": true,
+      "nnueConfirmed": true,
+      "errors": []
+    },
+    "chess": "1.11.2",
+    "reference": [
+      {
+        "move": "e2e1",
+        "nodes": 120044,
+        "depth": 16,
+        "score": "-14"
+      },
+      {
+        "move": "g8f6",
+        "nodes": 120043,
+        "depth": 15,
+        "score": "-98"
+      },
+      {
+        "move": "d8d7",
+        "nodes": 120027,
+        "depth": 14,
+        "score": "-300"
+      },
+      {
+        "move": "d8d7",
+        "nodes": 120090,
+        "depth": 15,
+        "score": "-47"
+      },
+      {
+        "move": "a6c5",
+        "nodes": 120038,
+        "depth": 16,
+        "score": "-468"
+      },
+      {
+        "move": "e1c1",
+        "nodes": 120018,
+        "depth": 16,
+        "score": "+151"
+      },
+      {
+        "move": "f8e7",
+        "nodes": 120140,
+        "depth": 16,
+        "score": "-140"
+      },
+      {
+        "move": "e7g6",
+        "nodes": 120084,
+        "depth": 15,
+        "score": "+252"
+      },
+      {
+        "move": "e5e4",
+        "nodes": 120064,
+        "depth": 17,
+        "score": "-113"
+      },
+      {
+        "move": "f1c4",
+        "nodes": 120094,
+        "depth": 17,
+        "score": "+182"
+      },
+      {
+        "move": "a5b7",
+        "nodes": 120096,
+        "depth": 17,
+        "score": "-205"
+      },
+      {
+        "move": "e1c1",
+        "nodes": 120067,
+        "depth": 16,
+        "score": "+513"
+      },
+      {
+        "move": "b7c8",
+        "nodes": 120180,
+        "depth": 15,
+        "score": "+929"
+      },
+      {
+        "move": "a2a5",
+        "nodes": 120122,
+        "depth": 15,
+        "score": "-143"
+      },
+      {
+        "move": "f6f7",
+        "nodes": 120043,
+        "depth": 17,
+        "score": "-771"
+      },
+      {
+        "move": "g3g4",
+        "nodes": 120050,
+        "depth": 15,
+        "score": "-44"
+      },
+      {
+        "move": "c6a8",
+        "nodes": 120112,
+        "depth": 15,
+        "score": "-438"
+      },
+      {
+        "move": "d1c2",
+        "nodes": 120124,
+        "depth": 17,
+        "score": "-381"
+      },
+      {
+        "move": "b2b7",
+        "nodes": 120128,
+        "depth": 16,
+        "score": "+152"
+      },
+      {
+        "move": "a2c3",
+        "nodes": 120178,
+        "depth": 17,
+        "score": "+1111"
+      },
+      {
+        "move": "d5e6",
+        "nodes": 120156,
+        "depth": 16,
+        "score": "+739"
+      },
+      {
+        "move": "c5c4",
+        "nodes": 120105,
+        "depth": 16,
+        "score": "-273"
+      },
+      {
+        "move": "a7a8q",
+        "nodes": 120070,
+        "depth": 37,
+        "score": "#+4"
+      },
+      {
+        "move": "b5b6",
+        "nodes": 120064,
+        "depth": 16,
+        "score": "+610"
+      },
+      {
+        "move": "f8f7",
+        "nodes": 120032,
+        "depth": 36,
+        "score": "#+6"
+      },
+      {
+        "move": "h3h4",
+        "nodes": 120101,
+        "depth": 18,
+        "score": "-445"
+      },
+      {
+        "move": "c1d1",
+        "nodes": 120102,
+        "depth": 17,
+        "score": "-230"
+      },
+      {
+        "move": "c8a6",
+        "nodes": 120051,
+        "depth": 17,
+        "score": "+903"
+      },
+      {
+        "move": "g4b4",
+        "nodes": 120122,
+        "depth": 14,
+        "score": "+30"
+      },
+      {
+        "move": "d6e5",
+        "nodes": 120082,
+        "depth": 13,
+        "score": "+4"
+      },
+      {
+        "move": "b1b5",
+        "nodes": 120052,
+        "depth": 15,
+        "score": "+94"
+      },
+      {
+        "move": "g6f4",
+        "nodes": 120040,
+        "depth": 18,
+        "score": "0"
+      }
+    ],
+    "runner": "7de8e178cf9ef8960c48779477194a067fa63cf3",
+    "summary": {
+      "1": {
+        "completePairs": 32,
+        "medianSpeedup": 1.0026,
+        "interval95": [
+          0.9904,
+          1.0181
+        ],
+        "faster": 19,
+        "split": {
+          "depthMedianMs": 80.59,
+          "depthIncomplete": 0,
+          "nps": 883134,
+          "cpu": 0.9933,
+          "timedMedianDepth": 12.0,
+          "referenceMatches": 14,
+          "medianExcessMs": 1.353,
+          "maxExcessMs": 4.863,
+          "over10ms": 0
+        },
+        "independent": {
+          "depthMedianMs": 72.355,
+          "depthIncomplete": 0,
+          "nps": 868143,
+          "cpu": 0.9951,
+          "timedMedianDepth": 12.5,
+          "referenceMatches": 16,
+          "medianExcessMs": 1.225,
+          "maxExcessMs": 2.21,
+          "over10ms": 0
+        }
+      },
+      "2": {
+        "completePairs": 32,
+        "medianSpeedup": 0.9888,
+        "interval95": [
+          0.9001,
+          1.2444
+        ],
+        "faster": 14,
+        "split": {
+          "depthMedianMs": 92.535,
+          "depthIncomplete": 0,
+          "nps": 1024795,
+          "cpu": 1.2633,
+          "timedMedianDepth": 12.0,
+          "referenceMatches": 17,
+          "medianExcessMs": 1.725,
+          "maxExcessMs": 2.078,
+          "over10ms": 0
+        },
+        "independent": {
+          "depthMedianMs": 72.513,
+          "depthIncomplete": 0,
+          "nps": 1255740,
+          "cpu": 1.9914,
+          "timedMedianDepth": 12.0,
+          "referenceMatches": 13,
+          "medianExcessMs": 1.288,
+          "maxExcessMs": 2.469,
+          "over10ms": 0
+        }
+      },
+      "4": {
+        "completePairs": 32,
+        "medianSpeedup": 1.5852,
+        "interval95": [
+          1.2883,
+          2.0421
+        ],
+        "faster": 27,
+        "split": {
+          "depthMedianMs": 72.425,
+          "depthIncomplete": 0,
+          "nps": 1184934,
+          "cpu": 1.4958,
+          "timedMedianDepth": 12.0,
+          "referenceMatches": 15,
+          "medianExcessMs": 1.875,
+          "maxExcessMs": 2.433,
+          "over10ms": 0
+        },
+        "independent": {
+          "depthMedianMs": 51.796,
+          "depthIncomplete": 0,
+          "nps": 2759344,
+          "cpu": 3.9609,
+          "timedMedianDepth": 13.0,
+          "referenceMatches": 15,
+          "medianExcessMs": 1.366,
+          "maxExcessMs": 1.745,
+          "over10ms": 0
+        }
+      },
+      "6": {
+        "completePairs": 32,
+        "medianSpeedup": 1.5129,
+        "interval95": [
+          1.155,
+          1.9964
+        ],
+        "faster": 27,
+        "split": {
+          "depthMedianMs": 73.347,
+          "depthIncomplete": 0,
+          "nps": 1241414,
+          "cpu": 1.6391,
+          "timedMedianDepth": 12.0,
+          "referenceMatches": 17,
+          "medianExcessMs": 2.037,
+          "maxExcessMs": 3.085,
+          "over10ms": 0
+        },
+        "independent": {
+          "depthMedianMs": 40.626,
+          "depthIncomplete": 0,
+          "nps": 4183874,
+          "cpu": 5.954,
+          "timedMedianDepth": 14.0,
+          "referenceMatches": 17,
+          "medianExcessMs": 1.259,
+          "maxExcessMs": 1.844,
+          "over10ms": 0
+        }
+      }
+    }
+  },
+  "pilot": {
+    "start": "2027-01-02T08:19:17+00:00",
+    "end": "2027-01-02T08:23:12+00:00",
+    "names": [
+      "R8-Independent",
+      "R8-Split"
+    ],
+    "book": "3f499996ff0b674a04f85f2634811d102dd53b5115841e8f11d18e1f550ba2ca",
+    "cutechess": "8889f9582dc688c567704cf083f6025baf77f791cde903698c70b3420caf5d7e",
+    "sha256": {
+      "games.pgn": "e366cb299f9bf9b443a6fc5ed3174d5266d7df55f468be3a629a8d23bb0dbb65",
+      "manifest.json": "9b62badc04c7cf7120f6d8f3a5b2a74e29559078c28f4991edf9feb735e5d569",
+      "result.json": "3181c44b83d5111cca1e7ffce355b5839b99b1a1bf280efa159754e150c7a4d1",
+      "match.log": "ab49e2a70122a9c8e5bc63c3de6c1b9c34151fc6e438176a64a669061a80f95d"
+    },
+    "failures": {
+      "timeForfeits": 0,
+      "crashes": 0,
+      "illegalMoves": 0,
+      "disconnects": 0
+    },
+    "terminations": {
+      "Draw by 3-fold repetition": 10,
+      "White wins by adjudication": 16,
+      "Black wins by adjudication": 11,
+      "Draw by insufficient mating material": 2,
+      "White mates": 1
+    },
+    "wins": 19,
+    "draws": 12,
+    "losses": 9,
+    "pairs": {
+      "2rqkbnr/pp1b1pp1/2n1p2p/3pP3/3P4/2NB1N2/PP3PPP/R1BQK2R w KQk - 0 1": [
+        1.0,
+        0.5
+      ],
+      "r1b1kb1r/1p3ppp/pqnppn2/8/2BNPP2/2N1B3/PPP3PP/R2QK2R w KQkq - 0 1": [
+        0.5,
+        1.0
+      ],
+      "r1bq1rk1/2p1ppbp/p1np1np1/1p6/3PPP2/2NBBN2/PPP3PP/R2Q1RK1 w - - 0 1": [
+        0.0,
+        0.5
+      ],
+      "r1bq1rk1/ppp1bppp/2n1pn2/8/2PP4/2N1BN1P/PP3PP1/R2QKB1R w KQ - 0 1": [
+        1.0,
+        0.5
+      ],
+      "r1bqk2r/1p2ppb1/n1pp1npp/p7/P2PP3/2N1BP2/1PPQN1PP/R3KB1R w KQkq - 0 1": [
+        1.0,
+        1.0
+      ],
+      "r1bqk2r/1ppnnp1p/p2pp1pb/8/2PPP3/2N5/PP1QNPPP/R3KB1R w KQkq - 0 1": [
+        0.0,
+        1.0
+      ],
+      "r1bqk2r/ppn1ppbp/n5p1/2P5/4P3/2N5/PP1B1PPP/2RQKBNR w Kkq - 0 1": [
+        1.0,
+        0.5
+      ],
+      "r1bqkb1r/1p3pp1/p1np1n2/4p2p/2P1P3/N1N5/PP3PPP/R1BQKB1R w KQkq - 0 1": [
+        1.0,
+        0.0
+      ],
+      "r1bqkbnr/1p3ppp/pn2p3/8/2pN4/6P1/PPQ1PPBP/RNB2RK1 w kq - 0 1": [
+        0.5,
+        0.5
+      ],
+      "r2qk2r/ppp1bppp/2npb1n1/8/8/1PN2N2/PBPQPPPP/R3KB1R w KQkq - 0 1": [
+        1.0,
+        1.0
+      ],
+      "r2qkb1r/1b3ppp/p1nppn2/1pp5/3PP3/1BP2N2/PP2QPPP/RNB2RK1 w kq - 0 1": [
+        1.0,
+        0.5
+      ],
+      "r2qkb1r/pp1n1pp1/2p1p3/3p1n1p/2P3b1/1P1P1NP1/PB2PPBP/RN1Q1RK1 w kq - 0 1": [
+        0.5,
+        0.0
+      ],
+      "r2qkb1r/pp2pppp/2n2n2/8/5Qb1/5N2/PPP1BPPP/RNB2RK1 w kq - 0 1": [
+        0.5,
+        0.0
+      ],
+      "r3kb1r/pp1npp2/2ppbnp1/q6p/3PPB2/2N2P2/PPPQ2PP/1K1R1BNR w kq - 0 1": [
+        0.5,
+        1.0
+      ],
+      "rn1q1rk1/pb1pppbp/1p3np1/6B1/3PP3/2NB1N2/PP3PPP/R2QK2R w KQ - 0 1": [
+        0.5,
+        0.0
+      ],
+      "rn1q1rk1/pbp1ppbp/1p1p2p1/8/2BPnP2/2P1PN2/PP1NQ1PP/R1B1K2R w KQ - 0 1": [
+        1.0,
+        1.0
+      ],
+      "rn1qk2r/1pp2ppp/5n2/p1b1p3/P1B1P3/2P2Q2/1P1P2PP/RNB1K2R w KQkq - 0 1": [
+        1.0,
+        0.0
+      ],
+      "rnb1kbnr/pp2q3/2pp1p2/4p2p/3PP1pP/2N2NB1/PPP2PP1/R2QKB1R w KQkq - 0 1": [
+        0.0,
+        1.0
+      ],
+      "rnbq1rk1/pppp1ppp/4p3/4P3/3P1n2/5N2/PPP2PPP/RN1QKB1R w KQ - 0 1": [
+        1.0,
+        1.0
+      ],
+      "rnbqk2r/ppp2p2/1b1p1n1p/6p1/3PP2B/2N2N2/PPP3PP/R2QKB1R w KQkq - 0 1": [
+        1.0,
+        0.0
+      ]
+    },
+    "primary": {
+      "score": 0.625,
+      "interval95": [
+        0.5125,
+        0.7375
+      ],
+      "seed": 202701034,
+      "resamples": 10000,
+      "pairHistogram": [
+        0,
+        4,
+        6,
+        6,
+        4
+      ]
+    },
+    "postHocSignTest": {
+      "extreme": 1232,
+      "assignments": 16384
+    },
+    "excludedForSensitivity": [],
+    "usableScore": 0.625
+  },
+  "decision": "Passed the screen. Retain as opt-in only. The small playing pilot cannot promote a scheduler, change a default or estimate absolute strength."
+}
