@@ -9,7 +9,8 @@ src/                 C++ engine, UCI, search, evaluation, and NNUE runtime
 tests/               C++ and protocol tests
 scripts/             benchmarks, matches, and NNUE tooling
 web/                 local analysis interface and HTTP bridge
-docs/                design notes, procedures, status, and raw results
+docs/                procedures, roadmap, and dated experiment reports
+research/            plans, compact evidence, data policy, and frozen champion
 wiki/                source of the public GitHub Wiki
 data/                 local source archives and generated datasets (ignored)
 artifacts/            generated match and benchmark output (ignored)
@@ -32,15 +33,9 @@ Do not combine unrelated search, UI, and training changes in one commit. A negat
 
 ## Building
 
-The supported local workflow uses CMake and a Release build:
-
-```powershell
-cmake -S . -B build
-cmake --build build --config Release
-ctest --test-dir build -C Release --output-on-failure
-```
-
-The CMake configuration automatically enables supported compiler optimizations. Keep generated build trees, downloaded corpora, datasets, and match artifacts out of source control.
+Use the [headless setup](https://github.com/tiraaamisuuu/Forklift/blob/main/docs/DEVELOPMENT.md#development-environment-verification)
+for cloud or local development. SFML is needed only for the desktop target.
+Build benchmark binaries in a separate native tree on the measurement host.
 
 ## Adding search features
 
@@ -58,7 +53,8 @@ Each worker writes independent shards with provenance and checksums. The merger 
 
 - `README.md` is the concise public landing page.
 - This Wiki explains the project by topic.
-- `docs/DEVELOPMENT.md` records the current developer state.
+- `docs/ULTIMATE_ROADMAP.md` holds the active decision queue.
+- `docs/DEVELOPMENT.md` covers setup and the historical engineering log.
 - `docs/results/` preserves detailed experimental evidence.
 
 This separation keeps the landing page readable without losing the information required to reproduce a result.

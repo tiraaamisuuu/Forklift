@@ -44,13 +44,6 @@ idea -> invariant tests -> fixed-work benchmark -> paired match
     loaders, version every format, and make releases reproducible for future
     maintainers.
 
-The Stockfish calibration milestone is complete: the slower 4,200-game ladder
-places the local crossing near 2503 under its exact contract. The immediate
-order is now slower confirmation of retained search work, automated
-champion/candidate promotion, NNUE v2, then proven parallel strength. Classical
-one-thread Forklift remains champion until another configuration beats it under
-equal conditions.
-
-The fully expanded programme, exit gates and research references are maintained
-in the repository's
-[Ultimate Roadmap](https://github.com/tiraaamisuuu/Forklift/blob/main/docs/ULTIMATE_ROADMAP.md).
+The [repository roadmap](https://github.com/tiraaamisuuu/Forklift/blob/main/docs/ULTIMATE_ROADMAP.md#current-handoff)
+tracks current work, decision criteria, measurements and references.
+Classical one-thread Forklift remains the registered champion.

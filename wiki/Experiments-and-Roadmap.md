@@ -26,35 +26,16 @@ The following results are recorded in the repository’s experiment reports:
 
 These figures are not mixed into one synthetic score. Node reductions, throughput gains, and match outcomes answer different questions.
 
-## Current priority
-
-The immediate work is post-v1 strength validation:
-
-1. **complete:** freeze calibrated commit `071b4b6246` as champion and automate
-   evidence-preserving SPRT promotion gates;
-2. confirm continuation history and qsearch SEE pruning at a slower time
-   control;
-3. profile root-parallel contention and prove equal-time strength before
-   changing the one-thread default;
-4. profile the current move sorter and test one search improvement at a time;
-   and
-5. target rare HalfKP inputs and test a stronger representation.
+## Baseline teacher budget
 
 The teacher budget is now resolved: 127,784 same-position 5k-vs-20k searches
 had 97.499% score-sign agreement, leaving 3,196 disagreements. The project
 selected 20k for the first 5M baseline despite its fourfold node cost because
 the measured host projects to about 21 hours and the changed signs are material.
 
-## Longer-term phases
+## Current work
 
-After the data and NNUE gate, the roadmap continues through:
-
-1. stronger single-thread search and evaluation tuning;
-2. more rigorous time management and strength calibration;
-3. proven multi-thread scaling rather than throughput-only wins;
-4. production NNUE training and inference optimization;
-5. larger reproducible match campaigns;
-6. packaging and release hardening; and
-7. continuing profiling and experiment-driven refinement.
-
-The detailed active checklist lives in [V1 Roadmap](https://github.com/tiraaamisuuu/Forklift/blob/main/docs/V1_ROADMAP.md), the unbounded programme lives in [Ultimate Roadmap](Ultimate-Roadmap.md), and the current implementation state is recorded in [Development Status](https://github.com/tiraaamisuuu/Forklift/blob/main/docs/DEVELOPMENT.md).
+The [active roadmap](https://github.com/tiraaamisuuu/Forklift/blob/main/docs/ULTIMATE_ROADMAP.md#current-handoff)
+owns the experiment queue and decision criteria. The [v1 record](https://github.com/tiraaamisuuu/Forklift/blob/main/docs/V1_ROADMAP.md)
+preserves the original milestones. For a longer view see the
+[research horizons](Ultimate-Roadmap.md).

@@ -7,14 +7,6 @@ labelling, incremental NNUE inference, and reproducible strength testing.
 
 `C++` · `UCI` · `NNUE` · `CUDA / PyTorch` · `SFML`
 
-<!-- HERO IMAGE
-Recommended: a clean screenshot of the web interface during an interesting
-middlegame, with the board, evaluation, PV and engine identity visible.
-Suggested size: 1600 × 900 (16:9), WebP or PNG.
-Save as: docs/assets/engine-room-hero.webp
-Enable with: ![Forklift interface](docs/assets/engine-room-hero.webp)
--->
-
 ## Highlights
 
 - Iterative-deepening alpha-beta/PVS with transposition tables, quiescence,
@@ -31,15 +23,6 @@ Enable with: ![Forklift interface](docs/assets/engine-room-hero.webp)
   CUDA training with exact Python/C++ export verification
 - Perft, deterministic core tests, CI, fixed-position benchmarks, paired
   opening matches, Stockfish calibration, and a frozen-champion SPRT gate
-
-<!-- ENGINE ARCHITECTURE VISUAL
-Recommended: restrained monochrome SVG showing UCI/web input → board state →
-iterative search → classical or NNUE evaluation → best move/PV, with TT and
-time management as supporting components.
-Suggested size: 1400 × 760 (approximately 16:9).
-Save as: docs/assets/engine-architecture.svg
-Enable with: ![Engine architecture](docs/assets/engine-architecture.svg)
--->
 
 ## Performance
 
@@ -105,15 +88,6 @@ rating**, and **zero misses or blunders** for Forklift. The bot side received
 96.4% and 3000. Those figures describe one game. Use the controlled matches
 and local Stockfish ladders above for strength estimates.
 
-<!-- PERFORMANCE VISUAL
-Recommended later, once another release-grade match exists: a simple line or
-step chart of measured candidate score across tagged engine revisions. Include
-sample size and uncertainty; do not mix NPS and Elo on one axis.
-Suggested size: 1400 × 800 (7:4).
-Save as: docs/assets/strength-development.svg
-Enable with: ![Measured engine development](docs/assets/strength-development.svg)
--->
-
 ## NNUE
 
 The new shared-feature candidate won two clean 400-game screens: approximately
@@ -145,15 +119,6 @@ now preserved as a research baseline. The backburner
 [research notebook](research/README.md) records machine-readable results,
 candidate hypotheses and a reproducible figure generator without treating an
 eventual paper as a current development priority.
-
-<!-- NNUE PIPELINE VISUAL
-Recommended: horizontal SVG of Lichess/self-play → sampling → Stockfish teacher
-→ compact dataset → CUDA/PyTorch → quantization → C++ verification → paired
-match → promote/reject.
-Suggested size: 1800 × 700 (18:7).
-Save as: docs/assets/nnue-pipeline.svg
-Enable with: ![NNUE training and promotion pipeline](docs/assets/nnue-pipeline.svg)
--->
 
 ## Quick start
 
@@ -190,16 +155,9 @@ cmake --build build-gui --config Release --parallel
 The desktop app includes smooth piece motion, original sound cues, live search
 telemetry, and manual or position-aware automatic time controls.
 
-Build and test the headless engine directly:
-
-```sh
-cmake -S . -B build -DCHESS_BUILD_GUI=OFF -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release --parallel
-ctest --test-dir build -C Release --output-on-failure
-```
-
-The principal executables are `chess-engine-uci`, `chess-engine-tools`, and
-`chess-core-tests`.
+For headless builds, use the [portable setup](docs/DEVELOPMENT.md#portable-headless-setup)
+and [test matrix](docs/codebase/TESTING.md). They cover Linux, macOS and
+Windows without requiring a GPU, SFML or a trained model.
 
 ## Documentation
 
@@ -208,33 +166,21 @@ The principal executables are `chess-engine-uci`, `chess-engine-tools`, and
 - [NNUE training and promotion](docs/NNUE.md) — exact production commands
 - [Benchmarking and strength testing](docs/BENCHMARKING.md) — paired matches,
   calibration and SPRT
-- [Development status](docs/DEVELOPMENT.md) — current configuration and release
-  gates
-- [Ultimate roadmap](docs/ULTIMATE_ROADMAP.md) — the unbounded path from the
-  current engine to a continuously improving research platform
+- [Development guide](docs/DEVELOPMENT.md#development-environment-verification) — local and cloud setup
+- [Repository map](docs/codebase/STRUCTURE.md) — entry points, architecture, tests and dependencies
+- [Current roadmap](docs/ULTIMATE_ROADMAP.md#current-handoff) — evidence, open decisions and next steps
 - [Research notebook](research/README.md) — compact evidence, research questions
   and reproducible figures for possible future academic work
-- [Raw experimental results](docs/results/) — permanent reproducibility record
+- [Experiment reports](docs/results/) — methods, outcomes and limitations
+- [Artifact policy](research/DATA_POLICY.md) — what belongs in Git and how to transfer results
 
 The Wiki source is versioned in this repository and mirrored to the project's
 GitHub Wiki, so documentation changes remain reviewable with the code.
 
 ## Roadmap
 
-The calibrated post-v1 build is frozen in `research/champion.json`, and the
-candidate-versus-champion SPRT gate is now automated. The immediate sequence is
-to confirm the retained search gains at slower time controls, profile and
-improve move ordering, build a stronger NNUE v2, then prove multi-thread
-strength.
-
-Beyond that, the project expands into distributed SPRT testing and tuning,
-large-scale self-play, tablebases, SIMD/architecture-specific optimization,
-and a separate policy/value plus MCTS research engine. The champion will never
-be replaced merely because a new technique is fashionable: every candidate
-must be correct, reproducible and stronger at a named resource limit.
-
-The complete, deliberately open-ended plan is in the
-**[Ultimate Roadmap](docs/ULTIMATE_ROADMAP.md)**.
-
-The project follows one rule throughout: **implement → test → measure → keep or
-reject → document**.
+The current experiment compares independent search workers with Forklift's
+existing root split. It is opt-in and the first run was interrupted. The
+[frozen champion](research/champion.json) remains the classical one-thread
+baseline. See the [active roadmap](docs/ULTIMATE_ROADMAP.md#current-handoff)
+for the next experiment, its decision criteria and longer-term research.

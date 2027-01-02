@@ -65,7 +65,10 @@ Neither establishes a training gain, literature novelty or Stockfish parity.
 For this collaborative work, credit each contributor's actual role and
 follow the venue's authorship, tool-use and disclosure requirements.
 
-## Next substantive experiments
+## Research backlog
+
+The [active roadmap](../docs/ULTIMATE_ROADMAP.md#next-steps-in-order)
+sets the order of work. These questions remain open.
 
 1. Collect audited cheap signals from a real training-only pool and execute
    random/rarity/RIFT label plans under recorded **actual** teacher compute.

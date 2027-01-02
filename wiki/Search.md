@@ -67,8 +67,8 @@ The current search includes:
 Selective conditions deliberately exempt checks, mates, tactical moves and
 other situations where a static margin is unreliable.
 
-ProbCut and singular extensions are roadmap experiments, not current features.
-They require targeted TT/tactical tests before adoption.
+ProbCut and singular extensions are implemented as separate opt-in UCI
+experiments. Both default to off.
 
 ## Static exchange evaluation
 
@@ -79,7 +79,8 @@ passant's displaced captured pawn.
 
 ## Move ordering
 
-The full move list is currently scored and sorted. Priority combines:
+The root is sorted in full. Recursive search classifies a legal move list
+and picks moves in stages. Ordering uses the following signals.
 
 1. transposition-table move
 2. promotions and captures using tactical value and capture history
@@ -93,20 +94,22 @@ History entries use bounded gravity updates so repeated evidence matters without
 unbounded growth. Quiet and tactical tried-move lists receive positive or
 negative updates after a cutoff.
 
-A simple selection-scan replacement for the full sort was about 17.5% slower
-and was rejected. A future staged picker must avoid both full sorting and
-repeated rescans before it is likely to help.
+An earlier selection-scan replacement was about 17.5% slower and was
+rejected. Measuring how much scoring could be deferred remains useful.
 
 ## Root parallelism
 
-The optional root split searches the principal move first, shares alpha, and
-uses persistent workers plus a shared concurrent TT for the remaining root
-moves. It includes tie-handling and short-budget safety regressions discovered
-during match testing.
+The existing split searches the principal move first, shares alpha and
+dispatches remaining moves to a pool reused across depths. The optional
+UCI setting `Independent Workers` assigns each worker its own iterative
+deepening search with a shared transposition table. One leader owns the
+final answer. This mode requires multiple threads and a hard budget of
+at least 100 ms. Its equal-clock benefit is unproven.
 
-Six workers reach roughly 1.5×–1.7× single-thread benchmark throughput on the
-Ryzen 9 5900X, but paired matches have not established a strength gain. One
-thread therefore remains the supported default. See
+Earlier six-thread root-split benchmarks reached roughly 1.5×–1.7×
+single-thread throughput on the Ryzen 9 5900X. The later R8 audit measured
+1.36× for the same scheduling strategy. The independent-worker study was
+interrupted before a result was saved. One thread remains the default. See
 [Experiments and Roadmap](Experiments-and-Roadmap.md) for the measured history.
 
 ## Stopping and reporting

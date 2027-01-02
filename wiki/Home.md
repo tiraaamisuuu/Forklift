@@ -5,9 +5,8 @@ engine with modern alpha-beta search, classical evaluation, an optional custom
 HalfKP NNUE evaluator, a CUDA training pipeline, and reproducible strength
 testing.
 
-Classical evaluation is the current default. NNUE is fully integrated but will
-not be promoted until a trained candidate beats the classical engine in a
-properly powered match.
+Classical evaluation remains the default. The verified shared NNUE model
+is an optional profile. See the [current evidence and next steps](https://github.com/tiraaamisuuu/Forklift/blob/main/docs/ULTIMATE_ROADMAP.md#current-handoff).
 
 ## Manual
 

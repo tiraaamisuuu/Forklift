@@ -4,8 +4,9 @@ v1 is an evidence-driven rebuild now integrated into `main`. Correctness,
 reproducible testing, and measurable playing strength take priority over
 accumulating heuristics.
 
-This file records the completed v1 programme and immediate follow-up. The
-open-ended path beyond it lives in the [Ultimate Roadmap](ULTIMATE_ROADMAP.md).
+This is the historical v1 record. Its follow-up list reflects priorities
+at release. Use the [active roadmap](ULTIMATE_ROADMAP.md#current-handoff)
+for current decisions.
 
 ## Completed foundations
 
@@ -56,7 +57,7 @@ available for controlled experiments. Neither has yet earned promotion.
 - **Complete:** `v1.1.0` publishes the overhaul under the permanent Forklift
   name with explicit headless archives and a tested bundled Windows GUI ZIP.
 
-## Current priority: post-v1 strength work
+## Original post-v1 priorities
 
 - Preserve `main` as the single canonical branch.
 - Preserve classical evaluation and one thread as the proven defaults.
