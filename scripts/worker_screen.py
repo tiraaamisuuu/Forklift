@@ -59,6 +59,11 @@ def play(engine, game, board, limit, measure=False):
         m = re.fullmatch(r"workers (\d+) helpernodes (\d+) helperdepth (\d+)", info["string"])
         if m:
             row.update(zip(("workers", "helperNodes", "helperDepth"), map(int, m.groups())))
+        elif info["string"].startswith("control "):
+            fields = ("workers", "helperNodes", "softMs", "hardMs", "retries", "full", "independent")
+            numbers = info["string"].split()[1:]
+            require(len(numbers) == len(fields), "bad control telemetry")
+            row.update(zip(fields, map(int, numbers)))
     return row
 
 

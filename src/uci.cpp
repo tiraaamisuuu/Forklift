@@ -169,6 +169,9 @@ int runUCILoop(int defaultThreads){
     int moveOverheadMs = 25;
     bool enableProbCut = false;
     bool independentWorkers = false;
+#ifdef FORKLIFT_WORKER_CONTROL
+    bool workerFullWindow = false;
+#endif
     bool enableSingularExtensions = false;
     int singularProofBudgetPercent = 0;
 
@@ -196,6 +199,9 @@ int runUCILoop(int defaultThreads){
         search.tt.resizeMB(static_cast<size_t>(hashMB));
         search.evaluator = &evaluator;
         search.independentWorkers = independentWorkers;
+#ifdef FORKLIFT_WORKER_CONTROL
+        search.workerFullWindow = workerFullWindow;
+#endif
         search.enableProbCut = enableProbCut;
         search.enableSingularExtensions = enableSingularExtensions;
         search.singularProofBudgetPercent = singularProofBudgetPercent;
@@ -233,11 +239,19 @@ int runUCILoop(int defaultThreads){
             const std::string pv = legal.empty() ? "" : extractPVFromTT(root, search, 16, &best);
 
             std::lock_guard<std::mutex> lock(outputMutex);
+#ifdef FORKLIFT_WORKER_CONTROL
+            const auto& info = search.stats;
+            std::cout << "info string control " << info.workersUsed << " " << info.helperNodes
+                      << " " << info.softTimeLimitMs << " " << info.hardTimeLimitMs
+                      << " " << info.aspirationResearches << " " << int(search.workerFullWindow)
+                      << " " << int(search.independentWorkers) << "\n";
+#else
             if(search.independentWorkers){
                 std::cout << "info string workers " << search.stats.workersUsed
                           << " helpernodes " << search.stats.helperNodes
                           << " helperdepth " << search.stats.deepestHelper << "\n";
             }
+#endif
             std::cout << "info depth " << search.stats.depthReached;
             if(std::abs(search.stats.bestScore) >= MATE - 10000){
                 const int plies = MATE - std::abs(search.stats.bestScore);
@@ -270,6 +284,9 @@ int runUCILoop(int defaultThreads){
                       << "option name Move Overhead type spin default 25 min 0 max 5000\n"
                       << "option name Clear Hash type button\n"
                       << "option name Independent Workers type check default false\n"
+#ifdef FORKLIFT_WORKER_CONTROL
+                      << "option name Worker Full Window type check default false\n"
+#endif
                       << "option name EvalFile type string default <empty>\n"
                       << "option name Use NNUE type check default false\n"
                       << "option name NNUE Weight type spin default 100 min 0 max 100\n"
@@ -314,6 +331,11 @@ int runUCILoop(int defaultThreads){
                     evaluator.setNnueWeight(value);
                     resetSearch();
                 }
+#ifdef FORKLIFT_WORKER_CONTROL
+            } else if(lower.find("name worker full window") != std::string::npos && valuePosition != std::string::npos){
+                workerFullWindow = toLowerASCII(trim(line.substr(valuePosition + 7))) == "true";
+                resetSearch();
+#endif
             } else if(lower.find("name independent workers") != std::string::npos && valuePosition != std::string::npos){
                 const auto value = toLowerASCII(trim(line.substr(valuePosition + 7)));
                 independentWorkers = value == "true" || value == "1" || value == "on";

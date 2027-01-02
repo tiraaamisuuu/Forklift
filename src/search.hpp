@@ -77,6 +77,9 @@ struct SearchContext {
     TranspositionTable tt;
     TranspositionTable* sharedTT=nullptr;
     bool independentWorkers=false;
+#ifdef FORKLIFT_WORKER_CONTROL
+    bool workerFullWindow=false;
+#endif
     std::unique_ptr<IndependentTeam> team;
     SearchStats stats;
     std::chrono::steady_clock::time_point start;
@@ -1162,6 +1165,10 @@ inline Move searchBestMoveSingle(Board& bd, SearchContext& ctx, int maxDepth, in
 
         int window = INF;
         if(d >= 3 && std::abs(bestScore) < MATE / 2){
+#ifdef FORKLIFT_WORKER_CONTROL
+            // Keep the ordinary aspiration path on standalone and clock fallbacks.
+            if(role.standalone || !ctx.workerFullWindow)
+#endif
             window = 40;
         }
 
@@ -1591,6 +1598,9 @@ inline Move searchIndependent(Board& bd, SearchContext& ctx, int maxDepth,
     // or replacing the SearchContext drops the entire team.
     for(auto& helper : team.helpers){
         helper.sharedTT = &table;
+#ifdef FORKLIFT_WORKER_CONTROL
+        helper.workerFullWindow = ctx.workerFullWindow;
+#endif
         helper.abortFlag = &team.finished;
         helper.evaluator = ctx.evaluator;
         helper.incrementalNnue = ctx.incrementalNnue;

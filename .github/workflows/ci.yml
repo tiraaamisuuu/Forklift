@@ -62,6 +62,7 @@ jobs:
         run: |
           python tests/worker_screen_tests.py
           python tests/worker_study_tests.py
+          python tests/worker_controls_tests.py
           python tests/paired_calibration_tests.py
       - name: Validate web interface
         run: |
