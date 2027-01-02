@@ -10,8 +10,8 @@ place. The dated notes below describe what was known at the time.
 The shipping baseline, protected champion and experimental branches serve
 different purposes. Consult [the registry](../research/champion.json) for
 promotion comparisons. The [shared V1 confirmation](NNUE.md#verified-shared-model-in-the-web-ui)
-completed after the October restart. The latest interrupted study concerns
-[parallel workers](BENCHMARKING.md#independent-worker-study), a separate run.
+completed after the October restart. The [parallel worker study](results/2027-01-02-independent-workers.md)
+completed in a fresh run, excluding the partial attempt.
 
 ### Historical engineering log
 

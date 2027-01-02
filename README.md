@@ -179,8 +179,9 @@ GitHub Wiki, so documentation changes remain reviewable with the code.
 
 ## Roadmap
 
-The current experiment compares independent search workers with Forklift's
-existing root split. It is opt-in and the first run was interrupted. The
+The [six-thread worker study](docs/results/2027-01-02-independent-workers.md)
+measured a 1.51× median speedup to depth 10 over the existing root split.
+Independent workers scored 25/40 in a short paired pilot and remain opt-in. The
 [frozen champion](research/champion.json) remains the classical one-thread
 baseline. See the [active roadmap](docs/ULTIMATE_ROADMAP.md#current-handoff)
 for the next experiment, its decision criteria and longer-term research.

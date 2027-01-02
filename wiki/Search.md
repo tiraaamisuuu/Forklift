@@ -108,8 +108,9 @@ at least 100 ms. Its equal-clock benefit is unproven.
 
 Earlier six-thread root-split benchmarks reached roughly 1.5×–1.7×
 single-thread throughput on the Ryzen 9 5900X. The later R8 audit measured
-1.36× for the same scheduling strategy. The independent-worker study was
-interrupted before a result was saved. One thread remains the default. See
+1.36× for the same scheduling strategy. In a new comparison at six threads,
+independent workers reached depth 10 with a 1.51× median speedup over the
+split and scored 25/40 in a pilot. One thread remains the default. See
 [Experiments and Roadmap](Experiments-and-Roadmap.md) for the measured history.
 
 ## Stopping and reporting

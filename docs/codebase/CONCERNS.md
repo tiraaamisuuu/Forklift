@@ -1,8 +1,8 @@
 # Risks and cleanup decisions
 
 ## Highest priorities
-1. The worker benchmark was interrupted. Keep the plan and partial-run
-   record together. A pilot depends on a complete new screen.
+1. The [completed pilot](../results/2027-01-02-independent-workers.md) has 20
+   opening pairs. The scheduler and aspiration changes remain confounded.
 2. At depth one a forced quiet stalemate in the [Qc7 fixture](../results/2027-01-01-stockfish-18-audit.md#3-a-shared-blind-spot-at-the-search-horizon)
    received a winning score. Preserve the mate and escape controls when fixing it.
 3. Previous candidates cleared a strength boundary and still failed a
@@ -41,7 +41,7 @@ Prefer narrowly scoped changes with regression tests. The production scan
 found no TODO, FIXME or HACK markers. The issues above have independent evidence.
 
 ## Decisions
-The immediate direction is fixed by the [existing plan](../../research/experiments/2027-01-01-workers-plan.json).
+The [active roadmap](../ULTIMATE_ROADMAP.md#next-steps-in-order) sets priorities.
 No unresolved setup decision blocks cloud work. A future change in default
 behaviour requires its own evidence and review.
 

@@ -15,8 +15,9 @@ It owns priorities, evidence and the next decision. Use the
   selection. A speedup, a fitted rating or a pilot cannot promote a default.
 - Cloud work can cover C++17 headless builds, unit tests, small fixtures,
   analysis of committed results and documentation. Keep heavy runs on a
-  suitable, available host with an agreed budget. The worker screen is paused.
-  Do not launch it, matches, teacher searches or training as a setup check.
+  suitable, available host with an agreed budget. Replay the completed
+  worker pilot with `python scripts/worker_study.py`. Do not launch
+  measurements, matches, teacher searches or training as a setup check.
 
 ## Quick check from the repository root
 

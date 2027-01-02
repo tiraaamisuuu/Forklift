@@ -8,7 +8,7 @@ below sets the order for current work.
 
 ## Current handoff
 
-**2 January 2027 · base `d785abf` · worker screen interrupted.** Begin with
+**2 January 2027 · worker pilot complete at `7de8e17`.** Begin with
 [setup and tests](DEVELOPMENT.md#development-environment-verification).
 The [file map](codebase/STRUCTURE.md) covers the code and research archive.
 For every subsequent handoff update this section, link the new evidence and
@@ -22,32 +22,24 @@ leave historical results dated.
 | How strong is it? | [R8 at 10+0.1](results/2027-01-01-r8-rating.md) scored 64 wins, 16 draws and 64 losses against limited Stockfish 18. Local crossing 2603, paired 95% interval 2510.5–2660, alternative fit 2550. Earlier builds scored about 2321.5 at 10+0.1 and 2503 at 30+0.3. Different contracts preclude a measured gain by subtraction. A separate direct-model build lost all 12 unrestricted games. |
 | Why parallel search? | [Source audit and timings](results/2027-01-01-stockfish-18-audit.md) found the root split spent 78.4% of time on the first move alone across 12 searches. Six threads yielded 1.36× R8 throughput and 1.71 busy processors. Stockfish AVX2 yielded 5.11× and 5.97 respectively. Engine node definitions differ. These are control measurements. |
 | What shipped in development? | `8324011` added the opt-in UCI `Independent Workers` mode. Helpers have private boards, histories and depth schedules, sharing a TT. The lead worker controls the answer and clock. Budgets under 100 ms use a single worker. `3bab07f` added invariants. The pre-screen Release suite passed 16/16 and the core suite passed ten repeats. `d785abf` added the [runner](../scripts/worker_screen.py). |
-| What remains unknown? | The [frozen plan](../research/experiments/2027-01-01-workers-plan.json) predates implementation. [Attempt one](../research/experiments/2027-01-01-workers-interruption.json) last logged 192 of 512 searches. The runner writes only at completion. No archived result, speedup, rating gain or pilot match exists for this mode. |
+| Did workers help? | [Complete report](results/2027-01-02-independent-workers.md) and [frozen plan](../research/experiments/2027-01-01-workers-plan.json). The [first attempt](../research/experiments/2027-01-01-workers-interruption.json) stopped after logging 192. A separate full restart measured 1.5129× median six-thread speedup, 5.954 busy CPUs, 27/32 faster and 17/32 reference moves for both. The two-thread median was 0.9888×. The 40-game pilot scored 19 wins, 12 draws and 9 losses, zero recorded failures. Only 20 opening pairs. No promotion. |
 
 ### Next steps in order
 
-1. **Cloud or local, inexpensive.** Repeat the [focused checks](codebase/TESTING.md)
-   on the intended SHA. The [offline tests](../tests/worker_screen_tests.py)
-   now cover missing, reordered or duplicated rows, one-thread mismatches,
-   incomplete depth pairs and cross-platform replay. The [live lifecycle test](../tests/worker_uci_stress.py)
-   passed on the portable Windows build with and without R8. Repeat on
-   the native test binary. Check its digest before and after timing. Keep
-   any interruption journal outside the measured interval. Never pool the
-   interrupted attempt with a restart.
-2. **Local Windows CPU, next measurement.** Follow the
-   [worker protocol](BENCHMARKING.md#independent-worker-study) on an idle
-   host. Use one executable for both modes, the same R8 weights and 128 MiB
-   per engine. Restart at row one in a new directory. Record all 32 positions
-   at 1/2/4/6 threads, fixed depth 10 and 350 ms. Replay the output. Report
-   depth failures, deadline excess, CPU use and reference disagreements.
-3. **Decide before playing.** Require six-thread median paired wall-time
-   speedup above 1, at least four CPU seconds per second and no safety or
-   one-thread regression. If any check fails, preserve that outcome and
-   investigate helper overlap, cache contention and stop latency. If all
-   pass, run only the planned 40-game pilot. Report colour-pair uncertainty
-   and every failure. The bundle changes both scheduling and aspiration
-   behaviour. Isolate these in a follow-up before attributing causality.
-   Any promotion needs separate, adequately powered equal-clock evidence.
+1. **Cloud or local.** Run [focused checks](codebase/TESTING.md) and
+   `python scripts/worker_study.py` to reproduce results from the
+   committed evidence. Native UCI lifecycle checks passed with and without
+   R8. The first attempt stays separate. No repeat or longer match is due.
+2. **Check the player entry point.** Confirm scheduler selection and
+   fallback through the R8 launcher, the web service and UCI. Keep the
+   default profile unchanged. Distinguish requested threads from workers
+   that actually searched.
+3. **Investigate what helped.** Design an aspiration control using the
+   same leader and helpers, and measure short-clock fallback frequency.
+   Freeze the design before collection. With a new budget, use fresh
+   openings and adequate power before any strength claim. The current
+   [worker protocol](BENCHMARKING.md#independent-worker-study) documents
+   the completed experiment.
 4. **Independent correctness work.** Add a bare-king stalemate regression
    for the [forced Qc7 example](results/2027-01-01-stockfish-18-audit.md#3-a-shared-blind-spot-at-the-search-horizon).
    Include mate and escape controls, mirrored positions and narrow windows.

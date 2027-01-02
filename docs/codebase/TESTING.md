@@ -7,6 +7,7 @@ These commands run tests without downloading engines or starting a match.
 
 ```sh
 python tests/worker_screen_tests.py
+python tests/worker_study_tests.py
 python tests/paired_calibration_tests.py
 python tests/benchmark_threads_tests.py
 python tests/compare_engines_tests.py
@@ -61,9 +62,9 @@ moves and shutdown. The web smoke test uses a temporary engine library, a
 local archive and a loopback port. Run it only where these are available.
 
 ## Quality signals
-On 2 January 2027, Windows portable Release passed 16 CTests, the
+At handoff `7de8e17`, Windows portable Release passed 16 CTests, the
 depth-three perft suite, 54 clock samples, JavaScript syntax and web
-smoke checks. The 12 Python suites above passed all 168 tests and the
+smoke checks. The original 12 Python suites passed all 168 tests and the
 figure check passed on both Python 3.13.14 and 3.14.0 with chess 1.11.2.
 The lifecycle test passed with classical evaluation and with the local
 R8 network. These checks establish behaviour on that build. Benchmark

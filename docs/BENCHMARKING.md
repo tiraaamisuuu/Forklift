@@ -2,7 +2,7 @@
 
 Use [portable checks](codebase/TESTING.md) for development and CI. The
 commands below are for a measurement host. Even `--quick` plays four games.
-For the paused study, skip directly to [independent workers](#independent-worker-study).
+For the completed study, skip directly to [independent workers](#independent-worker-study).
 
 `scripts/compare_engines.py` builds two committed Git revisions in isolated
 directories and runs a paired Cute Chess match. The repository stays on the
@@ -211,10 +211,11 @@ rating anchor in the named local pool.
 
 ## Independent worker study
 
-**Status · paused after an incomplete first attempt.** These commands
-document the next local experiment. Cloud and onboarding checks stop at
-[offline testing](codebase/TESTING.md). There is no completed worker result
-to replay yet. The [plan](../research/experiments/2027-01-01-workers-plan.json)
+**Completed on 2 January 2027.** See the [report](results/2027-01-02-independent-workers.md).
+Run `python scripts/worker_study.py` from a clean checkout for a portable
+replay. The commands below describe the original protocol. Reproduce the
+engine from revision `7de8e17` in a separate checkout if a new measurement
+is needed. The [plan](../research/experiments/2027-01-01-workers-plan.json)
 and [interruption record](../research/experiments/2027-01-01-workers-interruption.json)
 are separate. A progress counter is insufficient to resume a paired run.
 
