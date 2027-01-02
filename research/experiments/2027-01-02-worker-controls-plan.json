@@ -1,0 +1,37 @@
+{
+  "base": "7fc8379",
+  "basis": "2027-01-01-workers-plan.json",
+  "status": "Exploratory follow-up after observing the six-thread pilot. Reuses all 32 FENs. No claims of confirmation or playing strength.",
+  "hypothesis": "Independent workers retain a depth-10 speed advantage over root splitting when all iterative workers use full windows. Aspiration may separately improve independent search.",
+  "arms": [
+    "split",
+    "full",
+    "normal"
+  ],
+  "threads": 6,
+  "hashMiB": 128,
+  "depth": 10,
+  "capMs": 10000,
+  "repeats": 2,
+  "seed": 202701041,
+  "design": "Same dedicated native Release + IPO AVX2 diagnostic binary per arm, R8 at 100%. Split is root split, full is independent with aspiration off on leader and helpers, normal is independent with ordinary aspiration. Warm each process once. Clear hash and worker state and wait for ready before each trial. For each repeat shuffle indices then the three arms per position with one Python random.Random(seed) stream. Time UCI play from Python, including worker launch and join. Record failures separately, no optional stopping or substitutions.",
+  "primary": "For each complete position take the median over repeats of the paired split/full elapsed ratio. Report median over positions with 10000 whole-position percentile bootstrap resamples, seed + 1. Also report full/normal and split/normal, seeds + 2 and + 3. Account for every incomplete triplet. Report node totals, CPU, leader re-searches, move disagreements. Only the full/normal contrast isolates the aspiration policy. A full window retains principal variation search.",
+  "parity": "Before collection, verify one-thread fixed-depth scores, moves and nodes against the pilot executable for the four clock positions across all three arms. Fallback uses normal single-thread aspiration. Check 99/100 ms explicitly via UCI movetime. Validate legality and PV, inputs, NNUE, worker counts, and no aspiration on the full independent arm.",
+  "clockIndices": [
+    0,
+    10,
+    21,
+    31
+  ],
+  "clockMs": [
+    4000,
+    1750,
+    900,
+    500,
+    100,
+    50
+  ],
+  "incrementMs": 40,
+  "clock": "Independent normal only, one cold UCI search for each position and equal clock setting. Record allocated soft/hard limits, actual workers and elapsed time. Compare to the 100 ms hard-limit rule. This grid is a diagnostic, not a frequency estimate for the 40 historical games.",
+  "decision": "Retain defaults. If the primary lower limit exceeds one, investigate residual gains from scheduling and history policies. Otherwise focus on root policy and aspiration. Do not launch more games or tune against these positions."
+}
