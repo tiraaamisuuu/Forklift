@@ -1,6 +1,7 @@
 """Run the paired Windows UCI worker study or recompute it from archived rows."""
 import argparse
 from contextlib import ExitStack
+import hashlib
 import json
 from pathlib import Path
 import random
@@ -17,6 +18,7 @@ from compare_engines import file_sha256, probe_uci_configuration
 
 PLAN = Path(__file__).resolve().parents[1] / "research/experiments/2027-01-01-workers-plan.json"
 MODES = ("split", "independent")
+STOCKFISH_SHA256 = "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911"
 
 
 def require(ok, why):
@@ -64,7 +66,7 @@ def collect(plan, engine_path, network, stockfish):
     inputs = dict(engine=engine_path, network=network, stockfish=stockfish, plan=PLAN)
     hashes = {k: file_sha256(path) for k, path in inputs.items()}
     require(hashes["network"] == plan["networkSha256"], "wrong network")
-    require(hashes["stockfish"] == "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+    require(hashes["stockfish"] == STOCKFISH_SHA256,
             "expected Stockfish 18 AVX2")
     options = {"Hash": plan["hashMiB"], "Threads": 1}
     nnue = {"EvalFile": str(network), "Use NNUE": True, "NNUE Weight": 100}
@@ -147,17 +149,34 @@ def analyse(plan, data):
     return result
 
 
+def replay(plan_bytes, data):
+    """Check the recorded inputs without the Windows executables or weights."""
+    plan = json.loads(plan_bytes)
+    # Git's Windows and Linux checkouts can differ only in line endings.
+    lf = plan_bytes.replace(b"\r\n", b"\n")
+    digests = {hashlib.sha256(raw).hexdigest() for raw in (lf, lf.replace(b"\n", b"\r\n"))}
+    hashes = data["sha256"]
+    require(hashes["plan"] in digests, "archive plan mismatch")
+    require(hashes["stockfish"] == STOCKFISH_SHA256, "archive reference mismatch")
+    require(hashes["network"] == plan["networkSha256"], "archive network mismatch")
+    require(re.fullmatch("[0-9a-f]{64}", hashes["engine"]), "missing engine digest")
+    require(all(data["probe"].get(k) is True for k in
+                ("successful", "nnueConfirmationRequired", "nnueConfirmed")), "missing NNUE confirmation")
+    result = analyse(plan, data)
+    require(result == data["summary"], "archive summary mismatch")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("engine", "network", "stockfish", "output", "read"):
         parser.add_argument("--" + arg, type=Path)
     args = parser.parse_args()
-    plan = json.loads(PLAN.read_bytes())
+    plan_bytes = PLAN.read_bytes()
     if args.read:
-        data = json.loads(args.read.read_bytes())
-        result = analyse(plan, data)
-        require(result == data["summary"], "archive summary mismatch")
+        result = replay(plan_bytes, json.loads(args.read.read_bytes()))
     else:
+        plan = json.loads(plan_bytes)
         if not (args.engine and args.network and args.stockfish and args.output) or args.output.exists():
             parser.error("supply engine, network, stockfish and a fresh output path")
         runner = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()

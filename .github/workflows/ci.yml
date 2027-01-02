@@ -58,6 +58,10 @@ jobs:
           cmake --build build --parallel
       - name: Install web bridge dependency
         run: python -m pip install -r web/requirements.txt
+      - name: Check offline worker analysis and paired calibration
+        run: |
+          python tests/worker_screen_tests.py
+          python tests/paired_calibration_tests.py
       - name: Validate web interface
         run: |
           node --check web/app.js
