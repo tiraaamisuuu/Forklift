@@ -24,6 +24,17 @@ def fixture(trace):
 
 
 class HelperScheduleTests(unittest.TestCase):
+    def test_replication_controls(self):
+        study = h.replication()
+        previous = h.read(h.CONTRACT.with_name("2027-01-02-helper-schedule-result.json"))
+        study.verify_inputs(previous["sha256"])
+        self.assertEqual(sum(b.turn for b in study.boards), 16)
+        self.assertNotEqual(list(h.order(False, study)), list(h.order(False)))
+        with self.assertRaisesRegex(ValueError, "binary"):
+            study.verify_inputs(dict(previous["sha256"], timed="0" * 64))
+        with self.assertRaisesRegex(ValueError, "wrong plan"):
+            h.analyse(previous, study)
+
     def test_archived_schedule(self):
         data = h.read(h.CONTRACT.with_name("2027-01-02-helper-schedule-result.json"))
         self.assertEqual(h.analyse(data), data["summary"])
