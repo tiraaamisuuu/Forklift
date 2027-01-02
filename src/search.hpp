@@ -4,6 +4,9 @@
 #include "evaluation.hpp"
 #include "see.hpp"
 #include <exception>
+#ifdef FORKLIFT_WORKER_TRACE
+#include <unordered_set>
+#endif
 
 // ======================== Search (ID + TT + QS + Ordering) ========================
 struct SearchStats {
@@ -79,6 +82,13 @@ struct SearchContext {
     bool independentWorkers=false;
 #ifdef FORKLIFT_WORKER_CONTROL
     bool workerFullWindow=false;
+    bool everyDepth=false;
+    int skippedDepths=0;
+#endif
+#ifdef FORKLIFT_WORKER_TRACE
+    // Each thread owns its set. The leader merges only after the team joins.
+    std::unordered_set<u64> visited;
+    size_t sumDistinct=0;
 #endif
     std::unique_ptr<IndependentTeam> team;
     SearchStats stats;
@@ -700,6 +710,9 @@ inline int negamax(Board& bd, SearchContext& ctx, int depth, int alpha, int beta
     if(timeUp(ctx)) return 0;
     SearchScratchScope scratch(ctx);
     ctx.stats.nodes++;
+#ifdef FORKLIFT_WORKER_TRACE
+    if(depth > 0) ctx.visited.insert(bd.hash);
+#endif
     const bool excludedNode = excludedMove.from < 64;
     std::optional<SingularVerificationScope> verificationScope;
     if(excludedNode) verificationScope.emplace(ctx);
@@ -1106,6 +1119,13 @@ inline Move searchBestMoveSingle(Board& bd, SearchContext& ctx, int maxDepth, in
     ctx.stop = false;
     ctx.timeCheckCounter = 0;
     if(role.standalone) searchTT(ctx).newSearch();
+#ifdef FORKLIFT_WORKER_CONTROL
+    ctx.skippedDepths = 0;
+#endif
+#ifdef FORKLIFT_WORKER_TRACE
+    ctx.visited.clear();
+    ctx.sumDistinct = 0;
+#endif
     const Move noMove = invalidMove();
 
     for(int s=0; s<2; s++){
@@ -1163,7 +1183,16 @@ inline Move searchBestMoveSingle(Board& bd, SearchContext& ctx, int maxDepth, in
         // Stagger the helpers' depth schedules. Keep one helper on every
         // iteration and always allow the requested final depth.
         if(role.helper > 1 && d >= 3 && d < maxDepth &&
-           (d + role.helper) % (2 + role.helper % 3) == 0) continue;
+           (d + role.helper) % (2 + role.helper % 3) == 0){
+#ifdef FORKLIFT_WORKER_CONTROL
+            if(!ctx.everyDepth){
+                ++ctx.skippedDepths;
+                continue;
+            }
+#else
+            continue;
+#endif
+        }
 
         int window = INF;
         if(d >= 3 && std::abs(bestScore) < MATE / 2){
@@ -1602,6 +1631,7 @@ inline Move searchIndependent(Board& bd, SearchContext& ctx, int maxDepth,
         helper.sharedTT = &table;
 #ifdef FORKLIFT_WORKER_CONTROL
         helper.workerFullWindow = ctx.workerFullWindow;
+        helper.everyDepth = ctx.everyDepth;
 #endif
         helper.abortFlag = &team.finished;
         helper.evaluator = ctx.evaluator;
@@ -1630,7 +1660,17 @@ inline Move searchIndependent(Board& bd, SearchContext& ctx, int maxDepth,
     });
     // All helpers have stopped. Count incomplete work without importing a
     // helper's move, score, time extension, or partially completed depth.
+#ifdef FORKLIFT_WORKER_TRACE
+    ctx.sumDistinct = ctx.visited.size();
+#endif
     for(const auto& helper : team.helpers){
+#ifdef FORKLIFT_WORKER_CONTROL
+        ctx.skippedDepths += helper.skippedDepths;
+#endif
+#ifdef FORKLIFT_WORKER_TRACE
+        ctx.sumDistinct += helper.visited.size();
+        ctx.visited.insert(helper.visited.begin(), helper.visited.end());
+#endif
         accumulateSearchWork(ctx.stats, helper.stats);
         ctx.stats.helperNodes += helper.stats.nodes + helper.stats.qnodes;
         ctx.stats.deepestHelper = std::max(ctx.stats.deepestHelper, helper.stats.depthReached);

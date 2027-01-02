@@ -62,6 +62,10 @@ def play(engine, game, board, limit, measure=False):
         elif info["string"].startswith("control "):
             fields = ("workers", "helperNodes", "softMs", "hardMs", "retries", "full", "independent")
             numbers = info["string"].split()[1:]
+            if len(numbers) in (9, 11):
+                fields += ("every", "skips")
+            if len(numbers) == 11:
+                fields += ("union", "sumDistinct")
             require(len(numbers) == len(fields), "bad control telemetry")
             row.update(zip(fields, map(int, numbers)))
     return row

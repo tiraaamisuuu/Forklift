@@ -63,6 +63,7 @@ jobs:
           python tests/worker_screen_tests.py
           python tests/worker_study_tests.py
           python tests/worker_controls_tests.py
+          python tests/helper_schedule_tests.py
           python tests/uci_terminal_tests.py ./build/chess-engine-uci --threads 2
           python tests/paired_calibration_tests.py
       - name: Validate web interface

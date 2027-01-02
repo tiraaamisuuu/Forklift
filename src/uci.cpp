@@ -171,6 +171,8 @@ int runUCILoop(int defaultThreads){
     bool independentWorkers = false;
 #ifdef FORKLIFT_WORKER_CONTROL
     bool workerFullWindow = false;
+    bool scheduleStudy = false;
+    bool everyDepth = false;
 #endif
     bool enableSingularExtensions = false;
     int singularProofBudgetPercent = 0;
@@ -201,6 +203,7 @@ int runUCILoop(int defaultThreads){
         search.independentWorkers = independentWorkers;
 #ifdef FORKLIFT_WORKER_CONTROL
         search.workerFullWindow = workerFullWindow;
+        search.everyDepth = everyDepth;
 #endif
         search.enableProbCut = enableProbCut;
         search.enableSingularExtensions = enableSingularExtensions;
@@ -244,7 +247,15 @@ int runUCILoop(int defaultThreads){
             std::cout << "info string control " << info.workersUsed << " " << info.helperNodes
                       << " " << info.softTimeLimitMs << " " << info.hardTimeLimitMs
                       << " " << info.aspirationResearches << " " << int(search.workerFullWindow)
-                      << " " << int(search.independentWorkers) << "\n";
+                      << " " << int(search.independentWorkers);
+            if(scheduleStudy){
+                std::cout << " " << int(search.everyDepth) << " " << search.skippedDepths;
+#ifdef FORKLIFT_WORKER_TRACE
+                std::cout << " " << search.visited.size() << " "
+                          << (info.workersUsed == 1 ? search.visited.size() : search.sumDistinct);
+#endif
+            }
+            std::cout << "\n";
 #else
             if(search.independentWorkers){
                 std::cout << "info string workers " << search.stats.workersUsed
@@ -286,6 +297,7 @@ int runUCILoop(int defaultThreads){
                       << "option name Independent Workers type check default false\n"
 #ifdef FORKLIFT_WORKER_CONTROL
                       << "option name Worker Full Window type check default false\n"
+                      << "option name Worker Schedule type combo default standard var standard var every var stagger\n"
 #endif
                       << "option name EvalFile type string default <empty>\n"
                       << "option name Use NNUE type check default false\n"
@@ -332,6 +344,12 @@ int runUCILoop(int defaultThreads){
                     resetSearch();
                 }
 #ifdef FORKLIFT_WORKER_CONTROL
+            } else if(lower.find("name worker schedule") != std::string::npos && valuePosition != std::string::npos){
+                const auto schedule = toLowerASCII(trim(line.substr(valuePosition + 7)));
+                stopSearch();
+                scheduleStudy = schedule == "every" || schedule == "stagger";
+                everyDepth = schedule == "every";
+                resetSearch();
             } else if(lower.find("name worker full window") != std::string::npos && valuePosition != std::string::npos){
                 workerFullWindow = toLowerASCII(trim(line.substr(valuePosition + 7))) == "true";
                 resetSearch();
