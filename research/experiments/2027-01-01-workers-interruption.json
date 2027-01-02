@@ -1,0 +1,24 @@
+{
+  "status": "interrupted",
+  "plan": "2027-01-01-workers-plan.json",
+  "runnerCommit": "d785abf2c06631630680766b355cffcc067d2ca8",
+  "engineCommit": "8324011cdcab3f7ec94a365bcc05590753964610",
+  "runnerTrackedChangesAtLaunch": false,
+  "host": "Ryzen 9 5900X, Windows, MSVC 19.50.35725, Release AVX2 + IPO, below-normal process priority",
+  "sha256": {
+    "binary": "967f5263e4096cdd2db94cf76cf51415e961dad58f2a7d388efc9bc8aa9f3864",
+    "network": "00ddd7cc60a4190bf52940c5430354fc5d71fc19b02e588b8de6215b1b798daf",
+    "stockfish": "c86215fa1977d53b82ed854540a4c7b025be4cd042276c85ba3de53fb9118911",
+    "planWindowsCheckout": "0d1ddf21a513af078c32bf6d90f09b96870867c3377c1cd1e675e19db474a60a"
+  },
+  "planGitBlob": "52dadef78b358942a4bd874fdfca3691f992b00b",
+  "archiveRelativePath": "matches/r8-workers-20270101",
+  "expectedSearches": 512,
+  "lastPrintedSearchCount": 192,
+  "completedSearches": null,
+  "outputFilePresent": false,
+  "summary": null,
+  "matchLaunched": false,
+  "reason": "User pause. Progress printed every 64 searches. No final screen.json was written. Exact start and stop times and final row count were not recorded.",
+  "decision": "No strength or speed inference. Preserve this attempt separately. Start all pairs again under the original plan in a fresh directory when hardware is available."
+}

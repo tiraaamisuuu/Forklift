@@ -1,13 +1,71 @@
 # Forklift: Ultimate Roadmap
 
-This is the deliberately unfinished roadmap for taking Forklift as far as its
-developers, hardware and ideas can carry it. It is not a promise that every
-item will be implemented, and it is not a claim that the engine will reach a
-particular rating. It is a sequence of increasingly ambitious, measurable
-research programmes.
+The goal is to make Forklift stronger at a stated time and compute budget,
+without giving up correctness, interactive use or reproducibility. Beating
+the Magnus bot and challenging unrestricted Stockfish are long-term targets.
+Neither has been established. The numbered horizons are a backlog. The queue
+below sets the order for current work.
 
-The north star is simple: **make the strongest correct, reproducible and usable
-Forklift possible at clearly stated compute and time limits**.
+## Current handoff
+
+**2 January 2027 · base `d785abf` · worker screen interrupted.** Begin with
+[setup and tests](DEVELOPMENT.md#development-environment-verification).
+The [file map](codebase/STRUCTURE.md) covers the code and research archive.
+For every subsequent handoff update this section, link the new evidence and
+leave historical results dated.
+
+| Question | Evidence and decision |
+|---|---|
+| What is protected? | [Frozen champion](../research/champion.json) `071b4b624629ead2326b8ff03cace89b0520aa1f`, one classical thread, 256 MiB. Current development code has moved on. The [staged picker](results/2026-09-11-clock-management.md) passed the strength boundary but a time forfeit blocked promotion. The registered champion still governs acceptance. |
+| Which evaluation should I use? | Ordinary UCI starts classical. [Verified shared V1](NNUE.md#verified-shared-model-in-the-web-ui) passed its separate 800/1,200-game confirmation and 61 checks. It remains an explicit profile. Direct and R8 from joint training are candidates. |
+| What improved? | [Joint training and inference](results/2027-01-01-forklift-strength.md) measured 27.64% lower median NNUE elapsed time for `0acf55c` vs `21f9ffb` on the four-position test. The material projection missed its gate. R8 scored 56.25% in 80 games against direct, with a 46.875–65.0% paired interval. Even play remains plausible. |
+| How strong is it? | [R8 at 10+0.1](results/2027-01-01-r8-rating.md) scored 64 wins, 16 draws and 64 losses against limited Stockfish 18. Local crossing 2603, paired 95% interval 2510.5–2660, alternative fit 2550. Earlier builds scored about 2321.5 at 10+0.1 and 2503 at 30+0.3. Different contracts preclude a measured gain by subtraction. A separate direct-model build lost all 12 unrestricted games. |
+| Why parallel search? | [Source audit and timings](results/2027-01-01-stockfish-18-audit.md) found the root split spent 78.4% of time on the first move alone across 12 searches. Six threads yielded 1.36× R8 throughput and 1.71 busy processors. Stockfish AVX2 yielded 5.11× and 5.97 respectively. Engine node definitions differ. These are control measurements. |
+| What shipped in development? | `8324011` added the opt-in UCI `Independent Workers` mode. Helpers have private boards, histories and depth schedules, sharing a TT. The lead worker controls the answer and clock. Budgets under 100 ms use a single worker. `3bab07f` added invariants. The pre-screen Release suite passed 16/16 and the core suite passed ten repeats. `d785abf` added the [runner](../scripts/worker_screen.py). |
+| What remains unknown? | The [frozen plan](../research/experiments/2027-01-01-workers-plan.json) predates implementation. [Attempt one](../research/experiments/2027-01-01-workers-interruption.json) last logged 192 of 512 searches. The runner writes only at completion. No archived result, speedup, rating gain or pilot match exists for this mode. |
+
+### Next steps in order
+
+1. **Cloud or local, inexpensive.** Repeat the [focused checks](codebase/TESTING.md)
+   on the intended SHA. The [offline tests](../tests/worker_screen_tests.py)
+   now cover missing, reordered or duplicated rows, one-thread mismatches,
+   incomplete depth pairs and cross-platform replay. The [live lifecycle test](../tests/worker_uci_stress.py)
+   passed on the portable Windows build with and without R8. Repeat on
+   the native test binary. Check its digest before and after timing. Keep
+   any interruption journal outside the measured interval. Never pool the
+   interrupted attempt with a restart.
+2. **Local Windows CPU, next measurement.** Follow the
+   [worker protocol](BENCHMARKING.md#independent-worker-study) on an idle
+   host. Use one executable for both modes, the same R8 weights and 128 MiB
+   per engine. Restart at row one in a new directory. Record all 32 positions
+   at 1/2/4/6 threads, fixed depth 10 and 350 ms. Replay the output. Report
+   depth failures, deadline excess, CPU use and reference disagreements.
+3. **Decide before playing.** Require six-thread median paired wall-time
+   speedup above 1, at least four CPU seconds per second and no safety or
+   one-thread regression. If any check fails, preserve that outcome and
+   investigate helper overlap, cache contention and stop latency. If all
+   pass, run only the planned 40-game pilot. Report colour-pair uncertainty
+   and every failure. The bundle changes both scheduling and aspiration
+   behaviour. Isolate these in a follow-up before attributing causality.
+   Any promotion needs separate, adequately powered equal-clock evidence.
+4. **Independent correctness work.** Add a bare-king stalemate regression
+   for the [forced Qc7 example](results/2027-01-01-stockfish-18-audit.md#3-a-shared-blind-spot-at-the-search-horizon).
+   Include mate and escape controls, mirrored positions and narrow windows.
+   Keep a fix out of the worker comparison. Next profile redundant evaluation,
+   deferred move generation and incorrect late reductions separately.
+5. **Later research.** Confirm retained continuation history and quiescence
+   pruning at a slower clock. Compare R8 with verified V1 on fresh openings.
+   The [RIFT pilot](../research/experiments/2027-01-01-rift-replay.json)
+   produced six usable scores from 16 random requests. Measure exact-label
+   yield at equal teacher cost before comparing selection strategies. Reserve
+   the RTX 4070 Ti for controlled threat-feature experiments with matched
+   training budgets, game-disjoint holdouts and quantized CPU checks.
+
+The [research ledger](../research/CONTRIBUTIONS.md) separates project designs
+from established methods. A possible paper could ask whether first-move
+time measured at completed depths predicts which scheduler reaches better
+decisions at equal time. Compare fixed policies first, hold out test games
+and check prior work before making a novelty claim.
 
 ## Permanent rules
 
@@ -35,7 +93,7 @@ idea -> invariant tests -> fixed-work benchmark -> short paired test
 
 Before optimizing against a guessed rating, establish a durable baseline.
 
-- Run a calibrated Stockfish ladder at short and tournament-like time controls.
+- Completed Stockfish ladders at two time controls. Preserve their separate contracts.
 - Add a second independent engine pool to reduce opponent-specific bias.
 - Publish hardware, operating system, compiler, opening suite, adjudication,
   concurrency, hash, threads and confidence intervals with every rating.
@@ -63,14 +121,17 @@ independent evaluator.
 
 ### Search
 
-- Replace full move sorting with a genuinely staged and profiled move picker.
+- Measure how often the existing staged picker scores quiet moves that never
+  get searched. Compare verified hash-move-first generation with the current
+  eager list while preserving legality and move order.
 - Confirm and tune continuation history and quiescence SEE pruning.
 - Singular extensions now have a bounded, opt-in implementation (2026-10-13),
   with excluded-root TT isolation and cross-platform correctness checks.
   Equal-time strength evidence remains outstanding; see the
   [implementation report](results/2026-10-13-singular-extensions.md).
-- Add dedicated invariants before testing ProbCut, singular extensions,
-  multi-cut ideas or more aggressive pruning.
+- Keep [ProbCut](results/2026-09-27-probcut-diagnostic.md) opt-in. Its
+  100-game screen scored 48.5%. Extend cutoff invariants before testing
+  more aggressive pruning.
 - Explore context-aware LMR, history pruning, capture history, correction
   histories, improving flags and better extension/reduction interactions.
 - Refine aspiration windows, mate-distance pruning, null-move verification,
@@ -140,12 +201,13 @@ gain over the best classical build.
   the existing root-parallel search.
 - Run equal-resource 1/2/4/6/8/12+ thread scaling matches, not throughput-only
   benchmarks.
-- Test diversified Lazy SMP, improved root splitting and carefully bounded
-  shared search information.
+- Compare the implemented independent-worker mode against root splitting.
+  Test different depth schedules and information sharing separately.
 - Partition or align hot shared structures to reduce contention and false
   sharing.
 - Add NUMA-aware thread and memory placement on multi-socket hosts.
-- Make hash, thread and affinity controls first-class UCI options.
+- Preserve the existing UCI Hash and Threads settings. Profile before adding
+  affinity controls.
 - Explore multi-process and multi-node analysis only after one-machine scaling
   is sound.
 
@@ -266,16 +328,10 @@ smallest experiment that can test it, and promote only what survives. New
 algorithms, hardware and research can be inserted into the same loop without
 lowering its evidence standard.
 
-The practical order from today is:
-
-1. preserve the completed absolute-strength calibration as the baseline;
-2. confirm the retained single-thread search work;
-3. automate champion/candidate promotion;
-4. build and test NNUE v2;
-5. prove parallel-search strength;
-6. distribute testing and tuning; and
-7. begin the policy/value research branch when the data and compute platform can
-   support it.
+See the [current handoff](#current-handoff) for immediate work and
+[the promotion procedure](BENCHMARKING.md#serious-acceptance-testing) for
+the frozen champion. Distributed trials and policy/value research remain
+later horizons.
 
 ## External design references
 
