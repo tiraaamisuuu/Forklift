@@ -1,0 +1,21 @@
+{
+  "base": "fc23447",
+  "status": "Exploratory. Reuses the prior positions after the separate bare-king fix. No strength inference.",
+  "basis": "2027-01-01-workers-plan.json",
+  "hypothesis": "Skipping a subset of helper depths reduces the overlap of distinct boards between workers and helps the leader finish depth 10 sooner.",
+  "threads": 6,
+  "hashMiB": 128,
+  "depth": 10,
+  "capMs": 10000,
+  "seed": 202701052,
+  "arms": [
+    "every",
+    "stagger"
+  ],
+  "repeats": 2,
+  "design": "R8 100%, native diagnostic build, shared TT, leader and five helpers with identical initial move rotations and normal aspiration. Every visits all depths, stagger uses existing helper skips. Cold UCI, one warm-up per engine before trials. For each repeat shuffle all 32 indices then each pair with a single Python Random(seed) stream. Clear hash before starting the UCI timer. No trace in timed binary.",
+  "primary": "Wall time every/stagger. Median within each position across both repeats, then median across complete positions, 10000 resampled positions with seed + 1. Report incomplete pairs, nodes, CPU, move changes. Preserve both repeats, exclude incomplete positions from ratios.",
+  "trace": "After timing, separate instrumented build, fresh Random(seed + 2), one paired pass over all 32. Per worker record 64-bit board keys at positive-depth negamax entry before pruning, excluding quiescence and interrupted entries returning immediately. Deduplicate within worker, then pool across workers. Redundancy fraction = 1 - union cardinality / sum of per-worker distinct counts. Compare every minus stagger within position, report median and paired interval with seed + 3. Trace time excluded. Board identity ignores path, depth and bounds. Overlap is a proxy, not proof of waste. No tuning on these data.",
+  "checks": "One thread on four predeclared control indices 0,10,21,31 must retain exact fixed-depth moves, nodes, scores and depth versus current ordinary UCI. Validate NNUE, PV, legal moves, helper participation, trace cardinalities, no skips in every. Fixed 10 second safety cap per search. No games, no promotion.",
+  "decision": "Keep policy unchanged. If overlap falls but time is inconclusive, investigate the value of shared table hits before further schedule changes. If timing clearly improves, independently replicate on fresh positions before a match."
+}
