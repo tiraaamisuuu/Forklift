@@ -2,7 +2,8 @@
 
 ## Highest priorities
 1. The [completed pilot](../results/2027-01-02-independent-workers.md) has 20
-   opening pairs. The scheduler and aspiration changes remain confounded.
+   opening pairs. [Aspiration controls](../results/2027-01-02-independent-workers.md#aspiration-and-clock-controls)
+   isolate a timing effect. The pilot still measures a bundle.
 2. At depth one a forced quiet stalemate in the [Qc7 fixture](../results/2027-01-01-stockfish-18-audit.md#3-a-shared-blind-spot-at-the-search-horizon)
    received a winning score. Preserve the mate and escape controls when fixing it.
 3. Previous candidates cleared a strength boundary and still failed a

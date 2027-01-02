@@ -1,4 +1,6 @@
 """No engine required. Exercise complete-position resampling and the clock boundary."""
+import hashlib
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -10,6 +12,13 @@ import worker_controls as c
 
 
 class WorkerControls(unittest.TestCase):
+    def test_archived_control(self):
+        data = c.read(c.CONTROL.with_name("2027-01-02-worker-controls-result.json"))
+        self.assertEqual(data["plan"], c.SPEC)
+        self.assertEqual(c.analyse(data), data["summary"])
+        digest = hashlib.sha256((json.dumps(data) + "\r\n").encode()).hexdigest()
+        self.assertEqual(digest, "166f026c2e14d1d399b9cbedac9c2bab228d0df4bc63cebbe23641d7e507efcd")
+
     def setUp(self):
         moves = [next(iter(chess.Board(p["fen"]).legal_moves)).uci() for p in c.POSITIONS]
 

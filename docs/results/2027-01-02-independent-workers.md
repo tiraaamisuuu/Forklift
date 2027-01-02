@@ -85,3 +85,56 @@ files, add `--archive E:/Dev/Forklift-Research/matches/r8-workers-20270102-0817`
 That also checks the match manifest, termination log, results and PGN.
 The binaries and weights remain external. Verify their digests separately
 using the [local protocol](../BENCHMARKING.md#independent-worker-study).
+
+## Aspiration and clock controls
+
+After seeing the pilot, we [specified](../../research/experiments/2027-01-02-worker-controls-plan.json)
+an exploratory control at `af752d6`. The [complete data](../../research/experiments/2027-01-02-worker-controls-result.json)
+include the contract, ordering, inputs, scores, clocks, and UTC times.
+At clean `b8ff93c` a single test-only UCI binary ran all arms on the same
+PC, build settings and model as above. The host had approximately 0.35 busy
+logical processors before launch. Archive `matches/r8-controls-20270102-0835`
+keeps the binary, metadata and original `controls.json`. SHA-256 of the
+original is `166f026c2e14d1d399b9cbedac9c2bab228d0df4bc63cebbe23641d7e507efcd`.
+The tracked version adds line breaks for review. CI reconstructs the original.
+
+We collected 192 depth-10 searches in 30 seconds including checks and
+clock probes. All 32 positions completed both shuffled repeats in all arms.
+Each ratio uses elapsed time of the first arm divided by that of the second.
+The estimate is the median across positions after taking the median of
+two ratios per position. The bootstrap resamples positions, preserving both
+repeats. Disagreements count changed best moves among 64 searches per arm.
+
+| Comparison | Median ratio | 95% interval | Faster positions | Different moves |
+|---|---:|---:|---:|---:|
+| Root split / independent full windows | 1.525 | 1.298–1.924 | 27 | 16 |
+| Independent full / independent aspiration | 1.298 | 1.099–1.440 | 26 | 15 |
+| Root split / independent aspiration | 1.882 | 1.679–2.106 | 30 | 16 |
+
+Root splitting used 8.16 million nodes and 1.73 busy CPUs across fixed-depth
+runs. Independent full windows used 14.62 million and 5.33. Independent
+aspiration used 11.89 million and 5.50 with 447 leader re-searches.
+Full windows retain principal variation search. The second contrast isolates
+the aspiration policy within the team. Other differences include shared
+table access, move ordering, history state and scheduling. The ratios
+are separate medians. Do not multiply them or pool these repeats with
+the initial screen. Reusing the same positions limits generalisation.
+
+One-thread checks on four positions reproduced the pilot executable's
+moves, nodes, scores and depths in all three modes. A 99 ms fixed move
+used one worker, 100 ms used six. Under simulated equal clocks with
+40 ms increment, every 4000, 1750 and 900 ms sample used six. Three of
+four at 500 ms fell back. All 100 and 50 ms samples used one. Dispatch
+depends on the calculated hard limit. Recorded soft limits reflect the
+final allocation, including any extensions. This
+grid cannot recover how often fallback occurred in the pilot games.
+
+Replay in a portable checkout with
+`python scripts/worker_controls.py --read research/experiments/2027-01-02-worker-controls-result.json`.
+For a new hardware run only, use the [native setup](../BENCHMARKING.md#prepare-the-test-pc)
+at `b8ff93c`, build `cmake --build build-workers --config Release --parallel 2 --target worker-controls`,
+and supply the archived pilot executable as `$baseline`. Use a fresh output.
+
+```powershell
+python scripts/worker_controls.py --engine build-workers/Release/worker-controls.exe --baseline $baseline --network $net --output $output
+```

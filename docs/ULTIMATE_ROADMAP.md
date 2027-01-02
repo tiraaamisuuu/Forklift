@@ -34,12 +34,12 @@ leave historical results dated.
    showed six workers after e4 and during analysis in Chrome. HTTP checks
    verified a 50 ms fallback, parallel analysis and imported-engine isolation.
    Repeat after changes to worker dispatch or web profiles.
-3. **Investigate what helped.** Design an aspiration control using the
-   same leader and helpers, and measure short-clock fallback frequency.
-   Freeze the design before collection. With a new budget, use fresh
-   openings and adequate power before any strength claim. The current
-   [worker protocol](BENCHMARKING.md#independent-worker-study) documents
-   the completed experiment.
+3. **Aspiration control complete.** [All 192 searches](results/2027-01-02-independent-workers.md#aspiration-and-clock-controls)
+   completed. Independent full windows beat root splitting by a median
+   factor of 1.525. Ordinary independent aspiration added a factor of
+   1.298 in a separate comparison. Next isolate helper depth staggering
+   and duplicate work in a diagnostic build. Any strength confirmation
+   needs a new budget, fresh openings and adequate power.
 4. **Independent correctness work.** Add a bare-king stalemate regression
    for the [forced Qc7 example](results/2027-01-01-stockfish-18-audit.md#3-a-shared-blind-spot-at-the-search-horizon).
    Include mate and escape controls, mirrored positions and narrow windows.

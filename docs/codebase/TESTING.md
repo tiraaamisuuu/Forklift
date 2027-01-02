@@ -8,6 +8,7 @@ These commands run tests without downloading engines or starting a match.
 ```sh
 python tests/worker_screen_tests.py
 python tests/worker_study_tests.py
+python tests/worker_controls_tests.py
 python tests/paired_calibration_tests.py
 python tests/benchmark_threads_tests.py
 python tests/compare_engines_tests.py
