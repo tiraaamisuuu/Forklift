@@ -1,10 +1,19 @@
 # Development Status
 
-This document records the current engineering state, reproducible development
-workflow, accepted and rejected experiments, and the highest-priority work
-after the v1 release.
+Start with the [active roadmap](ULTIMATE_ROADMAP.md#current-handoff),
+[setup commands](#development-environment-verification) and
+[repository map](codebase/STRUCTURE.md). Current priorities live in one
+place. The dated notes below describe what was known at the time.
 
 ## Repository state
+
+The shipping baseline, protected champion and experimental branches serve
+different purposes. Consult [the registry](../research/champion.json) for
+promotion comparisons. The [shared V1 confirmation](NNUE.md#verified-shared-model-in-the-web-ui)
+completed after the October restart. The latest interrupted study concerns
+[parallel workers](BENCHMARKING.md#independent-worker-study), a separate run.
+
+### Historical engineering log
 
 Verified local NNUE access/build screen (2026-10-15): the web UI can now opt
 explicitly into the checksum-pinned confirmed shared V1 model, with a launcher,
@@ -169,25 +178,10 @@ for the evidence and current confirmation plan.
 - `v1.1.0` is tagged and published with the completed Forklift desktop
   overhaul and an independently verified bundled Windows GUI archive.
 - Classical evaluation remains the default.
-- NNUE is optional and fully wired. Earlier five-million-position baseline and
-  WDL/hybrid candidates did not earn promotion; the new shared-feature candidate
-  has passed initial strength screens but is not yet the default.
-- Generated builds, datasets, downloaded engines, networks, match logs, and
-  environments are intentionally ignored by Git.
-- The release gates below pass as of 2026-08-26 on the current mainline.
-
-Before changing the engine, fetch the remote, inspect the current branch and
-worktree, and review:
-
-- `README.md`
-- `docs/V1_RESULTS.md`
-- `docs/V1_ROADMAP.md`
-- `docs/NNUE.md`
-- `docs/BENCHMARKING.md`
-
-Preserve unrelated local changes. Keep search experiments in coherent commits,
-benchmark them, and use paired matches before treating a changed search tree as
-a strength improvement.
+- The [NNUE guide](NNUE.md) distinguishes confirmed and experimental
+  profiles. Model files, environments and match artifacts stay local.
+- The August release gates apply to their dated builds. Recheck the
+  [current test matrix](codebase/TESTING.md) on every candidate.
 
 ## Project goals and non-negotiable defaults
 
@@ -205,8 +199,8 @@ The following defaults are deliberate:
 - One search thread remains the default. Root parallelism is safe and improves
   aggregate throughput on this host, but has not yet demonstrated an equal-time
   Elo gain.
-- Classical evaluation remains the default until NNUE beats it in a properly
-  powered paired test.
+- Classical evaluation remains the default. Verified shared V1 is available
+  explicitly. Changing a default is a separate integration decision.
 - The completed production baseline held HalfKP width at 256 to isolate data
   scale. Future candidates should change one representation or training
   variable at a time.
@@ -255,7 +249,8 @@ includes:
 - killer moves, butterfly history, continuation history, and countermoves
 - check/search extensions and draw/mate-distance handling
 - time management with configurable move overhead and safe stop checks
-- optional persistent root-parallel workers and a shared concurrent TT
+- root splitting with a concurrent TT, plus an optional UCI
+  `Independent Workers` mode with a persistent helper team
 
 Recursive move ordering now uses a staged picker; the root still uses a full
 sort. The earlier selection-scan experiment was rejected. The staged picker
@@ -296,89 +291,102 @@ and fixed-position thread-scaling benchmark are also available.
 
 ## Development environment verification
 
-The current Windows host is a Ryzen 9 5900X, RTX 3070 8 GB, and 32 GB RAM with
-Visual Studio/MSVC, CMake, Git, and Python installed. A fresh development
-session should run the following checklist before feature work.
+### Start or resume work
 
-### 1. Synchronize and inspect
+Use a full Git clone for the champion and revision comparisons. Cloud
+checkouts may be shallow. Run `git rev-parse --is-shallow-repository`
+and fetch missing history before resolving earlier commits. Use the branch
+that contains the handoff until it is merged. The examples assume a shell
+at the repository root.
 
-```powershell
-git fetch --all --prune
-git switch main
-git pull --ff-only
-git status --short --branch
-git log -5 --oneline --decorate
+```sh
+git clone --branch dev/local-cloud-handoff https://github.com/tiraaamisuuu/Forklift.git
+cd Forklift
+git status -sb
+git worktree list
+git log -5 --oneline
+git rev-parse HEAD
 ```
 
-Do not discard a dirty worktree. Identify and preserve pre-existing changes.
+For an existing checkout, skip clone and cd. Inspect status and worktrees,
+then `git fetch origin` and compare with the intended remote branch. If local
+edits are present, leave them in place and use a new branch in a sibling
+directory, for example `git worktree add -b work/worker-tests ../Forklift-worker-tests origin/dev/local-cloud-handoff`.
+Do not switch a dirty checkout to main. After integration use `origin/main`
+as the base. Build trees contain absolute paths and belong to one checkout.
 
-### 2. Verify tools
+### Portable headless setup
 
-```powershell
-cmake --version
-git --version
-python --version
-nvidia-smi
+Install Git, CMake 3.21+, a C++17 toolchain with threads, and Bash on
+Linux/macOS or PowerShell with MSVC and a Windows SDK on Windows. SFML,
+CUDA, Stockfish and NNUE files are optional for headless work. On Ubuntu
+with package installation available, refresh the package lists and run
+`sudo apt-get install build-essential cmake git python3 python3-venv`.
+
+```sh
+cmake -S . -B build-cloud -DCHESS_BUILD_GUI=OFF -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build-cloud --config Release --parallel 2 --target chess-core-tests chess-engine-uci
+ctest --test-dir build-cloud -C Release -R '^(chess-core-tests|uci-smoke)$' --output-on-failure
 ```
 
-The verified Windows compiler is MSVC 19.50 with Windows SDK 10.0.26100. A
-standalone Ninja installation is not required; the Visual Studio generator is
-supported.
+The two-target build supports the two named tests. For the full native
+suite, build all default targets first. Keep native CPU flags off for
+portable work. Visual Studio selects Release with `--config` and may ignore
+`CMAKE_BUILD_TYPE`. Its executables are in `build-cloud/Release/*.exe`.
+Single-configuration generators place them directly in `build-cloud/`.
 
-### 3. Configure, build, and test
-
-```powershell
-cmake -S . -B build-pc -DCHESS_BUILD_GUI=OFF -DBUILD_TESTING=ON
-cmake --build build-pc --config Release --parallel
-ctest --test-dir build-pc -C Release --output-on-failure
-.\build-pc\Release\chess-engine-tools.exe --perft-tests --max-depth 4
+```sh
+cmake --build build-cloud --config Release --parallel 2
+ctest --test-dir build-cloud -C Release --output-on-failure
 ```
 
-Executable naming can vary slightly by generator. `ctest -N -C Release` and the
-contents of `build-pc\Release` show the authoritative targets.
+### Python and optional web checks
 
-### 4. Record a fixed-position baseline
+Use Python 3.13 as in web CI. On Linux/macOS run the following once per
+checkout. Only the small web dependency is needed for the UCI stress
+and worker analysis tests. Use `python3` outside the environment if needed.
 
-```powershell
-.\build-pc\Release\chess-engine-tools.exe `
-  --bench --bench-depth 8 --bench-tt 256 --threads 1
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r web/requirements.txt
 ```
 
-Record the commit, compiler, exact command, nodes, time, and NPS under
-`docs/results/`. Fixed depth is useful for performance changes intended to keep
-the tree identical; node count alone is not playing-strength evidence.
-
-### 5. Verify the web path
+On Windows use PowerShell. If activation is disabled, invoke
+`.\.venv\Scripts\python.exe` directly wherever the guide says `python`.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\run_web_gui.ps1
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r web/requirements.txt
 ```
 
-The launcher builds when necessary, creates `.venv-web`, starts the local UCI
-bridge, and opens the browser. For noninteractive API verification:
+Use the [test matrix](codebase/TESTING.md) for the commands appropriate to
+the change. For interactive use see [Quick start](../README.md#quick-start).
+For training use the [separate NNUE environment](NNUE.md#hardware-and-environment).
+The October training run used a 3070. The subsequent projection study used
+a 4070 Ti. [Hardware history](results/2027-01-01-forklift-strength.md)
+matters when comparing timings.
 
-```powershell
-.\.venv-web\Scripts\python.exe tests\web_api_smoke.py `
-  --engine .\build-pc\Release\chess-engine-uci.exe
-```
+### Moving between machines
 
-### 6. Verify NNUE tooling when it is in scope
+Push a small branch commit and record its full SHA, checks run, dirty files
+left behind, run status and next command. On the other host fetch, verify
+the SHA and rebuild using the same build options. Transfer large evidence
+through the [external archive](../research/DATA_POLICY.md), verify hashes
+and set local paths explicitly. Cloud machines receive only tracked files
+unless artifacts are separately provisioned. Keep Git credentials and
+machine-local configuration outside tracked files.
 
-```powershell
-Get-ChildItem scripts\nnue\*.py | ForEach-Object {
-  .\.venv-nnue\Scripts\python.exe -m py_compile $_.FullName
-}
-.\.venv-nnue\Scripts\python.exe tests\nnue_dataset_tests.py
-.\.venv-nnue\Scripts\python.exe tests\nnue_training_tests.py
-```
-
-See `docs/NNUE.md` for the full five-million-position generation, diagnostics,
-cross-machine merge, CUDA training, export, and promotion commands.
+Use the [local benchmarks](BENCHMARKING.md#independent-worker-study) only
+when hardware and a run budget are available. Neither local launchers nor
+continuous integration should silently start matches or training.
 
 ## Current measured evidence
 
-Detailed results and caveats live in `docs/V1_RESULTS.md`. The most recent
-Windows search work established:
+The [current evidence table](ULTIMATE_ROADMAP.md#current-handoff) includes
+the January worker and NNUE status. Earlier Windows results from
+[V1_RESULTS](V1_RESULTS.md) follow for reference.
 
 - Incremental null move preserved fixed-depth moves, scores, and nodes while
   reducing median depth-10 time by about 3.1%.
@@ -403,28 +411,25 @@ same-position teacher-budget comparison, streaming feature/distribution audits,
 validation RMSE/MAE/sign accuracy with error slices by king square, phase,
 material, and teacher magnitude, and checksummed cross-machine merging.
 
-## Backburner research archive
+## Research archive
 
-Compact, versioned research metadata lives under `research/`; large future
-datasets, checkpoints, PGNs and telemetry belong under
-`E:\Dev\Forklift-Research`. This is deliberately not a current release
-priority. Normal development should preserve useful experimental data there
-when it is already being generated, without expanding an experiment merely to
-serve a hypothetical paper.
+Commit compact plans, summaries and results under [research](../research/README.md).
+Follow the [data policy](../research/DATA_POLICY.md) for raw runs, checksums
+and transfers. Preserve negative and interrupted results. Keep collection
+within the agreed experiment budget.
 
-Run `py -3 scripts\generate_research_figures.py` to regenerate the README and
-Wiki figures from the committed CSV registries. Candidate questions and the
-provisional RIFT sampling method are recorded in
-`research/RESEARCH_QUESTIONS.md`; neither is currently claimed as novel.
+Run `python scripts/generate_research_figures.py --check` to verify the
+published figures against the CSVs. Omit `--check` to regenerate them.
+The [open questions](../research/RESEARCH_QUESTIONS.md) and
+[RIFT sampling design](../research/designs/2026-10-13-rift.md) are
+research proposals. Novelty has yet to be established.
 
 ## Prioritized roadmap
 
-This section is the immediate engineering queue. The longer programme—from
-absolute-strength calibration through distributed testing and a separate
-policy/value research line—is maintained in
-[`docs/ULTIMATE_ROADMAP.md`](ULTIMATE_ROADMAP.md).
+The [active queue](ULTIMATE_ROADMAP.md#next-steps-in-order) supersedes the
+v1 priorities. The following milestone record preserves earlier decisions.
 
-### Priority 1: maintain the v1 release baseline
+### Completed v1 milestones
 
 1. **Complete:** the five-million-position, 20k-node production dataset,
    coverage audit, 256-wide CUDA training, quantization, exact C++ verification,
@@ -457,38 +462,11 @@ and extension are recorded in
 `docs/results/2026-08-28-stockfish-2500-extension.md` and
 `docs/results/2026-08-29-stockfish-2550-extension.md`.
 
-### Priority 2: validate retained search gains
-
-- **Complete:** freeze calibrated commit `071b4b6246` as the one-thread
-  classical champion and add an automated, evidence-preserving SPRT promotion
-  gate with explicit promote/reject/inconclusive/technical outcomes.
-- Run a slower, longer paired test of continuation history plus qsearch SEE
-  pruning against the pre-change baseline.
-- Tune continuation/history bonuses only with evidence.
-- Profile the current move sorter before attempting a true staged move picker.
-- Explore stronger SEE-based capture/history pruning and LMR/history-based
-  pruning one change at a time.
-- Consider ProbCut and singular extensions only after TT/search invariants have
-  dedicated tests; both can create subtle tactical regressions.
-
-### Priority 3: parallel search
-
-- Profile root-worker TT contention and duplicated work.
-- Compare 1/2/4/6 threads at equal wall time and equal per-engine resources.
-- Require a paired-match strength gain before changing the default from one.
-- A deeper shared-tree design is higher risk than current NNUE data work.
-
-### Priority 4: evaluation and NNUE v2
-
-- Establish a tuned classical parameter baseline rather than hand-adjusting
-  many correlated terms.
-- Audit genuinely rare legal-feature combinations and model error before
-  targeted sampling. The historical 3,070 unseen allocated HalfKP slots include
-  2,656 structurally impossible slots; raw zero-inclusive frequency counts are
-  not the number of actionable gaps (see `docs/NNUE.md`).
-- Evaluate a stronger two-perspective hidden stack or HalfKA-style features,
-  then scale data only if validation and playing evidence justify it.
-- Keep WDL calibration, result blending, and self-play as controlled variables.
+The [champion gate](BENCHMARKING.md#serious-acceptance-testing) automates
+promotion decisions and records technical failures. The
+[legal-feature audit](results/2026-10-16-legality-and-joint-training.md)
+found that 2,656 of 3,070 previously unseen HalfKP slots are structurally
+impossible. Preserve this distinction when selecting data for future training.
 
 ## Release gates
 

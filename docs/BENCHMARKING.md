@@ -1,5 +1,9 @@
 # Engine and NNUE Match Testing
 
+Use [portable checks](codebase/TESTING.md) for development and CI. The
+commands below are for a measurement host. Even `--quick` plays four games.
+For the paused study, skip directly to [independent workers](#independent-worker-study).
+
 `scripts/compare_engines.py` builds two committed Git revisions in isolated
 directories and runs a paired Cute Chess match. The repository stays on the
 current branch throughout the process.
@@ -205,7 +209,150 @@ rung at `2+0.02`. For a rating claim, use substantially larger samples and
 repeat the ladder at a second time control. Even then, describe the result as a
 rating anchor in the named local pool.
 
+## Independent worker study
+
+**Status · paused after an incomplete first attempt.** These commands
+document the next local experiment. Cloud and onboarding checks stop at
+[offline testing](codebase/TESTING.md). There is no completed worker result
+to replay yet. The [plan](../research/experiments/2027-01-01-workers-plan.json)
+and [interruption record](../research/experiments/2027-01-01-workers-interruption.json)
+are separate. A progress counter is insufficient to resume a paired run.
+
+### Prepare the test PC
+
+Use an available Windows AVX2 machine with at least six logical CPUs,
+Visual Studio 2026 C++ tools and the [Python environment](DEVELOPMENT.md#python-and-optional-web-checks).
+The reference host has a Ryzen 9 5900X and 32 GB RAM. Use a clean checkout
+with the worker implementation, record its SHA, and compare against the
+previous engine revision with `git diff 8324011 HEAD -- src CMakeLists.txt`.
+Treat a changed engine or incompatible hardware as a new experiment.
+Keep the native tree separate from portable builds.
+
+```powershell
+cmake -S . -B build-workers -G "Visual Studio 18 2026" -A x64 -DCHESS_BUILD_GUI=OFF -DBUILD_TESTING=ON -DCHESS_NATIVE_ARCH=ON -DCHESS_ENABLE_IPO=ON
+cmake --build build-workers --config Release --parallel 2
+ctest --test-dir build-workers -C Release --output-on-failure
+```
+
+In PowerShell point the variables at local files. The paths below match
+the archived PC layout when R8 is staged under this checkout. A linked
+worktree does not inherit ignored files. Use an absolute path to the
+verified weights if they live elsewhere. Stockfish is the specific
+[official Windows AVX2 release](https://github.com/official-stockfish/Stockfish/releases/tag/sf_18).
+Stop on any failed command or input mismatch.
+
+```powershell
+$archive = 'E:/Dev/Forklift-Research'
+$engine = 'build-workers/Release/chess-engine-uci.exe'
+$net = 'networks/joint-r8-202610161/joint-r8.nnue'
+$sf = Join-Path $archive 'matches/r8-fast-20270101/sf18-avx2/stockfish/stockfish-windows-x86-64-avx2.exe'
+$attempt = Get-Content -Raw research/experiments/2027-01-01-workers-interruption.json | ConvertFrom-Json
+if ((Get-FileHash -LiteralPath $net).Hash -ne $attempt.sha256.network) { throw 'Wrong R8' }
+if ((Get-FileHash -LiteralPath $sf).Hash -ne $attempt.sha256.stockfish) { throw 'Wrong Stockfish' }
+python tests/worker_uci_stress.py $engine --network $net
+if ($LASTEXITCODE) { throw 'Worker lifecycle check failed' }
+```
+
+### Collect on the local CPU
+
+Run this block only during a scheduled hardware session. The Windows
+process timer uses GetProcessTimes. Both modes use one binary, 100% R8
+and 128 MiB hash. Cold searches reset the hash and worker state. The
+depth-10 metric includes worker startup, UCI traffic and joining. The timed
+metric uses 350 ms. Neither substitutes for an equal-clock match.
+
+```powershell
+$rev = git rev-parse HEAD
+if (git status --porcelain) { throw 'Record or isolate working changes first' }
+$run = Join-Path $archive ('matches/r8-workers-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss'))
+New-Item -ItemType Directory -Path $run -ErrorAction Stop | Out-Null
+$screen = Join-Path $run 'screen.json'
+$rev | Set-Content (Join-Path $run 'commit.txt')
+Get-FileHash -LiteralPath $engine,$net,$sf | Export-Csv (Join-Path $run 'inputs.csv') -NoTypeInformation
+$process = Get-Process -Id $PID
+$previous = $process.PriorityClass
+try {
+    $process.PriorityClass = 'BelowNormal'
+    python -u scripts/worker_screen.py --engine $engine --network $net --stockfish $sf --output $screen 2>&1 | Tee-Object (Join-Path $run 'screen.log')
+    if ($LASTEXITCODE) { throw 'Incomplete screen' }
+} finally {
+    $process.PriorityClass = $previous
+}
+python scripts/worker_screen.py --read $screen
+if ($LASTEXITCODE) { throw 'Screen replay failed' }
+Get-FileHash -LiteralPath $screen | Export-Csv (Join-Path $run 'report.csv') -NoTypeInformation
+```
+
+Archive the exact command, host load, compiler, power settings, UTC start
+and finish, executable and raw files under the [data policy](../research/DATA_POLICY.md).
+Use a new directory on any interruption. The script writes `screen.json`
+only after the complete analysis. Keep the partial log and record why the
+attempt ended. Never concatenate attempts.
+
+### Review offline and decide
+
+After transferring a completed report, verify the raw file's SHA-256
+against the source archive. Run `python scripts/worker_screen.py --read PATH_TO_SCREEN_JSON`
+from a checkout containing the matching plan. This command requires
+python-chess, no engines. It checks recorded network, reference and plan
+hashes, NNUE confirmation, row order, worker telemetry, one-thread parity
+and the recomputed summary. The plan accepts LF and CRLF encodings.
+Only a copy of the binaries can independently confirm the recorded binary
+hashes. The archive records move agreement with a 120,000-node Stockfish
+reference, a proxy for move choice.
+
+Confirm 32 references and 512 searches. Review all failures and incomplete
+depth pairs. Report the six-thread median of per-position split time divided
+by independent time and its paired bootstrap interval. The candidate must
+exceed 1 on that median and sustain at least 4 CPU seconds per wall second.
+Check one-thread move, depth, score and node parity, clock overruns,
+cancellation and legality. A failed safety check blocks the pilot. Retain
+negative results. Inspect unrounded values at a rounding boundary.
+
+### Conditional pilot on the test PC
+
+Proceed only after reviewing the thresholds and safety checks above and
+arranging a match window. Reuse the same revision, executable and model.
+Confirm the UHO 4060 v4 book and Cute Chess CLI 1.5.1 against the earlier
+R8 ladder. Adjust the two local paths as needed. If returning in a new
+shell, restore `$engine`, `$net`, `$run` and `$screen` from the completed run.
+
+```powershell
+$book = 'E:/Dev/Chess-Engine/.tools/openings/UHO_4060_v4.epd'
+$cute = 'E:/Dev/Chess-Engine/.tools/cutechess-windows/cutechess-1.5.1-win64/cutechess-cli.exe'
+$prior = Get-Content -Raw research/experiments/2027-01-01-r8-fast-result.json | ConvertFrom-Json
+if ((Get-FileHash -LiteralPath $book).Hash -ne $prior.plan.bookSha256) { throw 'Wrong opening book' }
+if ((Get-FileHash -LiteralPath $cute).Hash -ne $prior.rungs[0].cutechessSha256) { throw 'Wrong match runner' }
+$rev = git rev-parse HEAD
+$report = Get-Content -Raw -LiteralPath $screen | ConvertFrom-Json
+if ($rev -ne $report.runner) { throw 'Runner changed' }
+if ((Get-FileHash $engine).Hash -ne $report.sha256.engine) { throw 'Engine changed' }
+if ((Get-FileHash $net).Hash -ne $report.sha256.network) { throw 'Network changed' }
+$pilot = Join-Path $run 'pilot'
+if (Test-Path -LiteralPath $pilot) { throw 'Pilot directory already exists' }
+python scripts/compare_engines.py `
+  --baseline-exe $engine --candidate-exe $engine `
+  --baseline-name R8-Split --candidate-name R8-Independent `
+  --baseline-version $rev --candidate-version $rev `
+  --baseline-option 'Independent Workers=false' --candidate-option 'Independent Workers=true' `
+  --baseline-option 'NNUE Weight=100' --candidate-option 'NNUE Weight=100' `
+  --baseline-eval-file $net --candidate-eval-file $net `
+  --games 40 --tc 4+0.04 --threads 6 --hash 128 --concurrency 2 --seed 202701034 `
+  --openings $book --cutechess $cute --output-dir $pilot
+```
+
+Check `manifest.json`, `result.json`, `match.log` and `games.pgn` together.
+Verify all 20 reversed opening pairs and report W/D/L, failures and score
+uncertainty by resampling whole pairs. No early stopping, automatic
+promotion or standalone Elo claim. The pilot compares the two scheduling
+modes at six threads. A comparison against one thread is a different test.
+
 ## Measure multicore scaling
+
+For a separate classical control on the local PC, a short fixed-depth
+command is `build-workers/Release/chess-engine-tools.exe --bench --bench-depth 8 --bench-tt 128 --threads 1`.
+The tools benchmark uses the existing root split for multiple threads.
+Use the UCI protocol above to exercise independent workers.
 
 `scripts/benchmark_threads.py` runs the fixed-position benchmark sequentially
 at several thread counts and preserves the executable checksum, raw logs,
