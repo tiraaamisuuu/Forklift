@@ -24,6 +24,12 @@ def fixture(trace):
 
 
 class HelperScheduleTests(unittest.TestCase):
+    def test_archived_replication(self):
+        data = h.read(h.CONTRACT.with_name("2027-01-02-helper-replication-result.json"))
+        self.assertEqual(h.analyse(data, h.replication()), data["summary"])
+        digest = hashlib.sha256((json.dumps(data) + "\r\n").encode()).hexdigest()
+        self.assertEqual(digest, "41755b620c30df8d49c71ecf9789942d9477b2dad4f02845f604722e66b2010e")
+
     def test_replication_controls(self):
         study = h.replication()
         previous = h.read(h.CONTRACT.with_name("2027-01-02-helper-schedule-result.json"))

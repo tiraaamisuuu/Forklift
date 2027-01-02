@@ -24,29 +24,36 @@ leave historical results dated.
 | What shipped in development? | `8324011` added the opt-in UCI `Independent Workers` mode. Helpers have private boards, histories and depth schedules, sharing a TT. The lead worker controls the answer and clock. Budgets under 100 ms use a single worker. `3bab07f` added invariants. The pre-screen Release suite passed 16/16 and the core suite passed ten repeats. `d785abf` added the [runner](../scripts/worker_screen.py). |
 | Did workers help? | [Complete report](results/2027-01-02-independent-workers.md) and [frozen plan](../research/experiments/2027-01-01-workers-plan.json). The [first attempt](../research/experiments/2027-01-01-workers-interruption.json) stopped after logging 192. A separate full restart measured 1.5129× median six-thread speedup, 5.954 busy CPUs, 27/32 faster and 17/32 reference moves for both. The two-thread median was 0.9888×. The 40-game pilot scored 19 wins, 12 draws and 9 losses, zero recorded failures. Only 20 opening pairs. No promotion. |
 
+### Completed controls
+
+- **Portable replay.** `python scripts/worker_study.py` reproduces the
+  screen and pilot. Run [targeted checks](codebase/TESTING.md) after edits.
+  Native UCI lifecycle checks passed with and without R8.
+- **Player entry point.** The [opt-in R8 launcher](DEVELOPMENT.md#independent-workers-in-the-web-board)
+  showed six workers after e4 and during analysis in Chrome. HTTP checks
+  verified a 50 ms fallback, parallel analysis and imported-engine isolation.
+- **Aspiration.** [All 192 searches](results/2027-01-02-independent-workers.md#aspiration-and-clock-controls)
+  finished. Independent full windows beat root splitting by a median
+  factor of 1.525. Independent aspiration added a factor of 1.298 in
+  a separate comparison.
+- **Helper schedules.** [Initial and fresh positions](results/2027-01-02-helper-schedule.md#replication-on-different-openings)
+  gave 1.202× and 1.142× median ratios. Less overlap replicated on the
+  new openings, speed did not clear its threshold. No policy change.
+
 ### Next steps in order
 
-1. **Cloud or local.** Run [focused checks](codebase/TESTING.md) and
-   `python scripts/worker_study.py` to reproduce results from the
-   committed evidence. Native UCI lifecycle checks passed with and without
-   R8. The first attempt stays separate. No repeat or longer match is due.
-2. **Player entry point verified.** The [opt-in R8 launcher](DEVELOPMENT.md#independent-workers-in-the-web-board)
-   showed six workers after e4 and during analysis in Chrome. HTTP checks
-   verified a 50 ms fallback, parallel analysis and imported-engine isolation.
-   Repeat after changes to worker dispatch or web profiles.
-3. **Aspiration control complete.** [All 192 searches](results/2027-01-02-independent-workers.md#aspiration-and-clock-controls)
-   completed. Independent full windows beat root splitting by a median
-   factor of 1.525. Ordinary independent aspiration added a factor of
-   1.298 in a separate comparison. [Staggering helper depths](results/2027-01-02-helper-schedule.md)
-   gave a 1.202× median ratio and less board overlap on the reused positions.
-   Check both effects on fresh positions before interpreting them. Any strength confirmation
-   needs a new budget, fresh openings and adequate power.
-4. **Separate correctness work.** [Bare-king stalemate](results/2027-01-02-terminal-and-clock.md)
-   was fixed after the pilot. This leaves quiet stalemates with blocked
-   material outside the guard. Add targeted fixtures before broadening it.
-   Check wall-clock outliers against the new reader timestamps. Preserve
-   raw timeouts even if a later build passes.
-5. **Later research.** Confirm retained continuation history and quiescence
+1. **Correctness first.** [Bare-king stalemate](results/2027-01-02-terminal-and-clock.md)
+   was fixed after the pilot. Add fixtures for blocked material, reproduce
+   the error with UCI, then check legal escapes and board restoration
+   before broadening the guard. Check wall-clock outliers against the new
+   reader timestamps. Preserve raw timeouts even if a later build passes.
+2. **Cloud or local.** Stratify the existing paired results by game phase
+   without new searches. Check schedule and tracing options against real
+   diagnostic executables. Repeat the web check after dispatch changes.
+3. **Test PC only.** If phase differences merit a new comparison, freeze a
+   separate plan. A playing-strength confirmation needs a new budget, fresh
+   openings and adequate power. No longer match is due.
+4. **Later research.** Confirm retained continuation history and quiescence
    pruning at a slower clock. Compare R8 with verified V1 on fresh openings.
    The [RIFT pilot](../research/experiments/2027-01-01-rift-replay.json)
    produced six usable scores from 16 random requests. Measure exact-label

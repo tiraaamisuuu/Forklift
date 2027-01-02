@@ -61,5 +61,42 @@ $bin = 'build-workers/Release'
 python scripts/helper_schedule.py --baseline "$bin/chess-engine-uci.exe" --timed "$bin/worker-controls.exe" --trace "$bin/worker-trace.exe" --network $net --output $output
 ```
 
-Keep scheduling unchanged. Replicate on fresh positions before considering
-a separate playing-strength study.
+## Replication on different openings
+
+The [second plan](../../research/experiments/2027-01-02-helper-replication-plan.json)
+at `dde5ac2` required all 32 positions and a lower 95% endpoint above
+the null for each measure. [All rows](../../research/experiments/2027-01-02-helper-replication-result.json)
+come from clean runner `603807a`. The three binaries, network and hardware
+were identical. The plan records the book digest, line numbers and resulting
+FENs. It excludes exact positions and their colour mirrors from the original
+set, local opening fixtures, R8 ladder, fused match and worker pilot.
+Half the new openings were colour mirrored. Opening families and training
+exposure can still overlap.
+
+| Measure | First 32 | Fresh 32 | Met replication criterion? |
+|---|---|---|---|
+| Paired time ratio | 1.2017× | 1.1418× [0.9781, 1.2173], 21 faster | No |
+| Paired overlap reduction | 5.50 points | 6.23 points [4.95, 9.32], 31 lower | Yes |
+| Different moves in timed pairs | 20/64 | 14/64 | Descriptive |
+
+All 20 one-thread checks, 128 timed and 64 traced searches completed.
+Every depth and staggered used 15,891,876 and 14,883,085 timed nodes
+respectively, 5.67 and 5.62 busy processors and 0 and 576 skips. Median
+overlap was 40.53% and 33.73%. Fewer overlapping boards replicated.
+An improvement in elapsed time remains uncertain on these openings.
+Keep the policy unchanged. Examine how results vary across game phases
+before tuning or planning another match. No results were pooled.
+
+Archive `matches/r8-replication-20270102-0853` includes the binaries
+and manifest. Preflight used about 0.42 logical processors, elapsed
+28.2 seconds. Original SHA-256
+`41755b620c30df8d49c71ecf9789942d9477b2dad4f02845f604722e66b2010e`.
+Portable replay works without the book, weights or native build.
+
+```sh
+python scripts/helper_schedule.py --replication --read research/experiments/2027-01-02-helper-replication-result.json
+```
+
+For a local rerun add `--replication` to the collection command above.
+Supply executables from the archive. A rebuild with different hashes
+requires a separate plan.
